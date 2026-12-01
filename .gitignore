@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+*.key
+*.pem
+!**/test-fixtures/*.pem
+data/
+queue/
+.DS_Store
+Thumbs.db

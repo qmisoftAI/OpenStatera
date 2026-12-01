@@ -1,0 +1,6 @@
+{ "name": "@openstatera/mcp-readonly", "version": "0.1.0", "type": "module",
+  "description": "Read-only MCP server (stdio) over OpenStatera OSCAL catalogs – for Chen and other MCP agents",
+  "license": "AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial",
+  "main": "dist/src/server.js", "types": "dist/src/server.d.ts",
+  "bin": { "openstatera-mcp": "dist/src/main.js" },
+  "dependencies": { "@openstatera/oscal-profile": "0.1.0", "yaml": "^2.6.0" } }

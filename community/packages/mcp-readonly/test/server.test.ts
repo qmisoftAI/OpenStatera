@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// Copyright 2026 The OpenStatera Authors
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { ReadOnlyGovernanceServer, loadCatalogs } from "../src/server.js";
+
+const dir = fileURLToPath(new URL("../../../../packs/", import.meta.url));
+const s = new ReadOnlyGovernanceServer(loadCatalogs(dir));
+const call = (name: string, args = {}) => s.handle({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }) as any;
+
+test("initialize and tools/list", () => {
+  const init: any = s.handle({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
+  assert.equal(init.result.serverInfo.name, "openstatera-readonly");
+  const list: any = s.handle({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+  assert.deepEqual(list.result.tools.map((t: any) => t.name), ["list_catalogs", "find_controls", "get_control"]);
+});
+test("find transparency obligations for deployers in the EU", () => {
+  const r = call("find_controls", { jurisdiction: "EU", obligationType: "transparency" });
+  assert.equal(r.result.isError, false);
+  assert.ok(r.result.structuredContent.result.length >= 1);
+});
+test("unknown control returns tool error, not protocol error", () => {
+  const r = call("get_control", { id: "nope" });
+  assert.equal(r.result.isError, true);
+});
+test("notifications get no response; unknown methods fail", () => {
+  assert.equal(s.handle({ jsonrpc: "2.0", method: "notifications/initialized" }), undefined);
+  assert.equal((s.handle({ jsonrpc: "2.0", id: 9, method: "x" }) as any).error.code, -32601);
+});

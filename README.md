@@ -1,0 +1,76 @@
+# OpenStatera
+
+English | [中文](README.cn.md)
+
+**Open Governance Architecture for AI – EU and Asia, on-premises, sovereign runtime, local AI only.**
+
+MCP and A2A define *how* AI agents communicate. OpenStatera helps answer *whether they
+may* – under the EU AI Act and Asian rules such as China's labelling requirements for
+AI-generated content (GB 45438-2025) – and keeps an auditable record of every decision.
+
+It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-community)
+(open-source GRC platform by intuitem, AGPL-3.0) as a **separate, unmodified** core and adds:
+
+- an **AI-governance profile of OSCAL** (own namespace, no new base format),
+- a **converter** OSCAL → CISO Assistant library format,
+- a **read-only MCP server** so agents can query requirements by jurisdiction, role and obligation,
+- a free **EU AI Act basic pack** (OSCAL),
+- *(Enterprise)* a **pack manager** for signed jurisdiction packs with offline licence keys and an
+  **agent gateway** with per-agent policy, human approval queue and hash-chained audit log.
+
+Status: **v0.1, early stage.** Not legal advice.
+
+## Quick start
+```bash
+npm ci                       # from your own npm mirror, see .npmrc
+npm test                     # builds and runs all tests
+npm run check:headers && npm run check:boundaries
+# query the free EU AI Act pack via MCP (stdio)
+OPENSTATERA_CATALOG_DIR=community/packs node community/packages/mcp-readonly/dist/src/main.js
+# convert a catalog for CISO Assistant
+node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basic.oscal.yaml eu-ai-act-basic.library.yaml eu-ai-act-basic
+```
+
+## Layers and licences
+| Layer | Path | Licence |
+|---|---|---|
+| L0 CISO Assistant | not in this repo | AGPL-3.0 (intuitem) |
+| L1 Community | `community/`, `tools/`, `schemas/` | AGPL-3.0-only **or** commercial licence |
+| L2 Enterprise | `enterprise/` | Fair Core License 1.0 (Apache-2.0 after two years) |
+| L2 Content | separate signed packs | Content subscription |
+| Spec | `docs/oscal-profile.md`, `docs/ns/` | CC BY 4.0 |
+
+Details: [LICENSING.md](LICENSING.md) · contributions under the [CLA](CLA.md).
+
+## Repository contents
+```
+OpenStatera/
+├── LICENSE, LICENSING.md, NOTICE, CLA.md, CONTRIBUTING.md, SECURITY.md, AGENTS.md
+├── community/                   L1 – AGPL-3.0 or commercial
+│   ├── packages/oscal-profile   namespace definitions + validator
+│   ├── packages/converter       OSCAL → CISO Assistant library YAML (CLI: openstatera-convert)
+│   ├── packages/l0-adapter      REST client to CISO Assistant (https, host allowlist)
+│   ├── packages/mcp-readonly    read-only MCP server (CLI: openstatera-mcp)
+│   └── packs/                   free EU AI Act basic pack (OSCAL)
+├── enterprise/                  L2 – Fair Core License (enterprise/LICENSE)
+│   ├── packages/pack-manager    signed packs, offline licence keys, import (CLI: openstatera-pack)
+│   └── packages/gateway         agent gateway, approval queue, audit log (CLIs: openstatera-gateway, openstatera-approve)
+├── schemas/                     machine-readable namespace definitions
+├── docs/                        architecture, OSCAL profile, namespace page, sovereignty, content workflow, MCP setup
+├── deploy/                      sovereign compose overlay, env and policy examples
+├── tools/                       licence header and boundary checks
+├── boarding/                    first test of the CISO Assistant core (internal)
+└── concepts/                    product strategy and decisions (internal – see note)
+```
+
+## Design rules
+1. **Sovereign runtime:** no US cloud services, model APIs, telemetry or update checks at runtime ([docs/sovereignty.md](docs/sovereignty.md)).
+2. **Multi-jurisdiction:** EU AI Act plus Asian packs as data on one control set.
+3. **Agents propose, humans approve:** local AI only, human sign-off for compliance decisions.
+4. **Clean room:** no code, templates or texts from other governance products; no licensed standard texts.
+
+## Internal material
+`concepts/` (strategy, costs, market) and `boarding/` are internal planning documents.
+Move them to a private repository before making this repository public.
+
+Name: "Open" for open architecture, "Statera" Latin for balance/scale. Trademark check pending.
