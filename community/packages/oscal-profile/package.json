@@ -1,0 +1,4 @@
+{ "name": "@openstatera/oscal-profile", "version": "0.1.0", "type": "module",
+  "description": "OpenStatera AI-governance profile of OSCAL: namespace definitions and validation",
+  "license": "AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial",
+  "main": "dist/src/index.js", "types": "dist/src/index.d.ts" }

@@ -1,0 +1,9 @@
+{
+  "agents": {
+    "chen": {
+      "tools": ["l0_get", "propose_change", "proposal_status"],
+      "readPaths": ["/api/frameworks/", "/api/requirement-nodes/", "/api/compliance-assessments/", "/api/requirement-assessments/", "/api/risk-scenarios/"],
+      "writePaths": ["/api/requirement-assessments/", "/api/evidences/"]
+    }
+  }
+}

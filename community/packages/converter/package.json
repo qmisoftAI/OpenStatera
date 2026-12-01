@@ -1,0 +1,6 @@
+{ "name": "@openstatera/converter", "version": "0.1.0", "type": "module",
+  "description": "Convert OpenStatera OSCAL catalogs into CISO Assistant library YAML",
+  "license": "AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial",
+  "main": "dist/src/index.js", "types": "dist/src/index.d.ts",
+  "bin": { "openstatera-convert": "dist/src/cli.js" },
+  "dependencies": { "@openstatera/oscal-profile": "0.1.0", "yaml": "^2.6.0" } }

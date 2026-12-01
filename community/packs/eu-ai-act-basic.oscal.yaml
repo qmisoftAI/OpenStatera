@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# Copyright 2026 The OpenStatera Authors
+# L1 community pack (free). Own wording based on the official text of
+# Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (EUR-Lex).
+# Not legal advice. Verify against the consolidated text before use.
+catalog:
+  uuid: 608b9f02-a91c-476a-a681-5327cb4b19a8
+  metadata:
+    title: EU AI Act – basic obligations (OpenStatera community pack)
+    version: 0.1.0
+    oscal-version: 1.1.2
+    last-modified: "2026-12-01T00:00:00Z"
+    props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: "Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744"
+  groups:
+    - id: classification
+      title: Screening and classification
+      controls:
+        - id: eu-aia-art5-screening
+          title: Screen AI systems against prohibited practices
+          props:
+            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: EU }
+            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: provider }
+            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: deployer }
+            - { name: risk-class, ns: https://openstatera.org/ns/oscal/1.0, value: prohibited }
+            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: prohibition }
+            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-02-02" }
+            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "AI Act Art. 5 (as amended by 2026/1744)" }
+            - { name: signoff-required, ns: https://openstatera.org/ns/oscal/1.0, value: "true" }
+          parts:
+            - name: statement
+              prose: Before an AI system is placed on the market, put into service or used, check it against every prohibited practice listed in Article 5, including the practices added by the 2026 amendment, and record the result.
+            - name: guidance
+              prose: Re-run the screening whenever the intended purpose or the use context changes. A human signs off the result.
+        - id: eu-aia-art6-classification
+          title: Determine whether an AI system is high-risk
+          props:
+            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: EU }
+            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: provider }
+            - { name: risk-class, ns: https://openstatera.org/ns/oscal/1.0, value: high-risk }
+            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: classification }
+            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2027-12-02" }
+            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "AI Act Art. 6, Annex I, Annex III (dates as amended by 2026/1744)" }
+            - { name: signoff-required, ns: https://openstatera.org/ns/oscal/1.0, value: "true" }
+          parts:
+            - name: statement
+              prose: Assess whether the AI system is a safety component of a product covered by Annex I or falls under a use case listed in Annex III, and document the reasoning. Where a provider concludes that an Annex III system is not high-risk, the assessment is documented and the system is still registered in the EU database.
+            - name: guidance
+              prose: Stand-alone Annex III systems apply from 2 December 2027, systems embedded in Annex I products from 2 August 2028.
+    - id: transparency
+      title: Transparency
+      controls:
+        - id: eu-aia-art50
+          title: Transparency obligations for certain AI systems
+          props:
+            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: EU }
+            - { name: risk-class, ns: https://openstatera.org/ns/oscal/1.0, value: transparency }
+            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: transparency }
+            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2026-08-02" }
+            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "AI Act Art. 50" }
+          parts:
+            - name: guidance
+              prose: Check the transitional provisions of Regulation (EU) 2026/1744 for systems placed on the market before the application date.
+          controls:
+            - id: eu-aia-art50-interaction
+              title: Disclose interaction with an AI system
+              props:
+                - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: EU }
+                - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: provider }
+                - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: transparency }
+                - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "AI Act Art. 50(1)" }
+              parts:
+                - name: statement
+                  prose: Design AI systems that interact directly with people so that those people are informed they are dealing with an AI system, unless this is obvious from the context.
+            - id: eu-aia-art50-marking
+              title: Machine-readable marking of synthetic content
+              props:
+                - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: EU }
+                - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: provider }
+                - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: labelling }
+                - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "AI Act Art. 50(2)" }
+              parts:
+                - name: statement
+                  prose: Mark synthetic audio, image, video or text output in a machine-readable format so that it can be detected as artificially generated or manipulated.
+            - id: eu-aia-art50-deepfake
+              title: Disclose deep fakes
+              props:
+                - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: EU }
+                - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: deployer }
+                - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: labelling }
+                - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "AI Act Art. 50(4)" }
+              parts:
+                - name: statement
+                  prose: Deployers that generate or manipulate image, audio or video content constituting a deep fake disclose that the content has been artificially generated or manipulated.
+    - id: deployer
+      title: Deployer duties for high-risk systems
+      controls:
+        - id: eu-aia-art26-oversight
+          title: Assign competent human oversight
+          props:
+            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: EU }
+            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: deployer }
+            - { name: risk-class, ns: https://openstatera.org/ns/oscal/1.0, value: high-risk }
+            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: human-oversight }
+            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2027-12-02" }
+            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "AI Act Art. 26" }
+          parts:
+            - name: statement
+              prose: Deployers of high-risk AI systems use them according to the instructions for use and assign human oversight to people with the necessary competence, training, authority and support.
+          links:
+            - { href: "#eu-aia-art6-classification", rel: related }

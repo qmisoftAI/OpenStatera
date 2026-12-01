@@ -1,0 +1,73 @@
+# OpenStatera
+
+[English](README.md) | 中文
+
+**面向AI治理的开放架构 —— 覆盖欧盟与亚洲，本地部署，自主可控的运行环境，只使用本地AI模型。**
+
+MCP（模型上下文协议）和 A2A 定义了AI智能体*如何*通信。OpenStatera 帮助回答它们*是否可以*这样做——依据欧盟《人工智能法》（EU AI Act）以及亚洲相关规定（例如中国关于AI生成合成内容标识的要求 GB 45438-2025）——并为每一项决定保留可审计的记录。
+
+本项目以 [CISO Assistant](https://github.com/intuitem/ciso-assistant-community)（intuitem 开发的开源 GRC 平台，AGPL-3.0）作为**独立、未经修改**的核心，并在其之上增加：
+
+- **基于 OSCAL 的AI治理扩展**（自有命名空间，不另造基础格式），
+- **转换器**：OSCAL → CISO Assistant 库格式，
+- **只读 MCP 服务器**：智能体可按法域、法律角色和义务类型查询要求，
+- 免费的**欧盟《人工智能法》基础包**（OSCAL 格式），
+- *（企业版）* 用于已签名法域内容包的**内容包管理器**（离线许可证密钥），以及**智能体网关**：按智能体设定权限、人工审批队列、哈希链审计日志。
+
+状态：**v0.1，早期版本。** 本项目内容不构成法律意见。
+
+## 快速开始
+```bash
+npm ci                       # 从自建 npm 镜像安装，见 .npmrc
+npm test                     # 构建并运行全部测试
+npm run check:headers && npm run check:boundaries
+# 通过 MCP（stdio）查询免费的欧盟《人工智能法》基础包
+OPENSTATERA_CATALOG_DIR=community/packs node community/packages/mcp-readonly/dist/src/main.js
+# 将目录转换为 CISO Assistant 库格式
+node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basic.oscal.yaml eu-ai-act-basic.library.yaml eu-ai-act-basic
+```
+
+## 分层与许可证
+| 层 | 路径 | 许可证 |
+|---|---|---|
+| L0 CISO Assistant | 不在本仓库中 | AGPL-3.0（intuitem） |
+| L1 社区版 | `community/`、`tools/`、`schemas/` | AGPL-3.0-only **或** 商业许可证 |
+| L2 企业版 | `enterprise/` | Fair Core License 1.0（两年后转为 Apache-2.0） |
+| L2 内容 | 单独分发的已签名内容包 | 内容订阅 |
+| 规范 | `docs/oscal-profile.md`、`docs/ns/` | CC BY 4.0 |
+
+详情见 [LICENSING.cn.md](LICENSING.cn.md) · 贡献须签署 [CLA](CLA.cn.md)。
+
+## 仓库结构
+```
+OpenStatera/
+├── LICENSE, LICENSING.md, NOTICE, CLA.md, CONTRIBUTING.md, SECURITY.md, AGENTS.md
+├── community/                   L1 – AGPL-3.0 或商业许可证
+│   ├── packages/oscal-profile   命名空间定义 + 校验器
+│   ├── packages/converter       OSCAL → CISO Assistant 库 YAML（命令：openstatera-convert）
+│   ├── packages/l0-adapter      CISO Assistant 的 REST 客户端（仅 https，主机白名单）
+│   ├── packages/mcp-readonly    只读 MCP 服务器（命令：openstatera-mcp）
+│   └── packs/                   免费的欧盟《人工智能法》基础包（OSCAL）
+├── enterprise/                  L2 – Fair Core License（enterprise/LICENSE）
+│   ├── packages/pack-manager    已签名内容包、离线许可证密钥、导入（命令：openstatera-pack）
+│   └── packages/gateway         智能体网关、审批队列、审计日志（命令：openstatera-gateway、openstatera-approve）
+├── schemas/                     机器可读的命名空间定义
+├── docs/                        架构、OSCAL 扩展、命名空间页面、自主可控、内容流程、MCP 配置
+├── deploy/                      自主可控部署的 compose 叠加文件、环境变量与策略示例
+├── tools/                       许可证文件头与分层边界检查
+├── boarding/                    CISO Assistant 核心的首次测试（内部资料）
+└── concepts/                    产品策略与决策（内部资料，见下方说明）
+```
+
+## 设计原则
+1. **自主可控的运行环境：** 运行时不依赖美国云服务、模型 API、遥测或自动更新检查（见 [docs/sovereignty.cn.md](docs/sovereignty.cn.md)）。
+2. **多法域：** 欧盟《人工智能法》及亚洲内容包，以数据形式映射到同一套控制项。
+3. **智能体提议，人工批准：** 只用本地AI，合规决定须经人工签核。
+4. **净室原则：** 不使用其他治理产品的代码、模板或文本；不收录受版权保护的标准原文。
+
+## 内部资料
+`concepts/`（策略、成本、市场）和 `boarding/` 为内部规划文档。将本仓库公开之前，请将它们移至私有仓库。
+
+名称："Open" 代表开放架构，"Statera" 为拉丁语，意为"天平、平衡"。商标检索尚未完成。
+
+> 本中文版为翻译，如有歧义以英文版为准。

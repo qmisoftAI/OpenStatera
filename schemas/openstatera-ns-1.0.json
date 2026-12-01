@@ -1,0 +1,16 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0 – OpenStatera namespace definitions (machine-readable)",
+  "namespace": "https://openstatera.org/ns/oscal/1.0",
+  "version": "0.1.0",
+  "names": {
+    "jurisdiction": ["EU", "AT", "DE", "CN", "KR", "VN", "JP", "SG", "INT"],
+    "legal-role": ["provider", "deployer", "importer", "distributor", "authorised-representative", "product-manufacturer", "gpai-provider", "generation-service-provider", "content-platform", "app-distribution-platform", "user"],
+    "risk-class": ["prohibited", "high-risk", "transparency", "gpai", "gpai-systemic", "minimal", "high-impact", "not-classified"],
+    "obligation-type": ["prohibition", "classification", "risk-management", "data-governance", "documentation", "record-keeping", "transparency", "labelling", "human-oversight", "accuracy-robustness", "cybersecurity", "quality-management", "conformity-assessment", "registration", "post-market-monitoring", "incident-reporting", "literacy", "assessment", "filing"],
+    "in-force-from": { "format": "date" },
+    "source-ref": { "type": "string" },
+    "translation-of": { "type": "string" },
+    "signoff-required": ["true", "false"],
+    "agent-proposal-id": { "format": "uuid" }
+  }
+}

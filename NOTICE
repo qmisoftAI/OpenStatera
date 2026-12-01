@@ -1,0 +1,13 @@
+OpenStatera – Open Governance Architecture for AI
+Copyright 2026 The OpenStatera Authors
+
+This repository contains:
+- L1 Community code, licensed AGPL-3.0-only or under the OpenStatera Commercial Licence.
+- L2 Enterprise code in enterprise/, licensed under the Fair Core License 1.0
+  (ALv2 Future License).
+
+OpenStatera works with CISO Assistant by intuitem (AGPL-3.0) as a separate program.
+No CISO Assistant code is included in this repository.
+"CISO Assistant" is a name of intuitem and is used only to describe compatibility.
+
+OSCAL is a specification published by NIST. It is used as a file format only.

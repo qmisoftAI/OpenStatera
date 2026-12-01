@@ -1,0 +1,35 @@
+# 许可证说明
+
+[English](LICENSING.md) | 中文
+
+OpenStatera 采用分层许可证模式。该模式在**首次公开发布前一次性确定**，对已发布的版本不会追溯更改（见"许可证稳定承诺"）。
+
+| 层 | 路径 | 内容 | 许可证 |
+|---|---|---|---|
+| L0 | –（不在本仓库中） | intuitem 的 CISO Assistant，未经修改使用 | AGPL-3.0（intuitem）。其 `enterprise/` 目录为商业许可，绝不使用。 |
+| L1 | `community/`、`schemas/`、根目录工具 | OpenStatera 社区版 | **AGPL-3.0-only**（`LICENSE`）**或** OpenStatera 商业许可证（`licenses/COMMERCIAL.md`） |
+| L2 | `enterprise/` | OpenStatera 企业版代码 | **Fair Core License 1.0，ALv2 未来许可证**（`enterprise/LICENSE`）——每个版本在发布两年后转为 Apache-2.0 |
+| L2 内容 | 单独的私有仓库 / 已签名内容包 | 法域内容包、翻译、对照映射、法规更新订阅 | **OpenStatera 内容订阅协议**（`licenses/CONTENT-EULA.md`） |
+| 规范 | `docs/ns/`、`docs/oscal-profile.md`、`schemas/` | OSCAL 扩展、命名空间定义、JSON 模式 | **CC BY 4.0**（规范文本）/ Apache-2.0（模式文件）——见文件头 |
+
+文件头中使用的 SPDX 标识：
+- L1：`SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial`
+- L2：`SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2`
+- 规范：`SPDX-License-Identifier: CC-BY-4.0` / `Apache-2.0`
+
+## 分隔规则（使 L1/L2 不受 L0 的 AGPL 约束，使 L2 不受 L1 的 AGPL 约束）
+1. L1 和 L2 作为独立进程/容器运行，只通过 REST API 或 MCP 与 L0 通信。不导入 L0 代码，不在 L0 内安装插件，不修改 L0 文件。
+2. **`enterprise/` 绝不导入 `community/` 的代码。** L2 只以独立进程方式（命令行、HTTP、MCP）使用 L1。共用常量单独复制或来自规范。
+3. 内容包是数据，由我们依据官方来源编写，单独分发，并通过 L0 API 导入。
+4. 受许可保护的标准（ISO、EN、GB/T）：只引用编号和出处，绝不收录原文。
+
+## 贡献
+我们只在贡献者许可协议（`CLA.md`）下接受外部贡献。这样版权 100% 归许可方所有——这是 L1 双重许可和 L2 采用 FCL 的前提。
+
+## 许可证稳定承诺
+某个版本一经以某一许可证发布，该版本将始终保持该许可证。未来版本只可能改为**更宽松**的条款。
+
+## 免费许可
+公共机构、教育机构和非营利组织可申请免费的商业许可和企业版许可——见 `licenses/FREE-LICENCE-POLICY.md`。
+
+本文件仅解释许可模式，不构成法律意见。具有约束力的是上述各许可证文件的英文原文。

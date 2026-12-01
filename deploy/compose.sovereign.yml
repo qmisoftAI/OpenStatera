@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# Overlay for the upstream CISO Assistant compose file:
+#   docker compose -f <ciso-assistant>/docker-compose.yml -f deploy/compose.sovereign.yml up -d
+# - images only from your own registry (mirror them once with boarding/scripts/mirror-images.sh)
+# - internal network without internet route
+# Service names (backend, frontend, ...) must match the upstream file – verify in the boarding spike.
+services:
+  backend:
+    image: ${REGISTRY:?set REGISTRY}/intuitem/ciso-assistant-community/backend:${L0_VERSION:?pin a version}
+    networks: [governance]
+  frontend:
+    image: ${REGISTRY}/intuitem/ciso-assistant-community/frontend:${L0_VERSION}
+    networks: [governance, edge]
+networks:
+  governance:
+    internal: true        # no route to the internet
+  edge: {}                # only for reaching the UI from your LAN / reverse proxy
