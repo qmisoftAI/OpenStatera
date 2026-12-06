@@ -20,6 +20,31 @@ It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-communi
 
 Status: **v0.1, early stage.** Not legal advice.
 
+## Why this project exists
+AI rules are multiplying faster than teams can follow them. The EU AI Act, China's labelling
+rules, Korea's AI Basic Act, Vietnam's AI Law – each comes with its own texts, deadlines and
+roles, and often the same obligation appears in several places with different wording.
+
+Most governance tools keep this knowledge in closed formats, in the cloud, and for one region
+at a time. Organisations that must work across Europe and Asia – or that cannot send their
+data to a cloud service – are left with spreadsheets.
+
+OpenStatera exists to change that:
+- **one open format** for AI-governance requirements (built on OSCAL), so rules from different
+  jurisdictions can be compared and connected,
+- **open, community-reviewed content**, especially for Asian regulations, where reliable
+  material in English is rare,
+- **governance that runs where your data is** – on your own premises, with local AI,
+- **a clear answer for AI agents** to the question "may I do this?", with every decision recorded.
+
+## How you can help
+- **Review legal wording** in Chinese, Korean or Vietnamese – reviewers are named in every pack.
+- **Add or improve a pack** for a regulation you know – one requirement at a time is welcome.
+- **Connect a tool** – e.g. a label checker or AI testing toolkit whose results can become evidence.
+- **Share how you use it** – questions and use cases shape what we build next.
+
+Contributions to packs need only a sign-off (`Signed-off-by:`); see `CONTRIBUTING.md`.
+
 ## Quick start
 ```bash
 npm ci                       # from your own npm mirror, see .npmrc
