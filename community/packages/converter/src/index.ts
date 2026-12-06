@@ -5,7 +5,7 @@
  * Field names of the CISO Assistant library format must be verified against the
  * upstream documentation ("Designing your own libraries") during the boarding spike.
  */
-import { type Catalog, type Control, type Group, ourProp, NS } from "@openstatera/oscal-profile";
+import { type Catalog, type Control, type Group, ourProps, NS } from "@openstatera/oscal-profile";
 
 export interface ConvertOptions {
   /** short id used in URNs, e.g. "cn-labelling" */
@@ -29,7 +29,7 @@ function statement(c: { parts?: { name: string; prose?: string }[] }): string | 
 
 function annotation(c: Control): string | undefined {
   const keys = ["jurisdiction", "legal-role", "risk-class", "obligation-type", "in-force-from", "source-ref"];
-  const lines = keys.map(k => [k, ourProp(c, k)] as const).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+  const lines = keys.map(k => [k, ourProps(c, k).join(", ")] as const).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
   return lines.length ? lines.join("\n") : undefined;
 }
 

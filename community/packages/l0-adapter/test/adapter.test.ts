@@ -26,6 +26,19 @@ test("lists frameworks across pages with token auth", async () => {
   assert.ok(seen.every(s => s.endsWith("Token abc")));
 });
 
+test("installLibrary uploads, then imports by URN", async () => {
+  const seen: string[] = [];
+  const f = (async (url: URL | string, init?: RequestInit) => {
+    seen.push(`${init?.method} ${new URL(String(url)).pathname}`);
+    return new Response(JSON.stringify({ status: "success" }), { status: 200 });
+  }) as typeof fetch;
+  const a = new CisoAssistantAdapter({ baseUrl: "https://ciso.local", token: "t", fetchImpl: f });
+  const urn = await a.installLibrary("urn: urn:openstatera:risk:library:x\nlocale: en\n");
+  assert.equal(urn, "urn:openstatera:risk:library:x");
+  assert.deepEqual(seen, ["POST /api/stored-libraries/upload/",
+    "POST /api/stored-libraries/urn%3Aopenstatera%3Arisk%3Alibrary%3Ax/import/"]);
+});
+
 test("pagination may not leave the allowlist", async () => {
   const a = new CisoAssistantAdapter({ baseUrl: "https://ciso.local", token: "x", fetchImpl: fakeFetch({
     "/api/frameworks/": { results: [], next: "https://evil.example/api/frameworks/?page=2" } }) });

@@ -22,6 +22,7 @@ If both pass: lean plan holds → start the China labelling pack
 | `03_offline_test.md` | Registry mirror, network isolation, local model server |
 | `04_next_china_labelling_pack.md` | First open community pack, scope and sources |
 | `05_chen_direct_on_L0.md` | Attach Chen to CISO Assistant's own MCP server (read-only user) |
+| `06_local_prototype.md` | First local prototype: pack → converter → CISO Assistant → MCP |
 | `scripts/mirror-images.sh` | Pull images once, push to own registry |
 | `scripts/offline-check.sh` | Start without internet and check basic functions |
 

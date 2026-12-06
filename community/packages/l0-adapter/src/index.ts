@@ -18,7 +18,8 @@ export const DEFAULT_PATHS = {
   frameworks: "/api/frameworks/",
   requirementNodes: "/api/requirement-nodes/",
   storedLibraries: "/api/stored-libraries/",
-  uploadLibrary: "/api/stored-libraries/upload/"
+  uploadLibrary: "/api/stored-libraries/upload/",
+  importLibrary: "/api/stored-libraries/{id}/import/"
 };
 
 export class L0Error extends Error { constructor(msg: string, readonly status?: number) { super(msg); } }
@@ -81,5 +82,19 @@ export class CisoAssistantAdapter {
     const form = new FormData();
     form.append("file", new Blob([yaml], { type: "application/x-yaml" }), filename);
     return this.request<unknown>("POST", this.paths.uploadLibrary, form);
+  }
+
+  /** Load a stored library into L0 (id or URN), so its framework becomes usable. */
+  importLibrary(idOrUrn: string) {
+    return this.request<unknown>("POST", this.paths.importLibrary.replace("{id}", encodeURIComponent(idOrUrn)));
+  }
+
+  /** Upload a library YAML and load it in one step. The URN is read from the YAML. */
+  async installLibrary(yaml: string, filename = "library.yaml") {
+    const urn = /^urn:\s*(\S+)\s*$/m.exec(yaml)?.[1];
+    if (!urn) throw new L0Error("library YAML has no top-level urn");
+    await this.uploadLibrary(yaml, filename);
+    await this.importLibrary(urn);
+    return urn;
   }
 }
