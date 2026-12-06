@@ -16,3 +16,6 @@ private/
 
 # local environment files (prototype.env etc.)
 *.env
+
+# emulation reports belong in the internal repository
+emulation-report*.md
