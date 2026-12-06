@@ -11,7 +11,7 @@
   ],
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "tsc -b community/packages/* enterprise/packages/*",
+    "build": "tsc -b",
     "test": "npm run build && node --test \"community/packages/*/dist/test/*.test.js\" \"enterprise/packages/*/dist/test/*.test.js\"",
     "check:headers": "node tools/check-headers.mjs",
     "check:boundaries": "node tools/check-boundaries.mjs"
