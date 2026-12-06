@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # 接入 Chen（或任何 MCP 智能体）
 
 [English](chen-mcp.md) | 中文

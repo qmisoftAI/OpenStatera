@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Sovereignty rule – no US runtime dependencies
 
 English | [中文](sovereignty.cn.md)

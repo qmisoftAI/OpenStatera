@@ -10,3 +10,6 @@ data/
 queue/
 .DS_Store
 Thumbs.db
+
+# internal material lives in the private repository
+private/

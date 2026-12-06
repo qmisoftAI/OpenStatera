@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Content workflow (new jurisdiction packs)
 
 English | [中文](content-workflow.cn.md)
@@ -12,4 +13,4 @@ English | [中文](content-workflow.cn.md)
    publish it through the update feed; customers import with `openstatera-pack import`.
 7. New namespace names → `docs/ns/oscal/1.0.md` + `schemas/openstatera-ns-1.0.json` + validator.
 
-Free community content lives in `community/packs/` (AGPL). Paid content never enters this repository.
+Open content lives in `community/packs/` (CC BY-SA 4.0; all Asian packs). Paid EU content never enters this repository.

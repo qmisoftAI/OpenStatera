@@ -4,7 +4,11 @@ English | [中文](CLA.cn.md)
 
 > Draft for legal review before the first outside contribution is accepted.
 
-By submitting a contribution (code, documentation, content) to OpenStatera you agree:
+By submitting a code or documentation contribution to OpenStatera you agree to the terms below.
+Contributions to open content in `community/packs/` (CC BY-SA 4.0) need only a DCO
+sign-off (`Signed-off-by:`) and are licensed under CC BY-SA 4.0.
+
+For code and documentation contributions you agree:
 
 1. **Copyright licence**: you grant the licensor a perpetual, worldwide, non-exclusive,
    royalty-free, irrevocable licence to use, reproduce, modify, sublicense and
@@ -13,7 +17,7 @@ By submitting a contribution (code, documentation, content) to OpenStatera you a
 2. **Patent licence**: you grant a matching patent licence for patents you control that
    are necessarily infringed by your contribution.
 3. **Originality**: the contribution is your original work (or you have the right to
-   submit it) and does not contain code or content from VerifyWise, from intuitem's
+   submit it) and does not contain code or content from other governance products, from intuitem's
    commercial `enterprise/` directory, or copyrighted standard texts.
 4. **No obligation**: the licensor is not obliged to use your contribution.
 5. **Your rights**: you keep the copyright of your contribution.

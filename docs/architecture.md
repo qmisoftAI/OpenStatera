@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Architecture
 
 English | [中文](architecture.cn.md)
@@ -46,9 +47,36 @@ English | [中文](architecture.cn.md)
 - **agentgateway**: complementary (traffic mediation); OpenStatera supplies rules and evidence.
 Protocols are used as specifications – no runtime dependency on any foundation or vendor service.
 
+## External agent protocols (protocol-neutral by design)
+OpenStatera does not bind itself to one agent protocol. The gateway works with a neutral
+event model; each protocol is connected through a small, separate adapter, added when there is
+real demand. No protocol code is part of the core.
+
+| Protocol | Purpose | Status in OpenStatera |
+|---|---|---|
+| MCP | Agent calls tools on a server | Implemented (read-only server, gateway) |
+| A2A | Agent talks to agent | Planned (agent card, L1) |
+| Personal Agent Protocol (Poppy) | A person's agent signs in and acts at a company; scopes, signed approvals | Considered – design-for, adapter on demand |
+| ANP (Agent Network Protocol) | Open agent network, decentralised identity | Watched |
+
+**Neutral gateway event model.** Every agent action the gateway sees carries:
+- `reversible` – can the action be undone?
+- `touches-personal-data` – does it read or change personal data?
+- `approval-evidence` – who approved it, when, and how (human sign-off in the queue, or a
+  signed approval delivered by an external protocol).
+
+Policies decide on these fields, not on protocol details. Irreversible actions and actions on
+personal data go to the approval queue by default. Approvals become audit evidence
+(OSCAL Assessment Results, see the namespace names `agent-proposal-id` and the reserved
+`approval-attestation`).
+
+**Rules for adapters:** separate process, published specification only, open licence compatible
+with AGPL-3.0, no runtime call to any vendor or foundation service, removable without changing the core.
+
 ## Roadmap
 1. Boarding spike: L0 offline + AI Act library vs. Omnibus (`boarding/`).
 2. China labelling pack (GB 45438-2025) – first L2 content, v0.1 of the namespace.
 3. OSCAL Mapping export (crosswalks) and official-schema validation in CI.
 4. Document generators (Annex IV, FRIA, labelling checks) – L2.
 5. A2A agent card – L1.
+6. Further protocol adapters (e.g. Personal Agent Protocol, ANP) – only on concrete demand.

@@ -7,15 +7,17 @@ OpenStatera 采用分层许可证模式。该模式在**首次公开发布前一
 | 层 | 路径 | 内容 | 许可证 |
 |---|---|---|---|
 | L0 | –（不在本仓库中） | intuitem 的 CISO Assistant，未经修改使用 | AGPL-3.0（intuitem）。其 `enterprise/` 目录为商业许可，绝不使用。 |
-| L1 | `community/`、`schemas/`、根目录工具 | OpenStatera 社区版 | **AGPL-3.0-only**（`LICENSE`）**或** OpenStatera 商业许可证（`licenses/COMMERCIAL.md`） |
+| L1 | `community/packages/`、`tools/`、根目录工具 | OpenStatera 社区版 | **AGPL-3.0-only**（`LICENSE`）**或** OpenStatera 商业许可证（`licenses/COMMERCIAL.md`） |
 | L2 | `enterprise/` | OpenStatera 企业版代码 | **Fair Core License 1.0，ALv2 未来许可证**（`enterprise/LICENSE`）——每个版本在发布两年后转为 Apache-2.0 |
-| L2 内容 | 单独的私有仓库 / 已签名内容包 | 法域内容包、翻译、对照映射、法规更新订阅 | **OpenStatera 内容订阅协议**（`licenses/CONTENT-EULA.md`） |
-| 规范 | `docs/ns/`、`docs/oscal-profile.md`、`schemas/` | OSCAL 扩展、命名空间定义、JSON 模式 | **CC BY 4.0**（规范文本）/ Apache-2.0（模式文件）——见文件头 |
+| 开放内容 | `community/packs/` | 开放的法域内容包——**所有亚洲内容包**（CN、HK、KR、VN、JP、SG 等）及其翻译和对照映射 | **CC BY-SA 4.0**（见文件头；欧盟《人工智能法》基础内容包 v0.1 按发布时的许可仍为 AGPL-3.0） |
+| L2 内容 | 单独的私有仓库 / 已签名内容包 | 持续维护的欧盟内容（《人工智能法》深度内容包、CRA、EN 18286 / ISO 42001 对照映射）、翻译、法规更新订阅 | **OpenStatera 内容订阅协议**（`licenses/CONTENT-EULA.md`） |
+| 规范与文档 | `docs/`、`schemas/` | OSCAL 扩展、命名空间定义、文档、JSON 模式 | **CC BY 4.0**（规范文本）/ Apache-2.0（模式文件）——见文件头 |
 
 文件头中使用的 SPDX 标识：
 - L1：`SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial`
 - L2：`SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2`
 - 规范：`SPDX-License-Identifier: CC-BY-4.0` / `Apache-2.0`
+- 开放内容：`SPDX-License-Identifier: CC-BY-SA-4.0`
 
 ## 分隔规则（使 L1/L2 不受 L0 的 AGPL 约束，使 L2 不受 L1 的 AGPL 约束）
 1. L1 和 L2 作为独立进程/容器运行，只通过 REST API 或 MCP 与 L0 通信。不导入 L0 代码，不在 L0 内安装插件，不修改 L0 文件。
@@ -25,6 +27,10 @@ OpenStatera 采用分层许可证模式。该模式在**首次公开发布前一
 
 ## 贡献
 我们只在贡献者许可协议（`CLA.md`）下接受外部贡献。这样版权 100% 归许可方所有——这是 L1 双重许可和 L2 采用 FCL 的前提。
+
+对开放内容（`community/packs/`，CC BY-SA 4.0）的贡献只需 DCO 签署（提交信息中的 `Signed-off-by:` 行），无需再许可权利。
+
+开放内容包在本仓库中发布，可作为库文件导入 CISO Assistant。它们不会提交到其他项目的仓库。
 
 ## 许可证稳定承诺
 某个版本一经以某一许可证发布，该版本将始终保持该许可证。未来版本只可能改为**更宽松**的条款。

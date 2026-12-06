@@ -2,8 +2,9 @@
 
 English | [中文](CONTENT-EULA.cn.md)
 
-> Draft for legal review. Applies to L2 content: jurisdiction packs, translations,
+> Draft for legal review. Applies to L2 content: maintained EU jurisdiction packs, translations,
 > interpretation notes, crosswalks, evidence templates and the regulatory update feed.
+> Open packs in `community/packs/` (CC BY-SA 4.0) are not covered by this agreement.
 
 1. **Licence**: non-exclusive, non-transferable right to use the content for the
    subscriber's own internal governance and compliance work, on the number of

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # 自主可控原则 —— 运行时不依赖美国服务
 
 [English](sovereignty.md) | 中文

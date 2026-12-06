@@ -33,4 +33,5 @@ Use the consolidated text on EUR-Lex as the only source.
 ## Outcome
 - Up to date → use as is.
 - Gaps → fix via upstream pull request (AGPL, under their CLA) – good first
-  contribution and contact point with intuitem. Keep our own Asia packs separate (L2).
+  contribution and contact point with intuitem. Our own packs stay in the OpenStatera
+  repository (Asia packs open, CC BY-SA 4.0) and are not contributed upstream.

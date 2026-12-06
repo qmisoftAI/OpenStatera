@@ -31,10 +31,11 @@ node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basi
 | 层 | 路径 | 许可证 |
 |---|---|---|
 | L0 CISO Assistant | 不在本仓库中 | AGPL-3.0（intuitem） |
-| L1 社区版 | `community/`、`tools/`、`schemas/` | AGPL-3.0-only **或** 商业许可证 |
+| L1 社区版 | `community/packages/`、`tools/` | AGPL-3.0-only **或** 商业许可证 |
+| 开放内容 | `community/packs/`（所有亚洲内容包） | CC BY-SA 4.0 |
 | L2 企业版 | `enterprise/` | Fair Core License 1.0（两年后转为 Apache-2.0） |
-| L2 内容 | 单独分发的已签名内容包 | 内容订阅 |
-| 规范 | `docs/oscal-profile.md`、`docs/ns/` | CC BY 4.0 |
+| L2 内容 | 单独分发的已签名内容包（持续维护的欧盟内容） | 内容订阅 |
+| 规范 | `docs/oscal-profile.md`、`docs/ns/`、`schemas/` | CC BY 4.0 / Apache-2.0（模式文件） |
 
 详情见 [LICENSING.cn.md](LICENSING.cn.md) · 贡献须签署 [CLA](CLA.cn.md)。
 
@@ -55,8 +56,8 @@ OpenStatera/
 ├── docs/                        架构、OSCAL 扩展、命名空间页面、自主可控、内容流程、MCP 配置
 ├── deploy/                      自主可控部署的 compose 叠加文件、环境变量与策略示例
 ├── tools/                       许可证文件头与分层边界检查
-├── boarding/                    CISO Assistant 核心的首次测试（内部资料）
-└── concepts/                    产品策略与决策（内部资料，见下方说明）
+├── boarding/                    CISO Assistant 核心的实践测试记录
+└── concepts/                    公开的概念说明：法规、主权与亚洲要求、标准化路径
 ```
 
 ## 设计原则
@@ -65,8 +66,8 @@ OpenStatera/
 3. **智能体提议，人工批准：** 只用本地AI，合规决定须经人工签核。
 4. **净室原则：** 不使用其他治理产品的代码、模板或文本；不收录受版权保护的标准原文。
 
-## 内部资料
-`concepts/`（策略、成本、市场）和 `boarding/` 为内部规划文档。将本仓库公开之前，请将它们移至私有仓库。
+## 概念说明
+`concepts/` 包含公开的概念说明（法规与认证、主权与亚洲要求、标准化路径）。商业规划不在本仓库中。
 
 名称："Open" 代表开放架构，"Statera" 为拉丁语，意为"天平、平衡"。商标检索尚未完成。
 

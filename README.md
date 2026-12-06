@@ -35,10 +35,11 @@ node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basi
 | Layer | Path | Licence |
 |---|---|---|
 | L0 CISO Assistant | not in this repo | AGPL-3.0 (intuitem) |
-| L1 Community | `community/`, `tools/`, `schemas/` | AGPL-3.0-only **or** commercial licence |
+| L1 Community | `community/packages/`, `tools/` | AGPL-3.0-only **or** commercial licence |
+| Open content | `community/packs/` (all Asian packs) | CC BY-SA 4.0 |
 | L2 Enterprise | `enterprise/` | Fair Core License 1.0 (Apache-2.0 after two years) |
-| L2 Content | separate signed packs | Content subscription |
-| Spec | `docs/oscal-profile.md`, `docs/ns/` | CC BY 4.0 |
+| L2 Content | separate signed packs (maintained EU content) | Content subscription |
+| Spec | `docs/oscal-profile.md`, `docs/ns/`, `schemas/` | CC BY 4.0 / Apache-2.0 (schemas) |
 
 Details: [LICENSING.md](LICENSING.md) · contributions under the [CLA](CLA.md).
 
@@ -59,8 +60,8 @@ OpenStatera/
 ├── docs/                        architecture, OSCAL profile, namespace page, sovereignty, content workflow, MCP setup
 ├── deploy/                      sovereign compose overlay, env and policy examples
 ├── tools/                       licence header and boundary checks
-├── boarding/                    first test of the CISO Assistant core (internal)
-└── concepts/                    product strategy and decisions (internal – see note)
+├── boarding/                    hands-on test notes for the CISO Assistant core
+└── concepts/                    public concept notes: regulation, sovereignty/Asia, standardisation
 ```
 
 ## Design rules
@@ -69,8 +70,8 @@ OpenStatera/
 3. **Agents propose, humans approve:** local AI only, human sign-off for compliance decisions.
 4. **Clean room:** no code, templates or texts from other governance products; no licensed standard texts.
 
-## Internal material
-`concepts/` (strategy, costs, market) and `boarding/` are internal planning documents.
-Move them to a private repository before making this repository public.
+## Concept notes
+`concepts/` holds the public concept notes (regulation and certification, sovereignty and
+Asian requirements, standardisation path). Commercial planning is kept outside this repository.
 
 Name: "Open" for open architecture, "Statera" Latin for balance/scale. Trademark check pending.

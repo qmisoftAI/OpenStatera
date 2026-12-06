@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Connecting Chen (or any MCP agent)
 
 English | [中文](chen-mcp.cn.md)

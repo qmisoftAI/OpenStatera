@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # 内容流程（新增法域内容包）
 
 [English](content-workflow.md) | 中文
@@ -10,4 +11,4 @@
 6. 仅 L2：在私有内容仓库中对内容包目录签名（`signPack`），通过更新订阅发布；客户使用 `openstatera-pack import` 导入。
 7. 新的命名空间名称 → `docs/ns/oscal/1.0.md` + `schemas/openstatera-ns-1.0.json` + 校验器。
 
-免费的社区内容位于 `community/packs/`（AGPL）。付费内容绝不进入本仓库。
+开放内容位于 `community/packs/`（CC BY-SA 4.0；包括所有亚洲内容包）。付费的欧盟内容绝不进入本仓库。
