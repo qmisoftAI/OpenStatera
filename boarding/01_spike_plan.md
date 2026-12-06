@@ -25,6 +25,7 @@
 ## Result log
 | Date | Gate | Result | Notes |
 |---|---|---|---|
-| | 1 – AI Act current | | |
-| | 2 – offline | | |
-| | Decision | | lean plan holds / adjust |
+| 2026-12-06 | 1 – AI Act current | Gaps found | The bundled AI Act library predates the Digital Omnibus on AI (Reg. (EU) 2026/1744). OpenStatera content follows the amended text. |
+| 2026-12-06 | 2 – offline, step 1 inventory | **Promising** (runtime test pending) | Images: `ghcr.io/intuitem/ciso-assistant-community/{backend,frontend,mcp}`, `qdrant/qdrant:v1.19.1`, `caddy:2.11.4`; upstream uses `pull_policy: always` and `DJANGO_DEBUG=True` → overridden in `deploy/compose.sovereign.yml`. No telemetry/update check found in code scan; external endpoints only for optional integrations (Microsoft/Google mail, AWS/Azure storage – off by default). AI: Ollama or OpenAI-compatible local endpoint configurable; embeddings baked into the image with `HF_HUB_OFFLINE=1`. Latest release v4.4.0. |
+| | 2 – offline, steps 2–5 | open | Needs Docker (run on the workstation) |
+| 2026-12-06 | Decision | Lean plan holds | Core platform confirmed so far; regulatory content is maintained in OpenStatera packs. Offline run (gate 2, steps 2–5) pending. |
