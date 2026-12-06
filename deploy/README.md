@@ -12,3 +12,9 @@ English | [中文](README.cn.md)
 
 API paths in `policy.example.json` and in the adapters follow the CISO Assistant REST API
 and must be verified against your installed version.
+
+## Isolated local prototype
+For a first test on a workstation, add `compose.prototype.yml` as a third file: own compose project
+`openstatera-proto`, own container names (`osp-…`), own data folder, non-standard ports on 127.0.0.1
+only (UI 18443, registry 15000). Settings in `prototype.env`; steps in `boarding/06_local_prototype.md`,
+helper `boarding/scripts/prototype.ps1`.

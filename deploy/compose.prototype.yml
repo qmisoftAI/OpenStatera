@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# Isolated local prototype – third layer on top of the upstream file and the sovereign overlay:
+#   docker compose -p openstatera-proto --env-file deploy/prototype.env \
+#     -f <ciso-assistant>/docker-compose.yml -f deploy/compose.sovereign.yml -f deploy/compose.prototype.yml up -d
+# Isolation: own project name (networks/volumes prefixed), own container names, own data folder,
+# non-standard host ports bound to 127.0.0.1 only. Needs Docker Compose >= 2.24.4 (!override/!reset).
+services:
+  backend:
+    container_name: osp-backend
+    environment:
+      - CISO_ASSISTANT_URL=${OSP_URL:-https://localhost:18443}
+    volumes: !override
+      - ${OSP_DATA_DIR:?set OSP_DATA_DIR}/db:/code/db
+  huey:
+    container_name: osp-huey
+    environment:
+      - CISO_ASSISTANT_URL=${OSP_URL:-https://localhost:18443}
+    volumes: !override
+      - ${OSP_DATA_DIR}/db:/code/db
+  frontend:
+    container_name: osp-frontend
+    environment:
+      - PUBLIC_BACKEND_API_EXPOSED_URL=${OSP_URL:-https://localhost:18443}/api
+  mcp:
+    container_name: osp-mcp
+    environment:
+      - CA_MCP_ALLOWED_HOSTS=localhost:${OSP_HTTPS_PORT:-18443}
+  qdrant:
+    container_name: osp-qdrant
+    ports: !reset []        # not published – reachable only inside the isolated network
+    volumes: !override
+      - ${OSP_DATA_DIR}/qdrant:/qdrant/storage
+  caddy:
+    container_name: osp-caddy
+    environment:
+      - CISO_ASSISTANT_URL=${OSP_URL:-https://localhost:18443}
+    ports: !override
+      - 127.0.0.1:${OSP_HTTPS_PORT:-18443}:${OSP_HTTPS_PORT:-18443}
+    volumes: !override
+      - ${OSP_DATA_DIR}/db/caddy:/data/caddy

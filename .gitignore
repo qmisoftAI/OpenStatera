@@ -13,3 +13,6 @@ Thumbs.db
 
 # internal material lives in the private repository
 private/
+
+# local environment files (prototype.env etc.)
+*.env
