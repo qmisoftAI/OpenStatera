@@ -74,4 +74,12 @@ OpenStatera/
 `concepts/` holds the public concept notes (regulation and certification, sovereignty and
 Asian requirements, standardisation path). Commercial planning is kept outside this repository.
 
-Name: "Open" for open architecture, "Statera" Latin for balance/scale. Trademark check pending.
+## Using the name
+"Open" stands for open architecture, "Statera" is Latin for balance or scale.
+
+You are welcome to use the name OpenStatera to talk about the project, write about it,
+teach it, and say that your work is "for OpenStatera" or "compatible with OpenStatera".
+Packs and tools built on it are very welcome.
+
+If you publish a modified version of the code or of a pack, please give it a different
+name and mention what you changed – so users can always tell versions apart.
