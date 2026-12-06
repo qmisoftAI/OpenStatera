@@ -59,6 +59,17 @@ real demand. No protocol code is part of the core.
 | Personal Agent Protocol (Poppy) | A person's agent signs in and acts at a company; scopes, signed approvals | Considered – design-for, adapter on demand |
 | ANP (Agent Network Protocol) | Open agent network, decentralised identity | Watched |
 
+**Gateway as independent hub (default).** Every MCP server and every agent is registered at the
+gateway; this registry is the AI inventory. Agents (e.g. a personal orchestrator agent, workflow
+automation) connect through the gateway, never directly to each other's tools:
+- authorized managers grant scopes per agent, server and tool, with an expiry date;
+- within a granted scope an agent may act – and may decide on requests of other agents;
+- outside its scope, or for irreversible actions, the request goes to the manager approval queue;
+- unknown agents, servers or tools are denied;
+- every grant, revocation and decision is written to the audit log;
+- agents can read the inventory, but cannot change it.
+The governed agents are never the enforcement point for themselves (separation of duties).
+
 **Neutral gateway event model.** Every agent action the gateway sees carries:
 - `reversible` – can the action be undone?
 - `touches-personal-data` – does it read or change personal data?
