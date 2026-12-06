@@ -2,7 +2,8 @@
 
 English | [中文](README.cn.md)
 
-1. Mirror the CISO Assistant images into your own registry (`boarding/scripts/mirror-images.sh`).
+1. Mirror the images into your own registry: `boarding/scripts/mirror-images.sh <registry> <version>`
+   (CISO Assistant backend, frontend, mcp; Qdrant; Caddy – community images only).
 2. Copy `.env.example` to `.env`, set `REGISTRY` and a pinned `L0_VERSION`.
 3. Start L0 with the upstream compose file plus `compose.sovereign.yml`.
 4. Run `boarding/scripts/offline-check.sh` – no container may reach the internet.

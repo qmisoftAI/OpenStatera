@@ -8,7 +8,8 @@ ok(){ echo "PASS  $*"; }; ko(){ echo "FAIL  $*"; FAILS=$((FAILS+1)); }; FAILS=0
 # 1. no internet from inside the backend container (expect failure = good)
 BACK=$(docker ps --format '{{.Names}}' | grep -i backend | head -1)
 if [ -n "$BACK" ]; then
-  if docker exec "$BACK" sh -c 'command -v curl >/dev/null && curl -s -m 5 https://example.com >/dev/null'; then
+  # the backend image has python3 but not necessarily curl
+  if docker exec "$BACK" python3 -c "import urllib.request; urllib.request.urlopen('https://example.com', timeout=5)" >/dev/null 2>&1; then
     ko "backend container can reach the internet"
   else ok "backend container has no internet route"; fi
 else ko "no backend container found"; fi

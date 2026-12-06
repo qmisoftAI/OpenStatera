@@ -1,17 +1,33 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
-# Overlay for the upstream CISO Assistant compose file:
+# Overlay for the upstream CISO Assistant compose file (checked against upstream main, 2026-12-06):
 #   docker compose -f <ciso-assistant>/docker-compose.yml -f deploy/compose.sovereign.yml up -d
-# - images only from your own registry (mirror them once with boarding/scripts/mirror-images.sh)
-# - internal network without internet route
-# Service names (backend, frontend, ...) must match the upstream file – verify in the boarding spike.
+# - images only from your own registry (mirror once with boarding/scripts/mirror-images.sh)
+# - never pull at runtime (upstream uses pull_policy: always)
+# - default network without internet route; only caddy joins "edge" to publish the UI
+# - production settings (no Django debug)
 services:
   backend:
     image: ${REGISTRY:?set REGISTRY}/intuitem/ciso-assistant-community/backend:${L0_VERSION:?pin a version}
-    networks: [governance]
+    pull_policy: never
+    environment:
+      - DJANGO_DEBUG=False
+  huey:
+    image: ${REGISTRY}/intuitem/ciso-assistant-community/backend:${L0_VERSION}
+    pull_policy: never
   frontend:
     image: ${REGISTRY}/intuitem/ciso-assistant-community/frontend:${L0_VERSION}
-    networks: [governance, edge]
+    pull_policy: never
+  mcp:                      # optional profile "mcp"
+    image: ${REGISTRY}/intuitem/ciso-assistant-community/mcp:${L0_VERSION}
+    pull_policy: never
+  qdrant:                   # vector store for the local AI assistant (Qdrant, Berlin)
+    image: ${REGISTRY}/qdrant/qdrant:${QDRANT_VERSION:-v1.19.1}
+    pull_policy: never
+  caddy:                    # reverse proxy, TLS internal
+    image: ${REGISTRY}/library/caddy:${CADDY_VERSION:-2.11.4}
+    pull_policy: never
+    networks: [default, mcp, edge]
 networks:
-  governance:
-    internal: true        # no route to the internet
-  edge: {}                # only for reaching the UI from your LAN / reverse proxy
+  default:
+    internal: true          # no route to the internet
+  edge: {}                  # only to publish the UI on 127.0.0.1:8443 / your LAN
