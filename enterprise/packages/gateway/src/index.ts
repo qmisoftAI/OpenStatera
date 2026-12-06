@@ -10,7 +10,7 @@ import { AuditLog } from "./audit.js";
 import { ApprovalQueue, type Proposal } from "./queue.js";
 import { type Policy, allowedTool, allowedPath } from "./policy.js";
 import type { L0 } from "./l0.js";
-export * from "./audit.js"; export * from "./queue.js"; export * from "./policy.js"; export * from "./l0.js";
+export * from "./audit.js"; export * from "./queue.js"; export * from "./policy.js"; export * from "./l0.js"; export * from "./hub.js";
 
 type Json = Record<string, unknown>;
 interface Rpc { jsonrpc: "2.0"; id?: number | string | null; method: string; params?: Json; }

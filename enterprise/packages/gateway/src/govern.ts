@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
+// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+/**
+ * openstatera-govern – manager CLI for the governance hub.
+ * The acting person is the signed-in OS user (never an environment variable); only registered
+ * managers can change the registry or grants. Every action is audited.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { userInfo } from "node:os";
+import { GovernanceHub } from "./hub.js";
+
+const hub = new GovernanceHub(process.env.OPENSTATERA_DATA_DIR ?? "./data");
+const me = userInfo().username;
+const [, , cmd, ...a] = process.argv;
+const flag = (n: string) => { const i = a.indexOf(`--${n}`); return i >= 0 ? a[i + 1] : undefined; };
+const json = (f: string) => JSON.parse(readFileSync(f, "utf8"));
+const out = (v: unknown) => console.log(typeof v === "string" ? v : JSON.stringify(v, null, 2));
+const usage = `usage (acting user: ${me}):
+  init <display-name> [--four-eyes]           first manager = you
+  manager-add <id> <os-user> <display-name>
+  agent-add <agent.json> | server-add <server.json>
+  grant <agent> <server> <tool|*> --days N --reason "…" [--decider <agent>]
+  confirm <grant-id> | revoke <grant-id> | revoke-agent <agent>
+  grants | requests [status] | approve <request-id> | reject <request-id>
+  inventory [--cyclonedx] [--out file] | verify-log`;
+try {
+  switch (cmd) {
+    case "init": out(hub.init(me, a[0] ?? me, a.includes("--four-eyes"))); break;
+    case "manager-add": hub.addManager(me, { id: a[0], osUser: a[1], name: a[2] ?? a[0] }); out("ok"); break;
+    case "agent-add": hub.registerAgent(me, json(a[0])); out("ok"); break;
+    case "server-add": hub.registerServer(me, json(a[0])); out("ok"); break;
+    case "grant": out(hub.grant(me, { agent: a[0], server: a[1], tool: a[2], days: Number(flag("days")), reason: flag("reason") ?? "", decider: flag("decider") })); break;
+    case "confirm": out(hub.confirm(me, a[0])); break;
+    case "revoke": out(hub.revoke(me, a[0])); break;
+    case "revoke-agent": out(`revoked ${hub.revokeAgent(me, a[0])} grant(s)`); break;
+    case "grants": out(hub.grants()); break;
+    case "requests": out(hub.requests().filter(r => !a[0] || r.status === a[0])); break;
+    case "approve": case "reject": out(hub.decideAsManager(me, a[0], cmd === "approve")); break;
+    case "inventory": {
+      const v = a.includes("--cyclonedx") ? hub.cyclonedx() : hub.inventory(); const f = flag("out");
+      if (f) { writeFileSync(f, JSON.stringify(v, null, 2)); out(`written ${f}`); } else out(v); break; }
+    case "verify-log": out(hub.verifyLog()); break;
+    default: console.error(usage); process.exit(2);
+  }
+} catch (e) { console.error((e as Error).message); process.exit(1); }

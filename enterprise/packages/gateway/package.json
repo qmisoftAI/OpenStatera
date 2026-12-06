@@ -1,5 +1,6 @@
 { "name": "@openstatera-enterprise/gateway", "version": "0.1.0", "type": "module",
-  "description": "Agent gateway: MCP server with per-agent tool policy, approval queue for write actions and hash-chained audit log",
+  "description": "Agent gateway and governance hub: registry of agents and MCP servers (AI inventory), manager grants, decision rule, approval queue and hash-chained audit log",
   "license": "SEE LICENSE IN ../../LICENSE",
   "main": "dist/src/index.js", "types": "dist/src/index.d.ts",
-  "bin": { "openstatera-gateway": "dist/src/main.js", "openstatera-approve": "dist/src/approve.js" } }
+  "bin": { "openstatera-gateway": "dist/src/main.js", "openstatera-approve": "dist/src/approve.js",
+           "openstatera-govern": "dist/src/govern.js", "openstatera-emulate": "dist/src/emulate.js" } }
