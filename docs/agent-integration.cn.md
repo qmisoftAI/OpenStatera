@@ -151,4 +151,5 @@ stdio 用 `command`/`args`/`env`/`cwd`，HTTP 用 `url`/`headers`；密钥写作
 - 智能体侧（stdio 与 HTTP）：`deploy/examples/agent-client.example.json`、`deploy/examples/agent-client-http.example.json`
 - 代理侧：`deploy/examples/hub-proxy.example.json`（stdio 与 HTTP 服务器）
 - 参考客户端：`community/packages/gateway/examples/reference-agent.mjs`
+- 将 n8n 作为受治理智能体：[n8n 批准执行器模式](n8n-approval-executor.md)（英文）；冒烟测试工作流：`deploy/examples/n8n/`
 - 给在智能体中实现本标准的编码智能体的说明：`docs/AGENTS-integration-block.md`

@@ -1,0 +1,15 @@
+{
+  "id": "n8n-smoke-mcp",
+  "name": "n8n smoke test MCP",
+  "purpose": "Test only: echo tool without side effects for the governance smoke test",
+  "owner": "manager-a",
+  "riskClass": "minimal",
+  "tools": [
+    {
+      "name": "openstatera_smoke_echo",
+      "description": "Echo with timestamp, no side effects",
+      "reversible": true,
+      "personalData": false
+    }
+  ]
+}

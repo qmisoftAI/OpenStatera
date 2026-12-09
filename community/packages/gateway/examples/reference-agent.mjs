@@ -9,7 +9,8 @@
  * Library:  import { GovernedClient } from "./reference-agent.mjs"
  * CLI:      OPENSTATERA_URL=http://127.0.0.1:18700/mcp OPENSTATERA_TOKEN=... node reference-agent.mjs <command>
  *   list                                   tools offered to this agent
- *   call <tool> '<json args>' "<reason>"   governed call
+ *   call <tool> '<json args>' "<reason>"   governed call; '@file.json' reads the arguments from a file
+ *                                          (use that from Windows PowerShell 5.1, which mangles quotes)
  *   status <id> | execute <id> | wait <id> request handling (wait = poll once a minute, then execute once)
  *   mine                                   my open requests and requests delegated to me
  */
@@ -105,7 +106,8 @@ if (import.meta.url === `file://${process.argv[1]}` || import.meta.url.endsWith(
   const show = v => console.log(JSON.stringify(v, null, 2));
   try {
     if (cmd === "list") show((await c.connect()).map(t => `${t.name} – ${t.description ?? ""}`));
-    else if (cmd === "call") { await c.connect(); const r = await c.call(a, b ? JSON.parse(b) : {}, reason ?? "");
+    else if (cmd === "call") { await c.connect(); const raw = b?.startsWith("@") ? (await import("node:fs")).readFileSync(b.slice(1), "utf8") : b;
+      const r = await c.call(a, raw ? JSON.parse(raw) : {}, reason ?? "");
       show(r); if (r.outcome === "pending") console.error(`Approval needed from ${r.waitingFor}. Request id ${r.id}. Do not resend; use: wait ${r.id}`); }
     else if (cmd === "status") { c.minPollMs = 0; show(await c.status(a)); }
     else if (cmd === "execute") show(await c.execute(a));

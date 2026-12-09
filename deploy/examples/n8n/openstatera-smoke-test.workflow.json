@@ -1,0 +1,56 @@
+{
+  "name": "OpenStatera smoke test (MCP server)",
+  "nodes": [
+    {
+      "id": "8e2f301f-8745-4356-b4c8-5bf759babb93",
+      "name": "OpenStatera smoke MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "d4612208-daf9-4c59-86ec-0f651d53272b",
+      "parameters": {
+        "authentication": "bearerAuth",
+        "path": "openstatera-smoke"
+      }
+    },
+    {
+      "id": "70ac17b1-dd47-4bc8-95c3-1d625f96be4c",
+      "name": "openstatera_smoke_echo",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        240
+      ],
+      "parameters": {
+        "name": "openstatera_smoke_echo",
+        "description": "Smoke test for OpenStatera governance. Returns the given text with a timestamp. No side effects. Input: any short text, e.g. \"hello\".",
+        "jsCode": "// OpenStatera smoke test: answers with an echo and a timestamp. No side effects, no data stored.\nconst input = typeof query === 'string' ? query : JSON.stringify(query);\nreturn JSON.stringify({ ok: true, echo: input, at: new Date().toISOString(), note: 'OpenStatera smoke test - no side effects' });"
+      }
+    }
+  ],
+  "connections": {
+    "openstatera_smoke_echo": {
+      "ai_tool": [
+        [
+          {
+            "node": "OpenStatera smoke MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "description": "Separate test MCP server for smoke-test.ps1 (OpenStatera agent integration standard). After import: choose a Bearer credential in the trigger, activate the workflow. Production URL: http://127.0.0.1:5678/mcp/openstatera-smoke"
+  }
+}

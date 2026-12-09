@@ -168,4 +168,5 @@ Run these with a real hub (see `deploy/examples/`). All must pass before product
 - Agent side, stdio and HTTP: `deploy/examples/agent-client.example.json`, `deploy/examples/agent-client-http.example.json`
 - Proxy side: `deploy/examples/hub-proxy.example.json` (stdio and HTTP servers)
 - Reference client: `community/packages/gateway/examples/reference-agent.mjs`
+- n8n as a governed agent: [n8n approval executor pattern](n8n-approval-executor.md); smoke-test workflow: `deploy/examples/n8n/`
 - Instructions for a coding agent that implements this standard in an agent: `docs/AGENTS-integration-block.md`
