@@ -39,6 +39,7 @@
 - 任何组件都不访问互联网。L0 及所有镜像均来自自建镜像仓库。
 
 ## 智能体互操作（AAIF 协议）
+- **集成标准**：智能体和 MCP 服务器的登记、身份与规则——[agent-integration.cn.md](agent-integration.cn.md)。
 - **MCP**：两个服务器都实现了 MCP（基于 stdio 的 JSON-RPC，协议版本 2025-06-18），不依赖 SDK。
 - **A2A**：计划中——提供一个 A2A 智能体卡片，开放 `find_controls` / `get_control`，使其他智能体能以智能体对智能体的方式提出合规问题。
 - **AGENTS.md**：面向编程智能体的仓库规则。

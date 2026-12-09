@@ -11,11 +11,11 @@
  * - An optional "_reason" argument is recorded and stripped before forwarding.
  */
 import { GovernanceHub, type CallRequest } from "./hub.js";
-import { Upstream, type UpstreamDef, type UpstreamTool } from "./upstream.js";
+import { createUpstream, type McpUpstream, type UpstreamDef, type UpstreamTool } from "./upstream.js";
 
 type Json = Record<string, unknown>;
 interface Rpc { jsonrpc: "2.0"; id?: number | string | null; method: string; params?: Json; }
-export interface ProxyConfig { agent: string; servers: Record<string, UpstreamDef>; }
+export interface ProxyConfig { agent: string; servers: Record<string, UpstreamDef>; http?: { host?: string; port: number }; }
 
 const SEP = "__";
 const GOV = [
@@ -30,9 +30,9 @@ const GOV = [
 ];
 
 export class HubProxy {
-  private readonly up = new Map<string, Upstream>();
+  private readonly up = new Map<string, McpUpstream>();
   constructor(private readonly hub: GovernanceHub, private readonly cfg: ProxyConfig,
-              upstreamFactory: (id: string, d: UpstreamDef) => Upstream = (id, d) => new Upstream(id, d)) {
+              upstreamFactory: (id: string, d: UpstreamDef) => McpUpstream = createUpstream) {
     for (const [id, d] of Object.entries(cfg.servers)) this.up.set(id, upstreamFactory(id, d));
   }
   get agent() { return this.cfg.agent; }

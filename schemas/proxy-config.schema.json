@@ -1,0 +1,29 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0 – OpenStatera hub proxy configuration (one file per governed agent, owned by a manager)",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstatera.org/schemas/proxy-config-0.1.json",
+  "title": "OpenStatera hub proxy configuration",
+  "type": "object",
+  "required": ["agent", "servers"],
+  "properties": {
+    "agent": { "type": "string", "description": "Registered agent id this proxy serves" },
+    "http": { "type": "object", "required": ["port"], "additionalProperties": false,
+      "properties": { "host": { "enum": ["127.0.0.1", "::1", "localhost"] }, "port": { "type": "integer", "minimum": 1, "maximum": 65535 } } },
+    "servers": {
+      "type": "object",
+      "description": "Keys are registered server ids",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "command": { "type": "string" }, "args": { "type": "array", "items": { "type": "string" } },
+          "env": { "type": "object", "additionalProperties": { "type": "string" } }, "cwd": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "headers": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Secrets as ${ENV_NAME}" },
+          "timeoutMs": { "type": "integer", "minimum": 1000 }
+        },
+        "oneOf": [ { "required": ["command"] }, { "required": ["url"] } ]
+      }
+    }
+  }
+}

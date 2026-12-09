@@ -9,7 +9,7 @@
  * - every change and decision goes to the hash-chained audit log.
  * Governed agents are never the enforcement point for themselves.
  */
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { AuditLog } from "./audit.js";
@@ -39,6 +39,7 @@ export interface CallRequest {
 }
 
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+const sha = (v: string) => createHash("sha256").update(v).digest("hex");
 const checkId = (kind: string, id: string) => {
   if (typeof id !== "string" || !ID_RE.test(id) || id.includes("__")) throw new Error(`invalid ${kind} id '${id}'`); };
 export const RISK_CLASSES = ["minimal", "limited", "high"] as const;
@@ -128,6 +129,7 @@ export class GovernanceHub {
     r.agents = r.agents.filter(x => x.id !== id);
     (r.retired ??= []).push({ type: "agent", id, name: a.name, retiredAt: this.now().toISOString(), retiredBy: by.id });
     this.write("registry.json", r); this.audit.append(by.id, "agent:deregister", a);
+    const tk = this.tokens(); if (tk.some(t => t.agent === id)) { this.write("tokens.json", tk.filter(t => t.agent !== id)); this.audit.append(by.id, "token:revoke", { agent: id }); }
     return this.revokeWhere(by.id, g => g.agent === id || g.decider === id, "grant:revoke-orphan", { agent: id });
   }
   /** Decommission an MCP server: removed from the inventory, all grants on it revoked, kept in history. */
@@ -237,6 +239,31 @@ export class GovernanceHub {
     return this.settle(id, "pending-delegate", agent, approve, "delegate");
   }
 
+  // ---------- agent tokens (identity for HTTP transport) ----------
+  /** Issue a new access token for an agent. Returned once; only its SHA-256 is stored. Replaces an older token. */
+  issueToken(actor: string, agent: string): string {
+    const by = this.manager(actor);
+    if (!this.registry().agents.some(a => a.id === agent)) throw new Error(`unknown agent ${agent}`);
+    const token = `ost_${agent}_${randomBytes(24).toString("base64url")}`;
+    const all = this.tokens().filter(t => t.agent !== agent);
+    all.push({ agent, sha256: sha(token), issuedBy: by.id, issuedAt: this.now().toISOString() });
+    this.write("tokens.json", all); this.audit.append(by.id, "token:issue", { agent });
+    return token;
+  }
+  revokeToken(actor: string, agent: string): boolean {
+    const by = this.manager(actor); const all = this.tokens(); const n = all.filter(t => t.agent !== agent);
+    if (n.length === all.length) return false;
+    this.write("tokens.json", n); this.audit.append(by.id, "token:revoke", { agent }); return true;
+  }
+  /** The agent a presented token belongs to, or undefined. Constant-time comparison; refusals are audited. */
+  agentForToken(token: string): string | undefined {
+    const h = Buffer.from(sha(token), "hex");
+    const hit = this.tokens().find(t => { const b = Buffer.from(t.sha256, "hex"); return b.length === h.length && timingSafeEqual(b, h); });
+    if (!hit || !this.registry().agents.some(a => a.id === hit.agent)) { this.audit.append("gateway", "refused:bad-token", {}); return undefined; }
+    return hit.agent;
+  }
+  private tokens(): { agent: string; sha256: string; issuedBy: string; issuedAt: string }[] { return this.read("tokens.json", []); }
+
   // ---------- execution (one shot) ----------
   /** Hours an approval stays executable. Afterwards the agent has to ask again. */
   static readonly APPROVAL_VALID_HOURS = 24;
@@ -303,6 +330,12 @@ export class GovernanceHub {
     const pending = this.requests().filter(q => (q.status === "pending-manager" || q.status === "pending-delegate")
       && now.getTime() - new Date(q.createdAt).getTime() > 86400000);
     if (pending.length) add("warning", `${pending.length} request(s) waiting longer than 24 h`);
+    // agent rule A8.2: no resending to get around a pending decision
+    const same = new Map<string, number>();
+    for (const q of this.requests()) if (q.status === "pending-manager" || q.status === "pending-delegate") {
+      const k = `${q.agent}|${q.server}|${q.tool}|${JSON.stringify(q.args)}`; same.set(k, (same.get(k) ?? 0) + 1); }
+    for (const [k, n] of same) if (n >= 3) { const [ag, sv, tl] = k.split("|");
+      add("warning", `agent ${ag} sent the same pending call ${sv}/${tl} ${n} times – possible resend loop (agent rule A8.2)`); }
     const log = this.verifyLog(); if (!log.ok) add("error", `audit log broken at entry ${log.brokenAt}`);
     return { ok: !f.some(x => x.level === "error"), findings: f };
   }

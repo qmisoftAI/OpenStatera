@@ -1,0 +1,10 @@
+{
+  "//": "Agent side, HTTP transport: ONE MCP server entry, the hub proxy. The token comes from the environment / secret store (openstatera-govern token <agent>), never from this file. Remove all direct entries to the real servers.",
+  "mcpServers": {
+    "openstatera": {
+      "type": "http",
+      "url": "http://127.0.0.1:18700/mcp",
+      "headers": { "Authorization": "Bearer ${OPENSTATERA_TOKEN}" }
+    }
+  }
+}

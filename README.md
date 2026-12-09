@@ -94,7 +94,7 @@ OpenStatera/
 ## Design rules
 1. **Sovereign runtime:** no US cloud services, model APIs, telemetry or update checks at runtime ([docs/sovereignty.md](docs/sovereignty.md)).
 2. **Multi-jurisdiction:** EU AI Act plus Asian packs as data on one control set.
-3. **Agents propose, humans approve:** local AI only, human sign-off for compliance decisions.
+3. **Agents propose, humans approve:** local AI only, human sign-off for compliance decisions. Agents connect through the hub proxy as defined in the [agent integration standard](docs/agent-integration.md).
 4. **Clean room:** no code, templates or texts from other governance products; no licensed standard texts.
 
 ## Concept notes

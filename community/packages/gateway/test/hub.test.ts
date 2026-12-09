@@ -96,3 +96,11 @@ test("inventory: removed tool or decommissioned agent revokes grants; check repo
   assert.ok(c.ok); assert.ok(c.findings.some(f => f.level === "warning" && /high risk/.test(f.what)));
   assert.ok(c.findings.some(f => /owner 'nobody'/.test(f.what)));
 });
+
+test("check warns when an agent resends the same pending call (rule A8.2)", () => {
+  const { hub } = setup();
+  for (let i = 0; i < 3; i++) hub.request("orchestrator", "wf", "send", { to: "all" }, "x");
+  hub.request("orchestrator", "wf", "send", { to: "team" }, "x");
+  const w = hub.check().findings.filter(f => /resend loop/.test(f.what));
+  assert.equal(w.length, 1); assert.match(w[0].what, /3 times/);
+});

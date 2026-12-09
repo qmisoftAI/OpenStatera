@@ -23,6 +23,7 @@ const usage = `usage (acting user: ${me}):
   agent-remove <id> | server-remove <id>     decommission; revokes the related grants
   check                                      completeness and hygiene check of the inventory
   pending                                    requests waiting for a manager
+  token <agent> | token-revoke <agent>       access token for an agent using the HTTP proxy (shown once)
   grant <agent> <server> <tool|*> --days N --reason "…" [--decider <agent>]
   confirm <grant-id> | revoke <grant-id> | revoke-agent <agent>
   grants | requests [status] | approve <request-id> | reject <request-id>
@@ -39,6 +40,8 @@ try {
       out(c.ok ? "inventory OK" : "inventory has errors"); if (!c.ok) process.exitCode = 1; break; }
     case "pending": out(hub.requests().filter(r => r.status === "pending-manager")
       .map(r => ({ id: r.id, agent: r.agent, call: `${r.server}/${r.tool}`, why: r.why, reason: r.reason, args: r.args, at: r.createdAt }))); break;
+    case "token": out(hub.issueToken(me, a[0])); console.error("Shown once. Store it in the agent's secret store, never in a prompt or a repository."); break;
+    case "token-revoke": out(hub.revokeToken(me, a[0]) ? "revoked" : "no token"); break;
     case "grant": out(hub.grant(me, { agent: a[0], server: a[1], tool: a[2], days: Number(flag("days")), reason: flag("reason") ?? "", decider: flag("decider") })); break;
     case "confirm": out(hub.confirm(me, a[0])); break;
     case "revoke": out(hub.revoke(me, a[0])); break;

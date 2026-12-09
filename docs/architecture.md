@@ -40,6 +40,7 @@ English | [中文](architecture.cn.md)
 - No component calls the internet. L0 and all images come from your own registry.
 
 ## Agentic interoperability (AAIF protocols)
+- **Integration standard**: registration, identity and rules for agents and MCP servers – [agent-integration.md](agent-integration.md).
 - **MCP**: both servers implement MCP (JSON-RPC over stdio, protocol 2025-06-18), without SDK dependency.
 - **A2A**: planned – an A2A agent card exposing `find_controls` / `get_control` so other agents
   can ask compliance questions agent-to-agent.

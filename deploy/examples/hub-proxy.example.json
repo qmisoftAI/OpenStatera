@@ -1,9 +1,10 @@
 {
-  "//": "Proxy config for one governed agent. Owned by the manager, not writable by the agent. Server ids must match the registry (openstatera-govern server-add). Start: OPENSTATERA_DATA_DIR=<hub data> openstatera-hub-proxy <this file>",
+  "//": "Proxy config for one governed agent (schema: schemas/proxy-config.schema.json). Owned by the manager, not writable by the agent. Server ids must match the registry. Secrets as ${ENV_NAME}: set them in the proxy's environment only (rule S6). Start: OPENSTATERA_DATA_DIR=<hub data> openstatera-hub-proxy <this file>",
   "agent": "orchestrator",
+  "http": { "port": 18700 },
   "servers": {
-    "ciso-assistant-mcp": { "command": "node", "args": ["C:/path/to/ciso-assistant-mcp/dist/index.js"], "env": { "CISO_URL": "https://127.0.0.1:18443" } },
-    "workflow-mcp": { "command": "node", "args": ["C:/path/to/workflow-mcp/server.js"] },
+    "ciso-assistant-mcp": { "command": "node", "args": ["C:/path/to/ciso-assistant-mcp/dist/index.js"], "env": { "CISO_TOKEN": "${CISO_ASSISTANT_TOKEN}" } },
+    "workflow-mcp": { "url": "http://127.0.0.1:5678/mcp/workflows", "headers": { "Authorization": "Bearer ${WORKFLOW_MCP_TOKEN}" } },
     "documents-mcp": { "command": "npx.cmd", "args": ["-y", "some-local-documents-mcp"], "timeoutMs": 30000 }
   }
 }

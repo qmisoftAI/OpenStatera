@@ -1,18 +1,36 @@
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
 // Copyright 2026 The OpenStatera Authors
 /**
- * Client side of the proxy: talks to one real MCP server (stdio subprocess, newline-delimited JSON-RPC).
- * No SDK dependency. Requests initiated by the server (sampling, roots, elicitation) are refused:
- * a governed server must not reach the agent's model or files through the hub.
+ * Client side of the proxy: talks to one real MCP server, either as a stdio subprocess (newline-delimited
+ * JSON-RPC) or over Streamable HTTP. No SDK dependency. Requests initiated by the server (sampling, roots,
+ * elicitation) are refused: a governed server must not reach the agent's model or files through the hub.
  */
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { createInterface } from "node:readline";
 
-export interface UpstreamDef { command: string; args?: string[]; env?: Record<string, string>; cwd?: string; timeoutMs?: number; }
+/** stdio: command (+args, env, cwd). HTTP: url (+headers). Values may reference environment variables as ${NAME}. */
+export interface UpstreamDef {
+  command?: string; args?: string[]; env?: Record<string, string>; cwd?: string;
+  url?: string; headers?: Record<string, string>; timeoutMs?: number;
+}
+/** What the proxy needs from any real MCP server. */
+export interface McpUpstream { readonly id: string; tools(): Promise<UpstreamTool[]>; callTool(name: string, args: unknown): Promise<Record<string, unknown>>; stop(): void; }
+
+/** Replace ${NAME} with the environment variable, so secrets stay out of config files. */
+export const expandEnv = (v: string) => v.replace(/\$\{([A-Z0-9_]+)\}/g, (_, k) => {
+  const x = process.env[k]; if (x === undefined) throw new Error(`environment variable ${k} is not set`); return x; });
+
+export function createUpstream(id: string, d: UpstreamDef): McpUpstream {
+  if (d.url && d.command) throw new Error(`server ${id}: give either url or command, not both`);
+  if (d.url) return new HttpUpstream(id, d);
+  if (d.command) return new Upstream(id, d);
+  throw new Error(`server ${id}: url or command required`);
+}
 export interface UpstreamTool { name: string; description?: string; inputSchema?: unknown; }
 type Json = Record<string, unknown>;
 
-export class Upstream {
+/** stdio upstream. */
+export class Upstream implements McpUpstream {
   private child?: ChildProcessWithoutNullStreams;
   private ready?: Promise<void>;
   private next = 1;
@@ -24,9 +42,10 @@ export class Upstream {
     if (this.ready) return this.ready;
     const win = process.platform === "win32";
     // Node refuses .cmd/.bat without a shell on Windows; the command comes from the manager's config only.
-    const shell = win && /\.(cmd|bat)$/i.test(this.def.command);
-    this.child = spawn(this.def.command, this.def.args ?? [], { cwd: this.def.cwd, shell, windowsHide: true,
-      env: { ...process.env, ...(this.def.env ?? {}) }, stdio: ["pipe", "pipe", "pipe"] });
+    const shell = win && /\.(cmd|bat)$/i.test(this.def.command!);
+    const env = Object.fromEntries(Object.entries(this.def.env ?? {}).map(([k, v]) => [k, expandEnv(v)]));
+    this.child = spawn(this.def.command!, this.def.args ?? [], { cwd: this.def.cwd, shell, windowsHide: true,
+      env: { ...process.env, ...env }, stdio: ["pipe", "pipe", "pipe"] });
     this.child.stderr.on("data", d => process.stderr.write(`[${this.id}] ${d}`));
     this.child.on("exit", code => this.failAll(new Error(`server ${this.id} exited (${code})`)));
     this.child.on("error", e => this.failAll(new Error(`server ${this.id}: ${e.message}`)));
@@ -65,4 +84,61 @@ export class Upstream {
     if (m.error) p.fail(new Error(`server ${this.id}: ${(m.error as Json).message}`)); else p.ok(m.result);
   }
   private failAll(e: Error) { for (const [id, p] of this.pending) { clearTimeout(p.timer); p.fail(e); this.pending.delete(id); } this.ready = undefined; }
+}
+
+/**
+ * Streamable HTTP upstream (MCP 2025-06-18): POST one JSON-RPC message per request; the answer comes as
+ * application/json or as a short text/event-stream. Keeps the session id the server hands out.
+ */
+export class HttpUpstream implements McpUpstream {
+  private session?: string;
+  private ready?: Promise<void>;
+  private next = 1;
+  constructor(readonly id: string, private readonly def: UpstreamDef) {}
+
+  async tools(): Promise<UpstreamTool[]> { await this.start(); return ((await this.call("tools/list", {})) as { tools: UpstreamTool[] }).tools ?? []; }
+  async callTool(name: string, args: unknown): Promise<Record<string, unknown>> { await this.start(); return await this.call("tools/call", { name, arguments: args }) as Record<string, unknown>; }
+  stop() { this.ready = undefined; this.session = undefined; }
+
+  private start(): Promise<void> {
+    if (this.ready) return this.ready;
+    this.ready = (async () => {
+      await this.call("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "openstatera-hub-proxy", version: "0.2.0" } });
+      await this.post({ jsonrpc: "2.0", method: "notifications/initialized" });
+    })();
+    this.ready.catch(() => { this.ready = undefined; });
+    return this.ready;
+  }
+  private headers(): Record<string, string> {
+    const h: Record<string, string> = { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-06-18" };
+    for (const [k, v] of Object.entries(this.def.headers ?? {})) h[k.toLowerCase()] = expandEnv(v);
+    if (this.session) h["mcp-session-id"] = this.session;
+    return h;
+  }
+  private async post(msg: Record<string, unknown>): Promise<Response> {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), this.def.timeoutMs ?? 60000);
+    try {
+      const res = await fetch(this.def.url!, { method: "POST", headers: this.headers(), body: JSON.stringify(msg), signal: ac.signal });
+      const sid = res.headers.get("mcp-session-id"); if (sid) this.session = sid;
+      if (!res.ok && res.status !== 202) throw new Error(`server ${this.id}: HTTP ${res.status}`);
+      return res;
+    } catch (e) { if ((e as Error).name === "AbortError") throw new Error(`server ${this.id}: ${String(msg.method)} timed out`); throw e; }
+    finally { clearTimeout(t); }
+  }
+  private async call(method: string, params: Record<string, unknown>): Promise<unknown> {
+    const id = this.next++;
+    const res = await this.post({ jsonrpc: "2.0", id, method, params });
+    const type = res.headers.get("content-type") ?? "";
+    let msg: Record<string, unknown> | undefined;
+    if (type.includes("text/event-stream")) {
+      for (const block of (await res.text()).split(/\r?\n\r?\n/)) {
+        const data = block.split(/\r?\n/).filter(l => l.startsWith("data:")).map(l => l.slice(5).trim()).join("\n");
+        if (!data) continue;
+        const m = JSON.parse(data) as Record<string, unknown>; if (m.id === id) { msg = m; break; }
+      }
+    } else msg = await res.json() as Record<string, unknown>;
+    if (!msg) throw new Error(`server ${this.id}: no answer to ${method}`);
+    if (msg.error) throw new Error(`server ${this.id}: ${(msg.error as Record<string, unknown>).message}`);
+    return msg.result;
+  }
 }

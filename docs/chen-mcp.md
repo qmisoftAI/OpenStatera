@@ -3,23 +3,23 @@
 
 English | [中文](chen-mcp.cn.md)
 
-## Read-only (L1, free)
-```json
-{ "mcpServers": { "openstatera": {
-    "command": "node", "args": ["community/packages/mcp-readonly/dist/src/main.js"],
-    "env": { "OPENSTATERA_CATALOG_DIR": "community/packs" } } } }
-```
-Tools: `list_catalogs`, `find_controls`, `get_control`.
+Every agent connects through the hub proxy, as defined in the
+**[agent integration standard](agent-integration.md)** (registration, identity, rules, conformance checklist).
 
-## Gateway with approvals (L2)
-```json
-{ "mcpServers": { "openstatera-gateway": {
-    "command": "node", "args": ["enterprise/packages/gateway/dist/src/main.js"],
-    "env": { "OPENSTATERA_AGENT": "chen", "OPENSTATERA_POLICY_FILE": "deploy/policy.example.json",
-             "OPENSTATERA_L0_URL": "https://ciso.local:8443", "OPENSTATERA_L0_TOKEN": "<PAT of user chen>",
-             "OPENSTATERA_DATA_DIR": "./data" } } } }
-```
-Approve: `openstatera-approve list` · `openstatera-approve approve <id>` · `openstatera-approve verify-log`.
+## Quick start (HTTP)
+1. Manager: register the agent and its servers, write its proxy config, issue a token, grant scopes
+   (standard §2; examples in `deploy/examples/`).
+2. Manager: start the proxy
+   `OPENSTATERA_DATA_DIR=<hub data> openstatera-hub-proxy <agent>.proxy.json --http 18700`
+3. Agent: one MCP entry, `deploy/examples/agent-client-http.example.json`, token from the environment.
+4. Agent developer: add `docs/AGENTS-integration-block.md` to the agent's `AGENTS.md`; use
+   `community/packages/gateway/examples/reference-agent.mjs` as reference; pass the checklist (standard §5).
 
-## Directly on L0
-CISO Assistant ships its own MCP server – see `boarding/05_chen_direct_on_L0.md`.
+stdio instead of HTTP: `deploy/examples/agent-client.example.json`.
+
+## Read-only catalogue access
+`community/packages/mcp-readonly` answers questions about the rule catalogues (`list_catalogs`, `find_controls`,
+`get_control`). Register it as an MCP server like any other and reach it through the proxy.
+
+## CISO Assistant's own MCP server
+See `boarding/05_chen_direct_on_L0.md` – registered as a server and reached through the proxy, not directly.

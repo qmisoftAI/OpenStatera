@@ -1,0 +1,17 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0 – OpenStatera agent manifest (registration of an AI agent in the hub inventory)",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openstatera.org/schemas/agent-manifest-0.1.json",
+  "title": "OpenStatera agent manifest",
+  "type": "object",
+  "required": ["id", "name", "purpose", "owner", "kind", "riskClass"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$", "not": { "pattern": "__" }, "description": "Stable identifier, lower case. Never reused for another agent." },
+    "name": { "type": "string", "minLength": 1, "description": "Display name" },
+    "purpose": { "type": "string", "minLength": 1, "description": "What the agent is used for, in plain words (AI Act: intended purpose)" },
+    "owner": { "type": "string", "minLength": 1, "description": "Id of the responsible manager" },
+    "kind": { "enum": ["agent", "workflow", "assistant"], "description": "agent = acts on its own; workflow = automation with AI steps; assistant = answers a user" },
+    "riskClass": { "enum": ["minimal", "limited", "high"], "description": "Own risk assessment. Prohibited practices (AI Act Art. 5) cannot be registered." }
+  }
+}
