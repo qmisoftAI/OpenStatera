@@ -1,0 +1,8 @@
+{
+  "id": "orchestrator",
+  "name": "Orchestrator agent",
+  "purpose": "Personal orchestrator agent: internal drafting, research and task organisation with local models",
+  "owner": "manager-a",
+  "kind": "agent",
+  "riskClass": "minimal"
+}

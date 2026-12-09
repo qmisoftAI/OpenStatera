@@ -15,8 +15,10 @@ It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-communi
 - a **converter** OSCAL → CISO Assistant library format,
 - a **read-only MCP server** so agents can query requirements by jurisdiction, role and obligation,
 - a free **EU AI Act basic pack** (OSCAL),
-- *(Enterprise)* a **pack manager** for signed jurisdiction packs with offline licence keys and an
-  **agent gateway** with per-agent policy, human approval queue and hash-chained audit log.
+- a **governance hub and MCP proxy**: AI inventory of agents and MCP servers, manager grants with
+  expiry, human approvals, delegation, enforcement of every agent tool call, hash-chained audit log,
+- *(Enterprise)* application and comfort on top: a **pack manager** for signed jurisdiction packs with
+  offline licence keys, and later web console, multi-tenancy, installer and document generators.
 
 Status: **v0.1, early stage.** Not legal advice.
 
@@ -77,10 +79,10 @@ OpenStatera/
 │   ├── packages/converter       OSCAL → CISO Assistant library YAML (CLI: openstatera-convert)
 │   ├── packages/l0-adapter      REST client to CISO Assistant (https, host allowlist)
 │   ├── packages/mcp-readonly    read-only MCP server (CLI: openstatera-mcp)
+│   ├── packages/gateway         governance hub, MCP proxy, approvals, audit log (CLIs: openstatera-govern, openstatera-hub-proxy, …)
 │   └── packs/                   free EU AI Act basic pack (OSCAL)
 ├── enterprise/                  L2 – Fair Core License (enterprise/LICENSE)
-│   ├── packages/pack-manager    signed packs, offline licence keys, import (CLI: openstatera-pack)
-│   └── packages/gateway         agent gateway, approval queue, audit log (CLIs: openstatera-gateway, openstatera-approve)
+│   └── packages/pack-manager    signed packs, offline licence keys, import (CLI: openstatera-pack)
 ├── schemas/                     machine-readable namespace definitions
 ├── docs/                        architecture, OSCAL profile, namespace page, sovereignty, content workflow, MCP setup
 ├── deploy/                      sovereign compose overlay, env and policy examples

@@ -1,0 +1,11 @@
+{
+  "id": "workflow-mcp",
+  "name": "Workflow MCP",
+  "purpose": "Start internal workflows",
+  "owner": "manager-a",
+  "riskClass": "minimal",
+  "tools": [
+    { "name": "run_report", "description": "Run an internal report workflow", "reversible": true, "personalData": false },
+    { "name": "send_internal_message", "description": "Send an internal message", "reversible": false, "personalData": true }
+  ]
+}

@@ -2,11 +2,23 @@
   "//": "Solution file: builds all packages in dependency order (works on Windows and Linux, no shell wildcards).",
   "files": [],
   "references": [
-    { "path": "community/packages/oscal-profile" },
-    { "path": "community/packages/converter" },
-    { "path": "community/packages/l0-adapter" },
-    { "path": "community/packages/mcp-readonly" },
-    { "path": "enterprise/packages/pack-manager" },
-    { "path": "enterprise/packages/gateway" }
+    {
+      "path": "community/packages/oscal-profile"
+    },
+    {
+      "path": "community/packages/converter"
+    },
+    {
+      "path": "community/packages/l0-adapter"
+    },
+    {
+      "path": "community/packages/mcp-readonly"
+    },
+    {
+      "path": "community/packages/gateway"
+    },
+    {
+      "path": "enterprise/packages/pack-manager"
+    }
   ]
 }

@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
-// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// Copyright 2026 The OpenStatera Authors
 /** File-based approval queue: agents propose, humans approve or reject. */
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";

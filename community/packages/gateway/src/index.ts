@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
-// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// Copyright 2026 The OpenStatera Authors
 /**
  * Agent gateway (MCP, JSON-RPC over stdio). One gateway process per agent identity.
  * - Read tools are forwarded to L0 if policy allows.
@@ -10,7 +10,7 @@ import { AuditLog } from "./audit.js";
 import { ApprovalQueue, type Proposal } from "./queue.js";
 import { type Policy, allowedTool, allowedPath } from "./policy.js";
 import type { L0 } from "./l0.js";
-export * from "./audit.js"; export * from "./queue.js"; export * from "./policy.js"; export * from "./l0.js"; export * from "./hub.js";
+export * from "./audit.js"; export * from "./queue.js"; export * from "./policy.js"; export * from "./l0.js"; export * from "./hub.js"; export * from "./proxy.js"; export * from "./upstream.js";
 
 type Json = Record<string, unknown>;
 interface Rpc { jsonrpc: "2.0"; id?: number | string | null; method: string; params?: Json; }

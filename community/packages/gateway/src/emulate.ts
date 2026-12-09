@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
-// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// Copyright 2026 The OpenStatera Authors
 /**
  * openstatera-emulate – runs the governance flow end to end with simulated agents and MCP servers.
  * No network, no Docker. Writes a Markdown transcript (default: ./emulation-report.md).

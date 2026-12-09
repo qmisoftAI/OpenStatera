@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
-// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// Copyright 2026 The OpenStatera Authors
 /**
  * Governance hub (default architecture for local governance, see docs/architecture.md):
  * - registry of agents and MCP servers = AI inventory,
@@ -21,6 +21,7 @@ export interface ManagerDef { id: string; name: string; osUser: string; }
 export interface Registry {
   version: 1; settings: { fourEyesGrants: boolean };
   managers: ManagerDef[]; agents: AgentDef[]; servers: ServerDef[];
+  retired?: { type: "agent" | "server"; id: string; name: string; retiredAt: string; retiredBy: string }[];
 }
 export type GrantStatus = "pending-confirmation" | "active" | "revoked";
 export interface Grant {
@@ -29,15 +30,41 @@ export interface Grant {
   confirmedBy?: string; revokedBy?: string; revokedAt?: string;
 }
 export type Decision = "allow" | "delegate" | "queue" | "deny";
-export type RequestStatus = "allowed" | "denied" | "pending-manager" | "pending-delegate" | "approved" | "rejected";
+export type RequestStatus = "allowed" | "denied" | "pending-manager" | "pending-delegate" | "approved" | "rejected"
+  | "executing" | "executed" | "failed" | "expired";
 export interface CallRequest {
   id: string; agent: string; server: string; tool: string; args: unknown; reason: string; createdAt: string;
   decision: Decision; why: string; status: RequestStatus; grantId?: string; decider?: string;
-  decidedBy?: string; decidedAt?: string;
+  decidedBy?: string; decidedAt?: string; executedAt?: string; error?: string;
 }
 
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
-const checkId = (kind: string, id: string) => { if (!ID_RE.test(id)) throw new Error(`invalid ${kind} id '${id}'`); };
+const checkId = (kind: string, id: string) => {
+  if (typeof id !== "string" || !ID_RE.test(id) || id.includes("__")) throw new Error(`invalid ${kind} id '${id}'`); };
+export const RISK_CLASSES = ["minimal", "limited", "high"] as const;
+export const AGENT_KINDS = ["agent", "workflow", "assistant"] as const;
+const need = (kind: string, o: object, keys: string[]) => {
+  for (const k of keys) { const v = (o as Record<string, unknown>)[k];
+    if (typeof v !== "string" || !v.trim()) throw new Error(`${kind}: '${k}' is required`); } };
+const checkRisk = (kind: string, rc: string) => {
+  if (rc === "prohibited") throw new Error(`${kind}: prohibited AI practices (AI Act Art. 5) cannot be registered`);
+  if (!(RISK_CLASSES as readonly string[]).includes(rc)) throw new Error(`${kind}: riskClass must be one of ${RISK_CLASSES.join(", ")}`); };
+function validateAgent(a: AgentDef) {
+  checkId("agent", a.id); need("agent", a, ["name", "purpose", "owner", "kind", "riskClass"]);
+  if (!(AGENT_KINDS as readonly string[]).includes(a.kind)) throw new Error(`agent: kind must be one of ${AGENT_KINDS.join(", ")}`);
+  checkRisk("agent", a.riskClass);
+}
+function validateServer(s: ServerDef) {
+  checkId("server", s.id); need("server", s, ["name", "purpose", "owner", "riskClass"]); checkRisk("server", s.riskClass);
+  if (!Array.isArray(s.tools) || !s.tools.length) throw new Error("server: at least one tool is required");
+  const seen = new Set<string>();
+  for (const t of s.tools) {
+    checkId("tool", t.name);
+    if (seen.has(t.name)) throw new Error(`server: duplicate tool '${t.name}'`); seen.add(t.name);
+    if (typeof t.reversible !== "boolean" || typeof t.personalData !== "boolean")
+      throw new Error(`tool ${t.name}: 'reversible' and 'personalData' must be true or false`);
+  }
+}
 
 export class GovernanceHub {
   private readonly audit: AuditLog;
@@ -79,13 +106,44 @@ export class GovernanceHub {
   addManager(actor: string, m: ManagerDef) { const by = this.manager(actor); checkId("manager", m.id);
     const r = this.registry(); if (r.managers.some(x => x.id === m.id)) throw new Error(`manager ${m.id} exists`);
     r.managers.push(m); this.write("registry.json", r); this.audit.append(by.id, "manager:add", m); }
-  registerAgent(actor: string, a: AgentDef) { const by = this.manager(actor); checkId("agent", a.id);
-    const r = this.registry(); r.agents = r.agents.filter(x => x.id !== a.id).concat(a);
-    this.write("registry.json", r); this.audit.append(by.id, "agent:register", a); }
-  registerServer(actor: string, s: ServerDef) { const by = this.manager(actor); checkId("server", s.id);
-    s.tools.forEach(t => checkId("tool", t.name));
-    const r = this.registry(); r.servers = r.servers.filter(x => x.id !== s.id).concat(s);
-    this.write("registry.json", r); this.audit.append(by.id, "server:register", s); }
+  registerAgent(actor: string, a: AgentDef) { const by = this.manager(actor); validateAgent(a);
+    const r = this.registry(); const before = r.agents.find(x => x.id === a.id);
+    r.agents = r.agents.filter(x => x.id !== a.id).concat(a);
+    this.write("registry.json", r);
+    if (before) this.audit.append(by.id, "agent:update", { id: a.id, before, after: a });
+    else this.audit.append(by.id, "agent:register", a); }
+  registerServer(actor: string, s: ServerDef) { const by = this.manager(actor); validateServer(s);
+    const r = this.registry(); const before = r.servers.find(x => x.id === s.id);
+    r.servers = r.servers.filter(x => x.id !== s.id).concat(s);
+    this.write("registry.json", r);
+    if (!before) { this.audit.append(by.id, "server:register", s); return; }
+    this.audit.append(by.id, "server:update", { id: s.id, before, after: s });
+    // grants for tools that no longer exist become invalid
+    const gone = before.tools.map(t => t.name).filter(n => !s.tools.some(t => t.name === n));
+    if (gone.length) this.revokeWhere(by.id, g => g.server === s.id && gone.includes(g.tool), "grant:revoke-orphan", { server: s.id, tools: gone });
+  }
+  /** Decommission an agent: removed from the inventory, all its grants and delegations revoked, kept in history. */
+  deregisterAgent(actor: string, id: string): number { const by = this.manager(actor); const r = this.registry();
+    const a = r.agents.find(x => x.id === id); if (!a) throw new Error(`unknown agent ${id}`);
+    r.agents = r.agents.filter(x => x.id !== id);
+    (r.retired ??= []).push({ type: "agent", id, name: a.name, retiredAt: this.now().toISOString(), retiredBy: by.id });
+    this.write("registry.json", r); this.audit.append(by.id, "agent:deregister", a);
+    return this.revokeWhere(by.id, g => g.agent === id || g.decider === id, "grant:revoke-orphan", { agent: id });
+  }
+  /** Decommission an MCP server: removed from the inventory, all grants on it revoked, kept in history. */
+  deregisterServer(actor: string, id: string): number { const by = this.manager(actor); const r = this.registry();
+    const s = r.servers.find(x => x.id === id); if (!s) throw new Error(`unknown server ${id}`);
+    r.servers = r.servers.filter(x => x.id !== id);
+    (r.retired ??= []).push({ type: "server", id, name: s.name, retiredAt: this.now().toISOString(), retiredBy: by.id });
+    this.write("registry.json", r); this.audit.append(by.id, "server:deregister", s);
+    return this.revokeWhere(by.id, g => g.server === id, "grant:revoke-orphan", { server: id });
+  }
+  private revokeWhere(by: string, pick: (g: Grant) => boolean, action: string, detail: object): number {
+    const all = this.grants(); const ids: string[] = [];
+    for (const g of all) if (g.status !== "revoked" && pick(g)) { g.status = "revoked"; g.revokedBy = by; g.revokedAt = this.now().toISOString(); ids.push(g.id); }
+    if (ids.length) { this.write("grants.json", all); this.audit.append(by, action, { ...detail, grants: ids }); }
+    return ids.length;
+  }
 
   // ---------- grants ----------
   grant(actor: string, g: { agent: string; server: string; tool: string; decider?: string; reason: string; days: number }): Grant {
@@ -179,11 +237,80 @@ export class GovernanceHub {
     return this.settle(id, "pending-delegate", agent, approve, "delegate");
   }
 
+  // ---------- execution (one shot) ----------
+  /** Hours an approval stays executable. Afterwards the agent has to ask again. */
+  static readonly APPROVAL_VALID_HOURS = 24;
+  /**
+   * The enforcement point (proxy) claims a request for execution. Only the requesting agent,
+   * only allowed or approved requests, only once, and approvals only within APPROVAL_VALID_HOURS.
+   */
+  startExecution(agent: string, id: string): CallRequest {
+    const all = this.requests(); const q = all.find(x => x.id === id);
+    if (!q || q.agent !== agent) { this.audit.append(agent, "refused:not-your-request", { id }); throw new Error("request not found for this agent"); }
+    if (q.status === "approved") {
+      const age = this.now().getTime() - new Date(q.decidedAt!).getTime();
+      if (age > GovernanceHub.APPROVAL_VALID_HOURS * 3600000) {
+        q.status = "expired"; this.write("requests.json", all); this.audit.append(agent, "refused:approval-expired", { id });
+        throw new Error("approval expired – ask again");
+      }
+    } else if (q.status !== "allowed") {
+      this.audit.append(agent, "refused:not-executable", { id, status: q.status });
+      throw new Error(`request is ${q.status} – not executable`);
+    }
+    q.status = "executing"; this.write("requests.json", all); this.audit.append(agent, "execute:start", { id, server: q.server, tool: q.tool });
+    return q;
+  }
+  finishExecution(id: string, ok: boolean, error?: string): CallRequest {
+    const all = this.requests(); const q = all.find(x => x.id === id);
+    if (!q || q.status !== "executing") throw new Error("request is not executing");
+    q.status = ok ? "executed" : "failed"; q.executedAt = this.now().toISOString(); if (error) q.error = error;
+    this.write("requests.json", all); this.audit.append("gateway", `execute:${q.status}`, { id, ...(error ? { error } : {}) });
+    return q;
+  }
+  get(id: string): CallRequest | undefined { return this.requests().find(x => x.id === id); }
+  /** Record an observation of the enforcement point (e.g. drift between registry and a real server). */
+  note(actor: string, action: string, detail: unknown) { this.audit.append(actor, action, detail); }
+
   // ---------- inventory ----------
+  /** Completeness and hygiene check of the inventory. level: error (must fix) | warning (review) | info. */
+  check(): { ok: boolean; findings: { level: "error" | "warning" | "info"; what: string }[] } {
+    const r = this.registry(); const now = this.now(); const t = now.toISOString();
+    const soon = new Date(now.getTime() + 7 * 86400000).toISOString();
+    const f: { level: "error" | "warning" | "info"; what: string }[] = [];
+    const add = (level: "error" | "warning" | "info", what: string) => f.push({ level, what });
+    if (!r.managers.length) add("error", "no manager – run init");
+    if (r.settings.fourEyesGrants && r.managers.length < 2) add("error", "four-eyes is on but there is only one manager");
+    const ids = new Set(r.managers.map(m => m.id));
+    for (const a of r.agents) {
+      if (!ids.has(a.owner)) add("warning", `agent ${a.id}: owner '${a.owner}' is not a manager`);
+      if (a.riskClass === "high") add("warning", `agent ${a.id}: high risk – needs a documented assessment before use`);
+    }
+    for (const s of r.servers) {
+      if (!ids.has(s.owner)) add("warning", `server ${s.id}: owner '${s.owner}' is not a manager`);
+      if (s.riskClass === "high") add("warning", `server ${s.id}: high risk – needs a documented assessment before use`);
+      const pd = s.tools.filter(x => x.personalData).map(x => x.name);
+      if (pd.length) add("info", `server ${s.id}: tools with personal data: ${pd.join(", ")}`);
+    }
+    const active = this.grants().filter(g => g.status === "active" && g.expiresAt > t);
+    for (const g of active) {
+      const srv = r.servers.find(s => s.id === g.server);
+      if (!r.agents.some(a => a.id === g.agent) || !srv || (g.tool !== "*" && !srv.tools.some(x => x.name === g.tool)))
+        add("error", `grant ${g.id}: refers to something not in the inventory`);
+      if (g.expiresAt < soon) add("info", `grant ${g.id} (${g.agent} → ${g.server}/${g.tool}) expires ${g.expiresAt.slice(0, 10)}`);
+      if (g.tool === "*") add("info", `grant ${g.id}: wildcard on ${g.server} for ${g.agent}`);
+    }
+    for (const a of r.agents) if (!active.some(g => g.agent === a.id)) add("info", `agent ${a.id}: no active grant (cannot do anything)`);
+    const pending = this.requests().filter(q => (q.status === "pending-manager" || q.status === "pending-delegate")
+      && now.getTime() - new Date(q.createdAt).getTime() > 86400000);
+    if (pending.length) add("warning", `${pending.length} request(s) waiting longer than 24 h`);
+    const log = this.verifyLog(); if (!log.ok) add("error", `audit log broken at entry ${log.brokenAt}`);
+    return { ok: !f.some(x => x.level === "error"), findings: f };
+  }
+
   inventory() {
     const r = this.registry(); const t = this.now().toISOString();
     return { generatedAt: t, managers: r.managers.map(m => ({ id: m.id, name: m.name })), agents: r.agents, servers: r.servers,
-      activeGrants: this.grants().filter(g => g.status === "active" && g.expiresAt > t) };
+      retired: r.retired ?? [], activeGrants: this.grants().filter(g => g.status === "active" && g.expiresAt > t) };
   }
   /** CycloneDX 1.6 view of the inventory: agents and MCP servers as services. */
   cyclonedx() {

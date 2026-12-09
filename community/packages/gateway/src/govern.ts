@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
-// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// Copyright 2026 The OpenStatera Authors
 /**
  * openstatera-govern – manager CLI for the governance hub.
  * The acting person is the signed-in OS user (never an environment variable); only registered
@@ -19,7 +19,10 @@ const out = (v: unknown) => console.log(typeof v === "string" ? v : JSON.stringi
 const usage = `usage (acting user: ${me}):
   init <display-name> [--four-eyes]           first manager = you
   manager-add <id> <os-user> <display-name>
-  agent-add <agent.json> | server-add <server.json>
+  agent-add <agent.json> | server-add <server.json>   (same id again = update, logged with before/after)
+  agent-remove <id> | server-remove <id>     decommission; revokes the related grants
+  check                                      completeness and hygiene check of the inventory
+  pending                                    requests waiting for a manager
   grant <agent> <server> <tool|*> --days N --reason "…" [--decider <agent>]
   confirm <grant-id> | revoke <grant-id> | revoke-agent <agent>
   grants | requests [status] | approve <request-id> | reject <request-id>
@@ -30,6 +33,12 @@ try {
     case "manager-add": hub.addManager(me, { id: a[0], osUser: a[1], name: a[2] ?? a[0] }); out("ok"); break;
     case "agent-add": hub.registerAgent(me, json(a[0])); out("ok"); break;
     case "server-add": hub.registerServer(me, json(a[0])); out("ok"); break;
+    case "agent-remove": out(`removed; revoked ${hub.deregisterAgent(me, a[0])} grant(s)`); break;
+    case "server-remove": out(`removed; revoked ${hub.deregisterServer(me, a[0])} grant(s)`); break;
+    case "check": { const c = hub.check(); for (const x of c.findings) out(`${x.level.toUpperCase().padEnd(7)} ${x.what}`);
+      out(c.ok ? "inventory OK" : "inventory has errors"); if (!c.ok) process.exitCode = 1; break; }
+    case "pending": out(hub.requests().filter(r => r.status === "pending-manager")
+      .map(r => ({ id: r.id, agent: r.agent, call: `${r.server}/${r.tool}`, why: r.why, reason: r.reason, args: r.args, at: r.createdAt }))); break;
     case "grant": out(hub.grant(me, { agent: a[0], server: a[1], tool: a[2], days: Number(flag("days")), reason: flag("reason") ?? "", decider: flag("decider") })); break;
     case "confirm": out(hub.confirm(me, a[0])); break;
     case "revoke": out(hub.revoke(me, a[0])); break;

@@ -8,8 +8,8 @@ English | [中文](architecture.cn.md)
                         │ MCP                                           │ UI / CLI
         ┌───────────────┴───────────────┐                               │
         ▼                               ▼                               │
- L1 openstatera-mcp (read-only)   L2 openstatera-gateway  ◄── openstatera-approve
- OSCAL catalogs, local files      policy · approval queue · hash-chained audit log
+ L1 openstatera-mcp (read-only)   L1 openstatera-hub-proxy ◄── openstatera-govern
+ OSCAL catalogs, local files      inventory · grants · approvals · hash-chained audit log
         │                               │ REST (only after approval for writes)
         │                               ▼
         │                    L0 CISO Assistant (AGPL, intuitem, unmodified)
@@ -30,13 +30,13 @@ English | [中文](architecture.cn.md)
 | Read-only MCP | L1 | `@openstatera/mcp-readonly` | Agents query requirements by jurisdiction/role/obligation |
 | Community pack | L1 | `community/packs/` | EU AI Act basic obligations (free) |
 | Pack manager | L2 | `@openstatera-enterprise/pack-manager` | Signed packs, offline licence keys, import |
-| Agent gateway | L2 | `@openstatera-enterprise/gateway` | Per-agent policy, approval queue, audit evidence |
+| Governance hub + MCP proxy | L1 | `@openstatera/gateway` | AI inventory, grants, approvals, delegation, enforcement of agent tool calls, audit log |
 | CISO Assistant | L0 | upstream | GRC core: frameworks, assessments, evidence, UI |
 
 ## Boundaries
 - Separate processes only. L1/L2 never import L0 code; L2 never imports L1 code
   (`npm run check:boundaries`).
-- Writes by agents always go through the approval queue (L2) – or are done by humans in L0's UI.
+- Writes by agents always go through the hub's approvals (L1) – or are done by humans in L0's UI.
 - No component calls the internet. L0 and all images come from your own registry.
 
 ## Agentic interoperability (AAIF protocols)
@@ -91,3 +91,13 @@ with AGPL-3.0, no runtime call to any vendor or foundation service, removable wi
 4. Document generators (Annex IV, FRIA, labelling checks) – L2.
 5. A2A agent card – L1.
 6. Further protocol adapters (e.g. Personal Agent Protocol, ANP) – only on concrete demand.
+
+## Hub proxy (enforcement point)
+
+`openstatera-hub-proxy` is the only MCP server a governed agent is configured with. It starts the real MCP servers itself (stdio subprocesses, listed by the manager in a proxy config), so there is no discovery, no open port and nothing for the agent to bypass as long as its client has no direct server entries.
+
+- Offers `<server>__<tool>` only for tools registered in the inventory; differences to the real server are logged as drift.
+- Every call goes through the hub's decision rule. Allowed calls are forwarded once; queued or delegated calls are **not executed** until approved, then the agent runs `governance__execute` (one shot, approval valid 24 h).
+- Server-initiated requests (sampling, roots) are refused.
+- Examples: `deploy/examples/hub-proxy.example.json`, `deploy/examples/agent-client.example.json`.
+- Current limits: stdio servers only (no HTTP upstreams yet); the proxy trusts its config file for the agent identity, so protect that file with OS permissions.

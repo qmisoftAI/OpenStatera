@@ -1,0 +1,19 @@
+{
+  "//": "Windows PowerShell 5.1 tasks. Terminal > Run Task.",
+  "version": "2.0.0",
+  "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"] } },
+  "tasks": [
+    { "label": "Build", "type": "shell", "command": "npm run build", "group": "build", "problemMatcher": ["$tsc"] },
+    { "label": "Test (all)", "type": "shell", "command": "npm test", "group": { "kind": "test", "isDefault": true } },
+    { "label": "Checks: headers + boundaries", "type": "shell", "command": "npm run check:headers; npm run check:boundaries" },
+    { "label": "Emulate: governance flow", "type": "shell", "command": "node community/packages/gateway/dist/src/emulate.js emulation-report.md", "dependsOn": "Build" },
+    { "label": "Emulate: inventory registration", "type": "shell", "command": "node community/packages/gateway/dist/src/emulate-inventory.js emulation-inventory-report.md", "dependsOn": "Build" },
+    { "label": "Prototype: start", "type": "shell", "command": ".\\boarding\\scripts\\prototype.ps1 start" },
+    { "label": "Prototype: status", "type": "shell", "command": ".\\boarding\\scripts\\prototype.ps1 status" },
+    { "label": "Prototype: stop", "type": "shell", "command": ".\\boarding\\scripts\\prototype.ps1 stop" },
+    { "label": "Prototype: offline check", "type": "shell", "command": ".\\boarding\\scripts\\offline-check.ps1" },
+    { "label": "Governance: pending requests", "type": "shell", "command": "node community/packages/gateway/dist/src/govern.js pending", "options": { "env": { "OPENSTATERA_DATA_DIR": "${input:dataDir}" } } },
+    { "label": "Governance: inventory check", "type": "shell", "command": "node community/packages/gateway/dist/src/govern.js check", "options": { "env": { "OPENSTATERA_DATA_DIR": "${input:dataDir}" } } }
+  ],
+  "inputs": [ { "id": "dataDir", "type": "promptString", "description": "Hub data folder", "default": "G:/AI/governance-data" } ]
+}

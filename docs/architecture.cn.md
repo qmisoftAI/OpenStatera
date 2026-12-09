@@ -8,8 +8,8 @@
                         │ MCP                                           │ 界面 / 命令行
         ┌───────────────┴───────────────┐                               │
         ▼                               ▼                               │
- L1 openstatera-mcp（只读）       L2 openstatera-gateway  ◄── openstatera-approve
- OSCAL 目录，本地文件             策略 · 审批队列 · 哈希链审计日志
+ L1 openstatera-mcp（只读）       L1 openstatera-hub-proxy ◄── openstatera-govern
+ OSCAL 目录，本地文件             清单 · 授权 · 审批 · 哈希链审计日志
         │                               │ REST（写操作仅在批准后执行）
         │                               ▼
         │                    L0 CISO Assistant（AGPL，intuitem，未修改）
@@ -30,12 +30,12 @@
 | 只读 MCP | L1 | `@openstatera/mcp-readonly` | 智能体按法域/角色/义务查询要求 |
 | 社区内容包 | L1 | `community/packs/` | 欧盟《人工智能法》基础义务（免费） |
 | 内容包管理器 | L2 | `@openstatera-enterprise/pack-manager` | 签名内容包、离线许可证密钥、导入 |
-| 智能体网关 | L2 | `@openstatera-enterprise/gateway` | 按智能体的策略、审批队列、审计证据 |
+| 治理 Hub + MCP 代理 | L1 | `@openstatera/gateway` | AI 清单、授权、审批、委托、智能体工具调用的强制执行、审计日志 |
 | CISO Assistant | L0 | 上游项目 | GRC 核心：框架、评估、证据、界面 |
 
 ## 边界
 - 只使用独立进程。L1/L2 绝不导入 L0 代码；L2 绝不导入 L1 代码（`npm run check:boundaries`）。
-- 智能体的写操作一律经过审批队列（L2）——或由人工在 L0 界面中完成。
+- 智能体的写操作一律经过Hub 的审批（L1）——或由人工在 L0 界面中完成。
 - 任何组件都不访问互联网。L0 及所有镜像均来自自建镜像仓库。
 
 ## 智能体互操作（AAIF 协议）
@@ -80,3 +80,13 @@ OpenStatera 不绑定任何单一的智能体协议。网关使用一个中立�
 4. 文档生成器（附件 IV、基本权利影响评估、标识检查）——L2。
 5. A2A 智能体卡片——L1。
 6. 其他协议适配器（例如 Personal Agent Protocol、ANP）——仅在有具体需求时开发。
+
+## Hub 代理（执行点）
+
+`openstatera-hub-proxy` 是受治理智能体唯一配置的 MCP 服务器。它自行启动真实的 MCP 服务器（stdio 子进程，由管理者在代理配置中列出），因此无需发现服务、不开放端口；只要智能体客户端中没有直接的服务器条目，就无法绕过治理。
+
+- 仅提供清单中已登记的工具（`<server>__<tool>`）；与真实服务器的差异记录为漂移（drift）。
+- 每次调用都经过 Hub 的决策规则。允许的调用只转发一次；排队或委托的调用在批准前**不执行**，批准后由智能体调用 `governance__execute`（一次性，批准有效期 24 小时）。
+- 拒绝服务器发起的请求（sampling、roots）。
+- 示例：`deploy/examples/hub-proxy.example.json`、`deploy/examples/agent-client.example.json`。
+- 当前限制：仅支持 stdio 服务器（暂不支持 HTTP 上游）；代理以配置文件确定智能体身份，请用操作系统权限保护该文件。

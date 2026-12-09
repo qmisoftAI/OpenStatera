@@ -21,6 +21,16 @@ SPDX identifiers used in file headers:
 - Spec: `SPDX-License-Identifier: CC-BY-4.0` / `Apache-2.0`
 - Open content: `SPDX-License-Identifier: CC-BY-SA-4.0`
 
+## Where Community ends and Enterprise starts
+**Community (L1) delivers the full function; Enterprise (L2) adds application and comfort.**
+Everything an organisation needs to govern its AI is open and works on its own (CLI, MCP, files):
+OSCAL profile and converter, CISO Assistant adapter, read-only MCP server, AI inventory, grants with
+expiry, four-eyes, delegation, approvals, the enforcing MCP proxy, audit log and CycloneDX export.
+Enterprise is what makes it convenient and scalable: web console and approval inbox, notifications,
+dashboards and document/report generators, multi-tenancy, directory/SSO integration, sovereign
+installer, pack manager with signed packs and licence keys – plus maintained content (L2 content).
+A function never moves from Community to Enterprise (see the licence stability promise).
+
 ## Separation rules (keep L1/L2 outside L0's AGPL, keep L2 outside L1's AGPL)
 1. L1 and L2 run as separate processes/containers and talk to L0 only via its REST API
    or MCP. No imports of L0 code, no plugins inside L0, no patched L0 files.

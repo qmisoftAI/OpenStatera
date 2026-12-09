@@ -1,0 +1,10 @@
+{
+  "//": "What the agent's MCP client configuration looks like afterwards: ONE server, the hub proxy. Remove every direct entry to the real servers, otherwise the agent can bypass governance.",
+  "mcpServers": {
+    "openstatera": {
+      "command": "node",
+      "args": ["G:/path/to/OpenStatera.github/community/packages/gateway/dist/src/proxy-main.js", "G:/path/to/governance/orchestrator.proxy.json"],
+      "env": { "OPENSTATERA_DATA_DIR": "G:/path/to/governance/data" }
+    }
+  }
+}

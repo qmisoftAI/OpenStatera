@@ -18,4 +18,4 @@ private/
 *.env
 
 # emulation reports belong in the internal repository
-emulation-report*.md
+emulation-*report*.md
