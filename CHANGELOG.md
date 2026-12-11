@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to OpenStatera are recorded here.
+Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are previews.
+
+## [0.1.0] – 2026-12-11 – first public preview
+
+Open-source AI governance for local AI agents.
+Licences: Apache-2.0 (code, schemas), CC BY-SA 4.0 (packs), CC BY 4.0 (docs, spec). Contributions under the DCO.
+
+### Included
+- OSCAL AI-governance profile with the OpenStatera namespace (`https://openstatera.org/ns/oscal/1.0`).
+- Packs (OSCAL catalogs, valid against the NIST OSCAL 1.1.2 schema):
+  - EU AI Act including the Digital Omnibus on AI (Reg. (EU) 2026/1744), 40 controls, with source review (pack v0.1.1).
+  - China labelling rules (CAC measures, GB 45438-2025), 10 controls, English and Simplified Chinese.
+- Converter to the CISO Assistant library format.
+- Read-only MCP server for agents.
+- Governance hub: agent registry, grants, approval queue, hash-chained audit log, HTTP proxy with agent tokens.
+- Evidence import: neutral `openstatera-evidence/v1` format, adapters for generic JSON and Project Moonshot (AI Verify), output as OSCAL Assessment Results.
+- Agent integration standard v0.1.
+
+### Status
+- Preview and reference implementation, not intended for commercial production use.
+- Packs are not legal advice; legal review (EU pack) and native-speaker review (China pack) are pending.
+- Runs fully local (e.g. Ollama); no cloud or telemetry dependencies.
+
+Contact: contact@openstatera.org – security reports: see [SECURITY.md](SECURITY.md).
+
+[0.1.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.1.0
