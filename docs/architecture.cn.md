@@ -30,6 +30,7 @@
 | 只读 MCP | L1 | `@openstatera/mcp-readonly` | 智能体按法域/角色/义务查询要求 |
 | 社区内容包 | L1 | `community/packs/` | 欧盟《人工智能法》基础义务（免费） |
 | 内容包管理器 | L1 | `@openstatera/pack-manager` | 校验签名内容包（服务商订阅内容包可选许可证密钥）、导入 |
+| 证据导入 | L1 | `@openstatera/evidence-import` | 任何工具的测试结果 -> OSCAL 评估结果，并记入审计日志 |
 | 治理 Hub + MCP 代理 | L1 | `@openstatera/gateway` | AI 清单、授权、审批、委托、智能体工具调用的强制执行、审计日志 |
 | CISO Assistant | L0 | 上游项目 | GRC 核心：框架、评估、证据、界面 |
 
@@ -77,7 +78,7 @@ OpenStatera 不绑定任何单一的智能体协议。网关使用一个中立�
 ## 路线图
 1. 上手测试：L0 离线运行 + 对照 Omnibus 检查《人工智能法》库（`boarding/`）。
 2. 中国标识内容包（GB 45438-2025）——第一个开放的亚洲内容包，同时是命名空间 v0.1。
-3. 证据导入接口：任何测试工具的结果都可作为清单中某个系统的 OSCAL Assessment Results 导入；每个工具一个适配器，各自独立成包，首个适配器为 AI Verify / Moonshot。
+3. 证据导入接口——**v0.1 已可用**（`openstatera-evidence`，docs/evidence-import.cn.md）：任何测试工具的结果都可作为清单中某个系统的 OSCAL 评估结果导入；每个工具一个适配器文件，首个适配器为 AI Verify Moonshot；其他工具使用中立格式 `openstatera-evidence/v1`。
 4. 新加坡内容包（IMDA 智能体 AI 治理框架、MAS 人工智能风险管理指引），与欧盟和中国内容包建立映射。
 5. 导出 OSCAL Mapping（对照映射），在 CI 中按官方模式校验。
 6. 文档生成器（附件 IV、基本权利影响评估、标识检查）——开放。

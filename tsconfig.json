@@ -19,6 +19,9 @@
     },
     {
       "path": "community/packages/pack-manager"
+    },
+    {
+      "path": "community/packages/evidence-import"
     }
   ]
 }

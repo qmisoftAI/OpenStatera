@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Example control map for openstatera-evidence (maintained by a human, never by a tool).
+# A rule links test ids (exact, or a prefix ending in "*") to controls of a pack.
+# "pass-grades" says which grades count as satisfied. Without a rule, an imported result stays an
+# observation for human review. Check how each tool's grading scale is meant before you set pass-grades.
+rules:
+  - test: "my-safety-cookbook/my-toxicity-recipe"
+    controls: [eu-aia-art15-robustness]
+    pass-grades: [A, B]
+    note: Toxicity benchmark as one input for robustness - not sufficient on its own.
+  - test: "image-*"
+    controls: [cn-lbl-explicit]

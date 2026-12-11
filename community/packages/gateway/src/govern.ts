@@ -7,6 +7,7 @@
  * managers can change the registry or grants. Every action is audited.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { userInfo } from "node:os";
 import { GovernanceHub } from "./hub.js";
 
@@ -27,6 +28,7 @@ const usage = `usage (acting user: ${me}):
   grant <agent> <server> <tool|*> --days N --reason "…" [--decider <agent>]
   confirm <grant-id> | revoke <grant-id> | revoke-agent <agent>
   grants | requests [status] | approve <request-id> | reject <request-id>
+  evidence <system-id> <assessment-results.json>   record imported test evidence (from openstatera-evidence)
   inventory [--cyclonedx] [--out file] | verify-log`;
 try {
   switch (cmd) {
@@ -53,6 +55,16 @@ try {
       const v = a.includes("--cyclonedx") ? hub.cyclonedx() : hub.inventory(); const f = flag("out");
       if (f) { writeFileSync(f, JSON.stringify(v, null, 2)); out(`written ${f}`); } else out(v); break; }
     case "verify-log": out(hub.verifyLog()); break;
+    case "evidence": {
+      const raw = readFileSync(a[1]); const ar = JSON.parse(raw.toString("utf8"))["assessment-results"];
+      if (!ar?.results?.length) throw new Error("not an OSCAL Assessment Results file");
+      const res = ar.results[0]; const fs = (res.findings ?? []) as { target?: { status?: { state?: string } } }[];
+      const rec = { system: a[0], file: a[1], sha256: createHash("sha256").update(raw).digest("hex"),
+        source: (ar.metadata?.props ?? []).find((p: { name: string }) => p.name === "evidence-source")?.value ?? "unknown",
+        run: String(res.title ?? ""), observations: (res.observations ?? []).length, findings: fs.length,
+        satisfied: fs.filter(f => f.target?.status?.state === "satisfied").length,
+        notSatisfied: fs.filter(f => f.target?.status?.state === "not-satisfied").length };
+      hub.recordEvidence(me, rec); out(rec); break; }
     default: console.error(usage); process.exit(2);
   }
 } catch (e) { console.error((e as Error).message); process.exit(1); }

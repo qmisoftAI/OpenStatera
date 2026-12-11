@@ -19,6 +19,7 @@ It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-communi
 - a **governance hub and MCP proxy**: AI inventory of agents and MCP servers, manager grants with
   expiry, human approvals, delegation, enforcement of every agent tool call, hash-chained audit log,
 - a **pack manager** that verifies signed rule packs and imports them,
+- an **evidence import** that brings results of any testing tool (first adapter: AI Verify Moonshot) into the inventory as OSCAL Assessment Results – see [docs/evidence-import.md](docs/evidence-import.md),
 - an open **agent integration standard** (English and Chinese) with JSON schemas and a reference client.
 
 Everything is open source under **Apache-2.0** – no enterprise edition, no paid core.
@@ -84,6 +85,7 @@ OpenStatera/
 │   ├── packages/mcp-readonly    read-only MCP server (CLI: openstatera-mcp)
 │   ├── packages/gateway         governance hub, MCP proxy, approvals, audit log (CLIs: openstatera-govern, openstatera-hub-proxy, …)
 │   ├── packages/pack-manager    verifies signed packs, imports them (CLI: openstatera-pack)
+│   ├── packages/evidence-import test results of any tool -> OSCAL Assessment Results (CLI: openstatera-evidence)
 │   └── packs/                   open packs (OSCAL): EU AI Act basic, China labelling (draft)
 ├── schemas/                     machine-readable namespace definitions
 ├── docs/                        architecture, OSCAL profile, namespace page, sovereignty, content workflow, MCP setup

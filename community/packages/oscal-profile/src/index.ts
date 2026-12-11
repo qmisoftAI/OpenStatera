@@ -26,7 +26,8 @@ export const NAMES: Record<string, readonly string[] | "date" | null> = {
   "source-ref": null,
   "translation-of": null,
   "signoff-required": ["true", "false"],
-  "agent-proposal-id": null
+  "agent-proposal-id": null,
+  "evidence-source": null
 };
 
 export interface Prop { name: string; value: string; ns?: string; class?: string; remarks?: string; }

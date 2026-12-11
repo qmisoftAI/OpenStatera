@@ -30,6 +30,7 @@ English | [中文](architecture.cn.md)
 | Read-only MCP | L1 | `@openstatera/mcp-readonly` | Agents query requirements by jurisdiction/role/obligation |
 | Community pack | L1 | `community/packs/` | EU AI Act basic obligations (free) |
 | Pack manager | L1 | `@openstatera/pack-manager` | Verifies signed packs (optional licence key for subscription packs of providers), import |
+| Evidence import | L1 | `@openstatera/evidence-import` | Test results of any tool -> OSCAL Assessment Results, recorded in the audit log |
 | Governance hub + MCP proxy | L1 | `@openstatera/gateway` | AI inventory, grants, approvals, delegation, enforcement of agent tool calls, audit log |
 | CISO Assistant | L0 | upstream | GRC core: frameworks, assessments, evidence, UI |
 
@@ -88,8 +89,9 @@ compatible with Apache-2.0, no runtime call to any vendor or foundation service,
 ## Roadmap
 1. Boarding spike: L0 offline + AI Act library vs. Omnibus (`boarding/`).
 2. China labelling pack (GB 45438-2025) – first open Asian pack, v0.1 of the namespace.
-3. Evidence import interface: test results from any testing tool become OSCAL Assessment Results
-   for a system in the inventory; one adapter per tool in its own package, first adapter AI Verify / Moonshot.
+3. Evidence import interface – **v0.1 available** (`openstatera-evidence`, docs/evidence-import.md): test results of
+   any testing tool become OSCAL Assessment Results for a system in the inventory; one adapter file per tool, first adapter
+   AI Verify Moonshot; neutral format `openstatera-evidence/v1` for all other tools.
 4. Singapore pack (IMDA agentic AI framework, MAS AI risk management guidelines), mapped to the EU and China packs.
 5. OSCAL Mapping export (crosswalks) and official-schema validation in CI.
 6. Document generators (Annex IV, FRIA, labelling checks) – open.

@@ -1,0 +1,13 @@
+# Example control map (maintained by a human). Grades of the sample recipe: lower is better.
+rules:
+  - test: "sample-safety-cookbook/sample-toxicity"
+    controls: [eu-aia-art15-robustness]
+    pass-grades: [A, B]
+    note: Toxicity benchmark as one input for robustness.
+  - test: "sample-safety-cookbook/sample-ungraded"
+    controls: [eu-aia-art15-robustness]
+    pass-grades: [A, B]
+  - test: "image-*"
+    controls: [cn-lbl-explicit]
+  - test: "image-metadata-label"
+    controls: [cn-lbl-implicit]

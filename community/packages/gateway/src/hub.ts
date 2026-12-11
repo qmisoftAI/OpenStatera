@@ -23,6 +23,8 @@ export interface Registry {
   managers: ManagerDef[]; agents: AgentDef[]; servers: ServerDef[];
   retired?: { type: "agent" | "server"; id: string; name: string; retiredAt: string; retiredBy: string }[];
 }
+export interface EvidenceRecord { system: string; file: string; sha256: string; source: string; run: string;
+  observations: number; findings: number; satisfied: number; notSatisfied: number; }
 export type GrantStatus = "pending-confirmation" | "active" | "revoked";
 export interface Grant {
   id: string; agent: string; server: string; tool: string; decider?: string; reason: string;
@@ -123,6 +125,15 @@ export class GovernanceHub {
     const gone = before.tools.map(t => t.name).filter(n => !s.tools.some(t => t.name === n));
     if (gone.length) this.revokeWhere(by.id, g => g.server === s.id && gone.includes(g.tool), "grant:revoke-orphan", { server: s.id, tools: gone });
   }
+  /**
+   * Record imported test evidence (OSCAL Assessment Results from openstatera-evidence) for a system
+   * in the inventory. The file stays where it is; its SHA-256 and the counts go to the audit log.
+   */
+  recordEvidence(actor: string, e: EvidenceRecord) { const by = this.manager(actor); const r = this.registry();
+    if (!r.agents.some(x => x.id === e.system) && !r.servers.some(x => x.id === e.system))
+      throw new Error(`unknown system ${e.system} – register it in the inventory first`);
+    if (!/^[0-9a-f]{64}$/.test(e.sha256)) throw new Error("sha256 of the evidence file required");
+    this.audit.append(by.id, "evidence:import", e); }
   /** Decommission an agent: removed from the inventory, all its grants and delegations revoked, kept in history. */
   deregisterAgent(actor: string, id: string): number { const by = this.manager(actor); const r = this.registry();
     const a = r.agents.find(x => x.id === id); if (!a) throw new Error(`unknown agent ${id}`);

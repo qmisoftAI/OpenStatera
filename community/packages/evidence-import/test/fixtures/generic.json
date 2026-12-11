@@ -1,0 +1,9 @@
+{
+  "format": "openstatera-evidence/v1",
+  "tool": { "name": "label-check", "version": "0.3.0" },
+  "run": { "id": "lc-2026-12-10", "start": "2026-12-10T10:00:00Z", "end": "2026-12-10T10:05:00Z" },
+  "tests": [
+    { "id": "image-explicit-label", "title": "Explicit label visible on generated images", "target": "image-service", "outcome": "pass" },
+    { "id": "image-metadata-label", "title": "Implicit label in image metadata", "target": "image-service", "outcome": "fail", "details": "provider code missing" }
+  ]
+}

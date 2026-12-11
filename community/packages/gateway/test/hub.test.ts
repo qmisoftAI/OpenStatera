@@ -104,3 +104,14 @@ test("check warns when an agent resends the same pending call (rule A8.2)", () =
   const w = hub.check().findings.filter(f => /resend loop/.test(f.what));
   assert.equal(w.length, 1); assert.match(w[0].what, /3 times/);
 });
+
+test("evidence import is recorded for known systems only, by managers only", () => {
+  const { hub } = setup();
+  const rec = { system: "orchestrator", file: "ar.json", sha256: "a".repeat(64), source: "aiverify-moonshot", run: "r1",
+    observations: 3, findings: 2, satisfied: 1, notSatisfied: 1 };
+  hub.recordEvidence("boss", rec);
+  assert.throws(() => hub.recordEvidence("boss", { ...rec, system: "ghost" }), /unknown system/);
+  assert.throws(() => hub.recordEvidence("intern", rec), /not an authorized manager/);
+  assert.throws(() => hub.recordEvidence("boss", { ...rec, sha256: "x" }), /sha256/);
+  assert.ok(hub.verifyLog().ok);
+});

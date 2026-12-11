@@ -15,6 +15,7 @@ MCP（模型上下文协议）和 A2A 定义了AI智能体*如何*通信。OpenS
 - 开放的**中国标识内容包**（《人工智能生成合成内容标识办法》、GB 45438-2025），中英双语，草案——见 [docs/pack-cn-labelling.cn.md](docs/pack-cn-labelling.cn.md)，
 - **治理 Hub 与 MCP 代理**：智能体和 MCP 服务器的 AI 清单、管理者授予的带有效期权限、人工审批、委托、对每次智能体工具调用的强制执行、哈希链审计日志，
 - **内容包管理器**：校验已签名的规则包并导入，
+- **证据导入**：将任何测试工具的结果作为 OSCAL 评估结果导入清单（首个适配器：AI Verify Moonshot）——见 [docs/evidence-import.cn.md](docs/evidence-import.cn.md)，
 - 开放的**智能体集成标准**（中英文），附 JSON 模式和参考客户端。
 
 全部以 **Apache-2.0** 开源——没有企业版，没有收费核心。
@@ -74,6 +75,7 @@ OpenStatera/
 │   ├── packages/mcp-readonly    只读 MCP 服务器（命令：openstatera-mcp）
 │   ├── packages/gateway         治理 Hub、MCP 代理、审批、审计日志（命令：openstatera-govern、openstatera-hub-proxy 等）
 │   ├── packages/pack-manager    校验已签名内容包并导入（命令：openstatera-pack）
+│   ├── packages/evidence-import 任何工具的测试结果 -> OSCAL 评估结果（命令：openstatera-evidence）
 │   └── packs/                   开放内容包（OSCAL）：欧盟《人工智能法》基础包、中国标识包（草案）
 ├── schemas/                     机器可读的命名空间定义
 ├── docs/                        架构、OSCAL 扩展、命名空间页面、自主可控、内容流程、MCP 配置

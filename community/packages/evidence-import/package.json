@@ -1,0 +1,16 @@
+{
+  "name": "@openstatera/evidence-import",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Import test results from any testing tool as OSCAL Assessment Results for a system in the AI inventory; one adapter per tool",
+  "license": "Apache-2.0",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "openstatera-evidence": "dist/src/cli.js"
+  },
+  "dependencies": {
+    "@openstatera/oscal-profile": "0.1.0",
+    "yaml": "^2.6.0"
+  }
+}
