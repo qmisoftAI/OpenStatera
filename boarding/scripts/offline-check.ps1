@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# SPDX-License-Identifier: Apache-2.0
 # Basic offline checks for the isolated prototype (Windows PowerShell 5.1). Same checks as offline-check.sh.
 # Usage: .\boarding\scripts\offline-check.ps1 [-Url https://localhost:18443] [-Project openstatera-proto]
 param([string]$Url = "https://localhost:18443", [string]$Project = "openstatera-proto")

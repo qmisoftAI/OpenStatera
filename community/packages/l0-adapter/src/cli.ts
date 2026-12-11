@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The OpenStatera Authors
 // Small CLI for the local prototype. Config via environment:
 //   OPENSTATERA_L0_URL   e.g. https://localhost:8443

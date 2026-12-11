@@ -6,15 +6,15 @@ Project: OpenStatera – Open Governance Architecture for AI (EU AI Act + Asian 
 Read `LICENSING.md`, `docs/architecture.md` and `docs/sovereignty.md` before changing code.
 
 ## Hard rules
-1. **Layers**: `community/` = L1 (AGPL-3.0-only OR commercial). `enterprise/` = L2 (FCL-1.0-ALv2).
-   `enterprise/` must never import from `community/` or `@openstatera/*`. Run `npm run check:boundaries`.
+1. **Licence**: all code is Apache-2.0, open packs CC BY-SA 4.0 (`LICENSING.md`). There is no enterprise
+   code in this repository; commercial modules of companies live elsewhere and use only the open interfaces.
 2. **CISO Assistant (L0)** is a separate program: talk to it only via REST API or MCP.
    Never copy, import or patch its code; never use its `enterprise/` directory.
 3. **Clean room**: never use VerifyWise code, UI, templates or texts. Do not read the
    sibling folders `../VerifyWise` or `../VerifyWise.7z`.
 4. **Sovereignty**: no US cloud services, model APIs, telemetry, update checks or CDNs at
    runtime. New npm dependencies need a justification (origin, licence, network behaviour).
-5. **Headers**: every source file starts with the SPDX header of its layer (`npm run check:headers`).
+5. **Headers**: every source file starts with its SPDX header – `Apache-2.0` for code, `CC-BY-SA-4.0` for packs (`npm run check:headers`).
 6. **Content**: OSCAL catalogs with our namespace `https://openstatera.org/ns/oscal/1.0`;
    extend only via props/parts/links; new names go to `docs/ns/oscal/1.0.md` first.
    Own wording from official sources; never copy licensed standard texts (ISO, EN, GB/T).

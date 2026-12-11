@@ -33,13 +33,13 @@ vendor-specific (each GRC tool has its own) or focused on one region.
 ## Two paths
 **A – De facto standard (realistic, start now)**
 - Publish the format spec + JSON schema under an open licence (CC BY 4.0 / Apache-2.0),
-  separate from the FCL/commercial layers: *open spec and open Asia packs; maintained
-  EU content and enterprise tools paid*.
+  like the whole project (Apache-2.0 code, CC BY-SA 4.0 packs): *open spec, open code, open packs;
+  companies earn with services and separate products, never by closing the core*.
 - Make it compatible with CISO Assistant's library format → reach its user base;
   contribute converters upstream.
 - Provide import/export to OSCAL (common GRC exchange format, NIST-published – a
   format, not a runtime dependency).
-- Reference implementation = OpenStatera L1 (AGPL).
+- Reference implementation = OpenStatera (Apache-2.0).
 - Candidate adopters: the CISO Assistant community, consultants, Asian open-source
   communities, universities.
 - Neutral home once there are 2–3 adopters: **Eclipse Foundation** (Brussels, EU) –
@@ -55,7 +55,7 @@ vendor-specific (each GRC tool has its own) or focused on one region.
 ## Conflicts to manage
 | Conflict | Resolution |
 |---|---|
-| Standard needs openness vs. FCL/commercial L2 | Spec, schema, crosswalk *structure* and all Asia packs open; maintained EU *content* and enterprise tools paid |
+| Standard needs openness vs. commercial offers | Everything in the project is open (Apache-2.0 / CC); commercial offers (services, separate modules) stay outside the project and use only open interfaces |
 | Vendor neutrality vs. own product | Spec governance outside the company (foundation) once adopted; no product names in spec |
 | Licensed standard texts (ISO, EN, GB/T) | Spec stores IDs and references only, never copyrighted text |
 | Limited capacity | Path A first; Path B only as committee member, no editor role |

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# SPDX-License-Identifier: Apache-2.0
 # Isolated local prototype (Windows PowerShell). Usage from the repository root:
 #   .\boarding\scripts\prototype.ps1 registry|start|admin|status|logs|stop|reset
 # Settings: deploy\prototype.env (copy of deploy\prototype.env.example).

@@ -1,5 +1,12 @@
-{ "name": "@openstatera/l0-adapter", "version": "0.1.0", "type": "module",
+{
+  "name": "@openstatera/l0-adapter",
+  "version": "0.1.0",
+  "type": "module",
   "description": "Minimal REST adapter to CISO Assistant (L0). Talks only over its documented API.",
-  "license": "AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial",
-  "main": "dist/src/index.js", "types": "dist/src/index.d.ts",
-  "bin": { "openstatera-l0": "dist/src/cli.js" } }
+  "license": "Apache-2.0",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "openstatera-l0": "dist/src/cli.js"
+  }
+}

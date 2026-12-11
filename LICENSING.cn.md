@@ -1,47 +1,48 @@
-# 许可证说明
+# 许可证
 
 [English](LICENSING.md) | 中文
 
-OpenStatera 采用分层许可证模式。该模式在**首次公开发布前一次性确定**，对已发布的版本不会追溯更改（见"许可证稳定承诺"）。
+OpenStatera 是完全开放的项目。决定 D-10.25（2026 年 12 月）：**开源，采用 Apache-2.0，贡献按 DCO 签署，本仓库中没有企业版，也没有商业许可证。**
+推广优先。收入来自项目之外——来自企业提供的服务和独立产品——绝不通过限制软件获得。
 
-| 层 | 路径 | 内容 | 许可证 |
-|---|---|---|---|
-| L0 | –（不在本仓库中） | intuitem 的 CISO Assistant，未经修改使用 | AGPL-3.0（intuitem）。其 `enterprise/` 目录为商业许可，绝不使用。 |
-| L1 | `community/packages/`、`tools/`、根目录工具 | OpenStatera 社区版 | **AGPL-3.0-only**（`LICENSE`）**或** OpenStatera 商业许可证（`licenses/COMMERCIAL.md`） |
-| L2 | `enterprise/` | OpenStatera 企业版代码 | **Fair Core License 1.0，ALv2 未来许可证**（`enterprise/LICENSE`）——每个版本在发布两年后转为 Apache-2.0 |
-| 开放内容 | `community/packs/` | 开放的法域内容包——**所有亚洲内容包**（CN、HK、KR、VN、JP、SG 等）及其翻译和对照映射 | **CC BY-SA 4.0**（见文件头；欧盟《人工智能法》基础内容包 v0.1 按发布时的许可仍为 AGPL-3.0） |
-| L2 内容 | 单独的私有仓库 / 已签名内容包 | 持续维护的欧盟内容（《人工智能法》深度内容包、CRA、EN 18286 / ISO 42001 对照映射）、翻译、法规更新订阅 | **OpenStatera 内容订阅协议**（`licenses/CONTENT-EULA.md`） |
-| 规范与文档 | `docs/`、`schemas/` | OSCAL 扩展、命名空间定义、文档、JSON 模式 | **CC BY 4.0**（规范文本）/ Apache-2.0（模式文件）——见文件头 |
+| 组成部分 | 路径 | 许可证 |
+|---|---|---|
+| 代码（治理 Hub、MCP 代理、转换器、适配器、内容包管理器、工具——全部） | `community/packages/`、`tools/`、根目录工具 | **Apache-2.0**（`LICENSE`） |
+| 集成标准与文档 | `docs/`、`*.md` | **CC BY 4.0** |
+| JSON 模式 | `schemas/` | **Apache-2.0** |
+| 开放规则包（欧盟《人工智能法》基础包、全部亚洲包） | `community/packs/` | **CC BY-SA 4.0** |
+| intuitem 的 CISO Assistant | 不在本仓库中 | AGPL-3.0（intuitem）；作为独立程序原样使用 |
 
-文件头中使用的 SPDX 标识：
-- L1：`SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial`
-- L2：`SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2`
-- 规范：`SPDX-License-Identifier: CC-BY-4.0` / `Apache-2.0`
-- 开放内容：`SPDX-License-Identifier: CC-BY-SA-4.0`
+文件头中的 SPDX 标识：代码 `Apache-2.0`，内容包 `CC-BY-SA-4.0`，规范 `CC-BY-4.0`。
 
-## 社区版与企业版的界限
-**社区版（L1）提供完整功能；企业版（L2）提供应用层与便利性。**
-组织治理其 AI 所需的一切均为开源，且可独立运行（命令行、MCP、文件）：OSCAL 配置文件与转换器、CISO Assistant 适配器、只读 MCP 服务器、AI 清单、带有效期的授权、四眼原则、委托、审批、强制执行的 MCP 代理、审计日志以及 CycloneDX 导出。
-企业版负责便利与规模化：Web 控制台与审批收件箱、通知、仪表板与文档/报告生成器、多租户、目录/SSO 集成、主权安装程序、带签名包与许可证密钥的包管理器——以及持续维护的内容（L2 内容）。
-功能永远不会从社区版移入企业版（参见许可证稳定承诺）。
+## 为什么选择 Apache-2.0
+- **推广：** 企业、咨询顾问和亚洲社区无需法律审查即可使用 Apache-2.0；许多组织回避 copyleft 许可证。
+- **不被锁定：** 任何组织都可以使用、修改 OpenStatera，并将其纳入自己的产品。
+- **专利许可：** 每位贡献者就其贡献涉及的专利向用户授予许可；任何人若起诉声称本项目侵犯专利，即失去该许可（第 3 条）。
 
-## 分隔规则（使 L1/L2 不受 L0 的 AGPL 约束，使 L2 不受 L1 的 AGPL 约束）
-1. L1 和 L2 作为独立进程/容器运行，只通过 REST API 或 MCP 与 L0 通信。不导入 L0 代码，不在 L0 内安装插件，不修改 L0 文件。
-2. **`enterprise/` 绝不导入 `community/` 的代码。** L2 只以独立进程方式（命令行、HTTP、MCP）使用 L1。共用常量单独复制或来自规范。
-3. 内容包是数据，由我们依据官方来源编写，单独分发，并通过 L0 API 导入。
-4. 受许可保护的标准（ISO、EN、GB/T）：只引用编号和出处，绝不收录原文。
+**我们接受的代价：** 任何人，包括大型供应商，都可以构建封闭版本并作为服务出售。我们的回应不是许可证，而是受保护的名称、作为参照的开放标准，以及维护者的速度和专业能力。
 
 ## 贡献
-我们只在贡献者许可协议（`CLA.md`）下接受外部贡献。这样版权 100% 归许可方所有——这是 L1 双重许可和 L2 采用 FCL 的前提。
+贡献按 **Developer Certificate of Origin**（DCO）接受：在每次提交中加入
+`Signed-off-by: 姓名 <邮箱>` 一行（`git commit -s`）。无需 CLA，无需转让权利。
+代码贡献采用 Apache-2.0，内容包贡献采用 CC BY-SA 4.0（入站许可 = 出站许可）。
 
-对开放内容（`community/packs/`，CC BY-SA 4.0）的贡献只需 DCO 签署（提交信息中的 `Signed-off-by:` 行），无需再许可权利。
+## 边界
+1. OpenStatera 只通过 REST API 或 MCP 与 CISO Assistant 通信。不导入、复制或修改 CISO Assistant 的代码；绝不使用其 `enterprise/` 目录（`npm run check:boundaries`）。
+2. 内容包是数据，依据官方来源编写，单独分发，并通过 CISO Assistant 的 API 导入。
+3. 受许可保护的标准（ISO、EN、GB/T）：只引用编号和出处，绝不收录原文。
 
-开放内容包在本仓库中发布，可作为库文件导入 CISO Assistant。它们不会提交到其他项目的仓库。
+## 项目周边的商业服务
+- **服务**（导入、试点、培训、支持）由企业提供；欢迎所有服务商。
+- 任何企业都可以为新领域（如 CRA 或 NIS2）提供**独立的商业模块**，作为其自有产品，位于本仓库之外，仅通过开放接口与 OpenStatera 通信。
+- 这些产品绝不会从项目中拿走任何功能，也不得自称"官方 OpenStatera"（见 README 中的"名称的使用"）。
 
-## 许可证稳定承诺
-某个版本一经以某一许可证发布，该版本将始终保持该许可证。未来版本只可能改为**更宽松**的条款。
+## 承诺
+1. 核心以 Apache-2.0 保持开放。已发布的版本此后绝不受限。
+2. 任何功能都不会从项目移入商业模块。
+3. 关于标准和路线图的决定公开做出。
+4. 名称和域名日后将移交给中立的托管方（协会或基金会）。
 
-## 免费许可
-公共机构、教育机构和非营利组织可申请免费的商业许可和企业版许可——见 `licenses/FREE-LICENCE-POLICY.md`。
+D-10.25 之前发布的版本，仍按其发布时的许可证提供。
 
-本文件仅解释许可模式，不构成法律意见。具有约束力的是上述各许可证文件的英文原文。
+本文件说明许可模式，不构成法律意见。具有约束力的文本为 `LICENSE`。

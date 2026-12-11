@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# SPDX-License-Identifier: Apache-2.0
 # Isolated local prototype – third layer on top of the upstream file and the sovereign overlay:
 #   docker compose -p openstatera-proto --env-file deploy/prototype.env \
 #     -f <ciso-assistant>/docker-compose.yml -f deploy/compose.sovereign.yml -f deploy/compose.prototype.yml up -d

@@ -1,15 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The OpenStatera Authors
-// Checks that every source file carries the SPDX header of its layer.
+// Checks that every source file carries the SPDX header of its licence.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-const L1 = "AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial";
+// Option B (D-10.25): all code Apache-2.0, open content CC BY-SA 4.0.
 const rules = [
-  { dir: "community/packages", id: L1 },
-  // open content: CC BY-SA 4.0; v0.1 EU basic pack stays AGPL as published
-  { dir: "community/packs", id: ["CC-BY-SA-4.0", L1] },
-  { dir: "enterprise", id: "LicenseRef-FCL-1.0-ALv2" },
-  { dir: "tools", id: L1 }
+  { dir: "community/packages", id: "Apache-2.0" },
+  { dir: "community/packs", id: "CC-BY-SA-4.0" },
+  { dir: "tools", id: "Apache-2.0" }
 ];
 const walk = d => readdirSync(d).flatMap(n => { const p = join(d, n);
   if (["node_modules", "dist"].includes(n)) return [];

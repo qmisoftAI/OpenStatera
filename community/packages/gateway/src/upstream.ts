@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The OpenStatera Authors
 /**
  * Client side of the proxy: talks to one real MCP server, either as a stdio subprocess (newline-delimited

@@ -16,9 +16,9 @@
         │                               ▲ REST 上传
  L1 openstatera-convert ── 库 YAML ─────┤
  （OSCAL → CISO 库）                    │
-                         L2 openstatera-pack（校验签名 + 离线许可证，导入）
+                         L1 openstatera-pack（校验签名，导入）
                                         ▲
-                         签名内容包（L2 内容，单独分发）
+                         签名内容包（单独分发）
 ```
 
 ## 组件
@@ -29,12 +29,12 @@
 | L0 适配器 | L1 | `@openstatera/l0-adapter` | CISO Assistant 的 REST 客户端（主机白名单，仅 https） |
 | 只读 MCP | L1 | `@openstatera/mcp-readonly` | 智能体按法域/角色/义务查询要求 |
 | 社区内容包 | L1 | `community/packs/` | 欧盟《人工智能法》基础义务（免费） |
-| 内容包管理器 | L2 | `@openstatera-enterprise/pack-manager` | 签名内容包、离线许可证密钥、导入 |
+| 内容包管理器 | L1 | `@openstatera/pack-manager` | 校验签名内容包（服务商订阅内容包可选许可证密钥）、导入 |
 | 治理 Hub + MCP 代理 | L1 | `@openstatera/gateway` | AI 清单、授权、审批、委托、智能体工具调用的强制执行、审计日志 |
 | CISO Assistant | L0 | 上游项目 | GRC 核心：框架、评估、证据、界面 |
 
 ## 边界
-- 只使用独立进程。L1/L2 绝不导入 L0 代码；L2 绝不导入 L1 代码（`npm run check:boundaries`）。
+- 只使用独立进程。OpenStatera 绝不导入 L0 代码（`npm run check:boundaries`）。企业的商业模块是独立程序，只使用开放接口。
 - 智能体的写操作一律经过Hub 的审批（L1）——或由人工在 L0 界面中完成。
 - 任何组件都不访问互联网。L0 及所有镜像均来自自建镜像仓库。
 
@@ -72,15 +72,17 @@ OpenStatera 不绑定任何单一的智能体协议。网关使用一个中立�
 
 策略依据这些字段而不是协议细节作出决定。不可撤销的操作和涉及个人数据的操作默认进入审批队列。审批记录作为审计证据（OSCAL Assessment Results，参见命名空间名称 `agent-proposal-id` 以及预留名称 `approval-attestation`）。
 
-**适配器规则：** 独立进程，仅依据已公开的规范，采用与 AGPL-3.0 兼容的开源许可，运行时不调用任何厂商或基金会的服务，可移除且无需改动核心。
+**适配器规则：** 独立进程，仅依据已公开的规范，采用与 Apache-2.0 兼容的开源许可，运行时不调用任何厂商或基金会的服务，可移除且无需改动核心。
 
 ## 路线图
 1. 上手测试：L0 离线运行 + 对照 Omnibus 检查《人工智能法》库（`boarding/`）。
-2. 中国标识内容包（GB 45438-2025）——第一个 L2 内容，同时是命名空间 v0.1。
-3. 导出 OSCAL Mapping（对照映射），在 CI 中按官方模式校验。
-4. 文档生成器（附件 IV、基本权利影响评估、标识检查）——L2。
-5. A2A 智能体卡片——L1。
-6. 其他协议适配器（例如 Personal Agent Protocol、ANP）——仅在有具体需求时开发。
+2. 中国标识内容包（GB 45438-2025）——第一个开放的亚洲内容包，同时是命名空间 v0.1。
+3. 证据导入接口：任何测试工具的结果都可作为清单中某个系统的 OSCAL Assessment Results 导入；每个工具一个适配器，各自独立成包，首个适配器为 AI Verify / Moonshot。
+4. 新加坡内容包（IMDA 智能体 AI 治理框架、MAS 人工智能风险管理指引），与欧盟和中国内容包建立映射。
+5. 导出 OSCAL Mapping（对照映射），在 CI 中按官方模式校验。
+6. 文档生成器（附件 IV、基本权利影响评估、标识检查）——开放。
+7. A2A 智能体卡片——L1。
+8. 其他协议适配器（例如 Personal Agent Protocol、ANP）——仅在有具体需求时开发。
 
 ## Hub 代理（执行点）
 
@@ -90,4 +92,4 @@ OpenStatera 不绑定任何单一的智能体协议。网关使用一个中立�
 - 每次调用都经过 Hub 的决策规则。允许的调用只转发一次；排队或委托的调用在批准前**不执行**，批准后由智能体调用 `governance__execute`（一次性，批准有效期 24 小时）。
 - 拒绝服务器发起的请求（sampling、roots）。
 - 示例：`deploy/examples/hub-proxy.example.json`、`deploy/examples/agent-client.example.json`。
-- 当前限制：仅支持 stdio 服务器（暂不支持 HTTP 上游）；代理以配置文件确定智能体身份，请用操作系统权限保护该文件。
+- 传输方式：stdio 和 Streamable HTTP（智能体使用令牌，上游服务器通过 URL 访问）。使用 stdio 时代理以配置文件确定智能体身份，请用操作系统权限保护该文件。

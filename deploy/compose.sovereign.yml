@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# SPDX-License-Identifier: Apache-2.0
 # Overlay for the upstream CISO Assistant compose file (checked against upstream main, 2026-12-06):
 #   docker compose -f <ciso-assistant>/docker-compose.yml -f deploy/compose.sovereign.yml up -d
 # - images only from your own registry (mirror once with boarding/scripts/mirror-images.sh)

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The OpenStatera Authors
 /** Append-only, hash-chained audit log (JSON lines). Tampering breaks the chain. */
 import { createHash } from "node:crypto";

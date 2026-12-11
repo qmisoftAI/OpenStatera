@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
-// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 The OpenStatera Authors
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";

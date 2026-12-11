@@ -3,16 +3,17 @@
   "private": true,
   "version": "0.1.0",
   "description": "OpenStatera – Open Governance Architecture for AI (EU AI Act + Asian requirements), on CISO Assistant",
-  "license": "SEE LICENSE IN LICENSING.md",
+  "license": "Apache-2.0",
   "type": "module",
   "workspaces": [
-    "community/packages/*",
-    "enterprise/packages/*"
+    "community/packages/*"
   ],
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -b",
-    "test": "npm run build && node --test \"community/packages/*/dist/test/*.test.js\" \"enterprise/packages/*/dist/test/*.test.js\"",
+    "test": "npm run build && node --test \"community/packages/*/dist/test/*.test.js\"",
     "check:headers": "node tools/check-headers.mjs",
     "check:boundaries": "node tools/check-boundaries.mjs"
   },

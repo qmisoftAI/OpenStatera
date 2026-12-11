@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The OpenStatera Authors
 /**
  * Streamable HTTP transport (MCP 2025-06-18) for the hub proxy, for agents that talk MCP over HTTP.

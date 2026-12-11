@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Governance hub and MCP proxy: AI inventory (agents, MCP servers), manager grants, decision rule, approvals, delegation, enforcement proxy, hash-chained audit log",
-  "license": "AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial",
+  "license": "Apache-2.0",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
   "bin": {

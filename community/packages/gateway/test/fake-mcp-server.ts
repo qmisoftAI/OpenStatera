@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The OpenStatera Authors
 /** Test fixture: a tiny real MCP server (stdio). Tools: run (echo), send (echo), extra (not registered). Counts calls in a file. */
 import { createInterface } from "node:readline";

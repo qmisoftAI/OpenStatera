@@ -12,7 +12,11 @@ MCP（模型上下文协议）和 A2A 定义了AI智能体*如何*通信。OpenS
 - **转换器**：OSCAL → CISO Assistant 库格式，
 - **只读 MCP 服务器**：智能体可按法域、法律角色和义务类型查询要求，
 - 免费的**欧盟《人工智能法》基础包**（OSCAL 格式），
-- *（企业版）* 用于已签名法域内容包的**内容包管理器**（离线许可证密钥），以及**智能体网关**：按智能体设定权限、人工审批队列、哈希链审计日志。
+- **治理 Hub 与 MCP 代理**：智能体和 MCP 服务器的 AI 清单、管理者授予的带有效期权限、人工审批、委托、对每次智能体工具调用的强制执行、哈希链审计日志，
+- **内容包管理器**：校验已签名的规则包并导入，
+- 开放的**智能体集成标准**（中英文），附 JSON 模式和参考客户端。
+
+全部以 **Apache-2.0** 开源——没有企业版，没有收费核心。
 
 状态：**v0.1，早期版本。** 本项目内容不构成法律意见。
 
@@ -46,31 +50,30 @@ OPENSTATERA_CATALOG_DIR=community/packs node community/packages/mcp-readonly/dis
 node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basic.oscal.yaml eu-ai-act-basic.library.yaml eu-ai-act-basic
 ```
 
-## 分层与许可证
-| 层 | 路径 | 许可证 |
+## 许可证
+| 组成部分 | 路径 | 许可证 |
 |---|---|---|
-| L0 CISO Assistant | 不在本仓库中 | AGPL-3.0（intuitem） |
-| L1 社区版 | `community/packages/`、`tools/` | AGPL-3.0-only **或** 商业许可证 |
-| 开放内容 | `community/packs/`（所有亚洲内容包） | CC BY-SA 4.0 |
-| L2 企业版 | `enterprise/` | Fair Core License 1.0（两年后转为 Apache-2.0） |
-| L2 内容 | 单独分发的已签名内容包（持续维护的欧盟内容） | 内容订阅 |
-| 规范 | `docs/oscal-profile.md`、`docs/ns/`、`schemas/` | CC BY 4.0 / Apache-2.0（模式文件） |
+| 代码 | `community/packages/`、`tools/` | Apache-2.0 |
+| 开放规则包 | `community/packs/`（欧盟基础包、全部亚洲包） | CC BY-SA 4.0 |
+| 标准与文档 | `docs/` | CC BY 4.0 |
+| 模式文件 | `schemas/` | Apache-2.0 |
+| CISO Assistant | 不在本仓库中，独立程序 | AGPL-3.0（intuitem） |
 
-详情见 [LICENSING.cn.md](LICENSING.cn.md) · 贡献须签署 [CLA](CLA.cn.md)。
+详情见 [LICENSING.cn.md](LICENSING.cn.md) · 贡献须带 DCO 签署（`git commit -s`），见 [CONTRIBUTING.cn.md](CONTRIBUTING.cn.md)。
+企业可围绕 OpenStatera 提供服务和独立的商业模块；它们绝不会从项目中拿走任何功能。
 
 ## 仓库结构
 ```
 OpenStatera/
-├── LICENSE, LICENSING.md, NOTICE, CLA.md, CONTRIBUTING.md, SECURITY.md, AGENTS.md
-├── community/                   L1 – AGPL-3.0 或商业许可证
+├── LICENSE, LICENSING.md, NOTICE, CONTRIBUTING.md, SECURITY.md, AGENTS.md
+├── community/                   全部代码（Apache-2.0）和开放内容包（CC BY-SA 4.0）
 │   ├── packages/oscal-profile   命名空间定义 + 校验器
 │   ├── packages/converter       OSCAL → CISO Assistant 库 YAML（命令：openstatera-convert）
 │   ├── packages/l0-adapter      CISO Assistant 的 REST 客户端（仅 https，主机白名单）
 │   ├── packages/mcp-readonly    只读 MCP 服务器（命令：openstatera-mcp）
+│   ├── packages/gateway         治理 Hub、MCP 代理、审批、审计日志（命令：openstatera-govern、openstatera-hub-proxy 等）
+│   ├── packages/pack-manager    校验已签名内容包并导入（命令：openstatera-pack）
 │   └── packs/                   免费的欧盟《人工智能法》基础包（OSCAL）
-├── enterprise/                  L2 – Fair Core License（enterprise/LICENSE）
-│   ├── packages/pack-manager    已签名内容包、离线许可证密钥、导入（命令：openstatera-pack）
-│   └── packages/gateway         智能体网关、审批队列、审计日志（命令：openstatera-gateway、openstatera-approve）
 ├── schemas/                     机器可读的命名空间定义
 ├── docs/                        架构、OSCAL 扩展、命名空间页面、自主可控、内容流程、MCP 配置
 ├── deploy/                      自主可控部署的 compose 叠加文件、环境变量与策略示例

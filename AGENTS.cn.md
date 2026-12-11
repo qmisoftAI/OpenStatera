@@ -6,7 +6,7 @@
 修改代码前请阅读 `LICENSING.md`、`docs/architecture.md` 和 `docs/sovereignty.md`。
 
 ## 硬性规则
-1. **分层**：`community/` = L1（AGPL-3.0-only 或商业许可）。`enterprise/` = L2（FCL-1.0-ALv2）。`enterprise/` 绝不能从 `community/` 或 `@openstatera/*` 导入。运行 `npm run check:boundaries`。
+1. **许可证**：全部代码采用 Apache-2.0，开放内容包采用 CC BY-SA 4.0（`LICENSING.md`）。本仓库中没有企业版代码；企业的商业模块位于别处，只使用开放接口。
 2. **CISO Assistant（L0）** 是独立程序：只通过 REST API 或 MCP 与之通信。绝不复制、导入或修改其代码；绝不使用其 `enterprise/` 目录。
 3. **净室原则**：绝不使用 VerifyWise 的代码、界面、模板或文本。不要读取同级文件夹 `../VerifyWise` 或 `../VerifyWise.7z`。
 4. **自主可控**：运行时不使用美国云服务、模型 API、遥测、自动更新检查或 CDN。新增 npm 依赖须说明理由（来源、许可证、网络行为）。

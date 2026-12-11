@@ -1,11 +1,11 @@
-// SPDX-License-Identifier: LicenseRef-FCL-1.0-ALv2
-// Copyright 2026 The OpenStatera Authors – Fair Core License 1.0 (see enterprise/LICENSE)
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 The OpenStatera Authors
 /**
- * Content packs (L2) are data, distributed separately and imported through the L0 API.
- * Integrity: Ed25519 signature over the manifest; manifest lists SHA-256 of every file.
- * Licence: offline licence key (Ed25519-signed JSON). No phone-home.
- * After expiry: packs created before validUntil stay importable ("keep last version").
- * NOTE: this package must not import anything from community/ (licence boundary).
+ * Content packs are data, distributed separately and imported through the L0 API.
+ * Integrity (every pack): Ed25519 signature over the manifest; manifest lists SHA-256 of every file.
+ * Optional, for publishers who offer packs by subscription: offline licence key (Ed25519-signed JSON),
+ * no phone-home; after expiry, packs created before validUntil stay importable ("keep last version").
+ * Open packs need no licence key. The software itself is never restricted.
  */
 import { createHash, createPrivateKey, createPublicKey, sign, verify, type KeyObject } from "node:crypto";
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";

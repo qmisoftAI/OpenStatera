@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+# SPDX-License-Identifier: Apache-2.0
 # Pull images once and push them to an own registry (run online, once). Windows PowerShell 5.1.
 # Usage: .\boarding\scripts\mirror-images.ps1 -Registry localhost:15000 -Version v4.4.0
 # Same images as mirror-images.sh. Only the AGPL community images are allowed - images directly under

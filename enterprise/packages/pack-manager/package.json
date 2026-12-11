@@ -1,5 +1,0 @@
-{ "name": "@openstatera-enterprise/pack-manager", "version": "0.1.0", "type": "module",
-  "description": "Verifies signed OpenStatera content packs and offline licence keys, imports them into CISO Assistant via its REST API",
-  "license": "SEE LICENSE IN ../../LICENSE",
-  "main": "dist/src/index.js", "types": "dist/src/index.d.ts",
-  "bin": { "openstatera-pack": "dist/src/cli.js" } }

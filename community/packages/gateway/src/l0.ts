@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-OpenStatera-Commercial
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The OpenStatera Authors
 /** Minimal L0 client for the gateway (separate from community code by design). */
 export interface L0 { request(method: string, path: string, body?: unknown): Promise<unknown>; }

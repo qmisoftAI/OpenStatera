@@ -16,9 +16,9 @@ English | [中文](architecture.cn.md)
         │                               ▲ REST upload
  L1 openstatera-convert ── library YAML ┤
  (OSCAL → CISO library)                 │
-                         L2 openstatera-pack (verify signature + offline licence, import)
+                         L1 openstatera-pack (verify signature, import)
                                         ▲
-                         signed content packs (L2 content, separate distribution)
+                         signed content packs (separate distribution)
 ```
 
 ## Components
@@ -29,13 +29,13 @@ English | [中文](architecture.cn.md)
 | L0 adapter | L1 | `@openstatera/l0-adapter` | REST client to CISO Assistant (host allowlist, https only) |
 | Read-only MCP | L1 | `@openstatera/mcp-readonly` | Agents query requirements by jurisdiction/role/obligation |
 | Community pack | L1 | `community/packs/` | EU AI Act basic obligations (free) |
-| Pack manager | L2 | `@openstatera-enterprise/pack-manager` | Signed packs, offline licence keys, import |
+| Pack manager | L1 | `@openstatera/pack-manager` | Verifies signed packs (optional licence key for subscription packs of providers), import |
 | Governance hub + MCP proxy | L1 | `@openstatera/gateway` | AI inventory, grants, approvals, delegation, enforcement of agent tool calls, audit log |
 | CISO Assistant | L0 | upstream | GRC core: frameworks, assessments, evidence, UI |
 
 ## Boundaries
-- Separate processes only. L1/L2 never import L0 code; L2 never imports L1 code
-  (`npm run check:boundaries`).
+- Separate processes only. OpenStatera never imports L0 code (`npm run check:boundaries`).
+  Commercial modules of companies are separate programs that use only the open interfaces.
 - Writes by agents always go through the hub's approvals (L1) – or are done by humans in L0's UI.
 - No component calls the internet. L0 and all images come from your own registry.
 
@@ -83,15 +83,18 @@ personal data go to the approval queue by default. Approvals become audit eviden
 `approval-attestation`).
 
 **Rules for adapters:** separate process, published specification only, open licence compatible
-with AGPL-3.0, no runtime call to any vendor or foundation service, removable without changing the core.
+compatible with Apache-2.0, no runtime call to any vendor or foundation service, removable without changing the core.
 
 ## Roadmap
 1. Boarding spike: L0 offline + AI Act library vs. Omnibus (`boarding/`).
-2. China labelling pack (GB 45438-2025) – first L2 content, v0.1 of the namespace.
-3. OSCAL Mapping export (crosswalks) and official-schema validation in CI.
-4. Document generators (Annex IV, FRIA, labelling checks) – L2.
-5. A2A agent card – L1.
-6. Further protocol adapters (e.g. Personal Agent Protocol, ANP) – only on concrete demand.
+2. China labelling pack (GB 45438-2025) – first open Asian pack, v0.1 of the namespace.
+3. Evidence import interface: test results from any testing tool become OSCAL Assessment Results
+   for a system in the inventory; one adapter per tool in its own package, first adapter AI Verify / Moonshot.
+4. Singapore pack (IMDA agentic AI framework, MAS AI risk management guidelines), mapped to the EU and China packs.
+5. OSCAL Mapping export (crosswalks) and official-schema validation in CI.
+6. Document generators (Annex IV, FRIA, labelling checks) – open.
+7. A2A agent card – L1.
+8. Further protocol adapters (e.g. Personal Agent Protocol, ANP) – only on concrete demand.
 
 ## Hub proxy (enforcement point)
 
@@ -101,4 +104,4 @@ with AGPL-3.0, no runtime call to any vendor or foundation service, removable wi
 - Every call goes through the hub's decision rule. Allowed calls are forwarded once; queued or delegated calls are **not executed** until approved, then the agent runs `governance__execute` (one shot, approval valid 24 h).
 - Server-initiated requests (sampling, roots) are refused.
 - Examples: `deploy/examples/hub-proxy.example.json`, `deploy/examples/agent-client.example.json`.
-- Current limits: stdio servers only (no HTTP upstreams yet); the proxy trusts its config file for the agent identity, so protect that file with OS permissions.
+- Transports: stdio and Streamable HTTP (agents with tokens, upstream servers by URL). With stdio the proxy takes the agent identity from its config file, so protect that file with OS permissions.

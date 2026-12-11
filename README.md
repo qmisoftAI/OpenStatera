@@ -17,8 +17,10 @@ It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-communi
 - a free **EU AI Act basic pack** (OSCAL),
 - a **governance hub and MCP proxy**: AI inventory of agents and MCP servers, manager grants with
   expiry, human approvals, delegation, enforcement of every agent tool call, hash-chained audit log,
-- *(Enterprise)* application and comfort on top: a **pack manager** for signed jurisdiction packs with
-  offline licence keys, and later web console, multi-tenancy, installer and document generators.
+- a **pack manager** that verifies signed rule packs and imports them,
+- an open **agent integration standard** (English and Chinese) with JSON schemas and a reference client.
+
+Everything is open source under **Apache-2.0** – no enterprise edition, no paid core.
 
 Status: **v0.1, early stage.** Not legal advice.
 
@@ -58,31 +60,30 @@ OPENSTATERA_CATALOG_DIR=community/packs node community/packages/mcp-readonly/dis
 node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basic.oscal.yaml eu-ai-act-basic.library.yaml eu-ai-act-basic
 ```
 
-## Layers and licences
-| Layer | Path | Licence |
+## Licences
+| Part | Path | Licence |
 |---|---|---|
-| L0 CISO Assistant | not in this repo | AGPL-3.0 (intuitem) |
-| L1 Community | `community/packages/`, `tools/` | AGPL-3.0-only **or** commercial licence |
-| Open content | `community/packs/` (all Asian packs) | CC BY-SA 4.0 |
-| L2 Enterprise | `enterprise/` | Fair Core License 1.0 (Apache-2.0 after two years) |
-| L2 Content | separate signed packs (maintained EU content) | Content subscription |
-| Spec | `docs/oscal-profile.md`, `docs/ns/`, `schemas/` | CC BY 4.0 / Apache-2.0 (schemas) |
+| Code | `community/packages/`, `tools/` | Apache-2.0 |
+| Open rule packs | `community/packs/` (EU basic pack, all Asian packs) | CC BY-SA 4.0 |
+| Standard and docs | `docs/` | CC BY 4.0 |
+| Schemas | `schemas/` | Apache-2.0 |
+| CISO Assistant | not in this repo, separate program | AGPL-3.0 (intuitem) |
 
-Details: [LICENSING.md](LICENSING.md) · contributions under the [CLA](CLA.md).
+Details: [LICENSING.md](LICENSING.md) · contributions with a DCO sign-off (`git commit -s`), see [CONTRIBUTING.md](CONTRIBUTING.md).
+Companies may offer services and separate commercial modules around OpenStatera; they never take a function away from the project.
 
 ## Repository contents
 ```
 OpenStatera/
-├── LICENSE, LICENSING.md, NOTICE, CLA.md, CONTRIBUTING.md, SECURITY.md, AGENTS.md
-├── community/                   L1 – AGPL-3.0 or commercial
+├── LICENSE, LICENSING.md, NOTICE, CONTRIBUTING.md, SECURITY.md, AGENTS.md
+├── community/                   all code (Apache-2.0) and open packs (CC BY-SA 4.0)
 │   ├── packages/oscal-profile   namespace definitions + validator
 │   ├── packages/converter       OSCAL → CISO Assistant library YAML (CLI: openstatera-convert)
 │   ├── packages/l0-adapter      REST client to CISO Assistant (https, host allowlist)
 │   ├── packages/mcp-readonly    read-only MCP server (CLI: openstatera-mcp)
 │   ├── packages/gateway         governance hub, MCP proxy, approvals, audit log (CLIs: openstatera-govern, openstatera-hub-proxy, …)
+│   ├── packages/pack-manager    verifies signed packs, imports them (CLI: openstatera-pack)
 │   └── packs/                   free EU AI Act basic pack (OSCAL)
-├── enterprise/                  L2 – Fair Core License (enterprise/LICENSE)
-│   └── packages/pack-manager    signed packs, offline licence keys, import (CLI: openstatera-pack)
 ├── schemas/                     machine-readable namespace definitions
 ├── docs/                        architecture, OSCAL profile, namespace page, sovereignty, content workflow, MCP setup
 ├── deploy/                      sovereign compose overlay, env and policy examples

@@ -18,7 +18,7 @@
       "path": "community/packages/gateway"
     },
     {
-      "path": "enterprise/packages/pack-manager"
+      "path": "community/packages/pack-manager"
     }
   ]
 }
