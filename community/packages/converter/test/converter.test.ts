@@ -27,3 +27,23 @@ test("pack converts to a CISO Assistant library", () => {
   assert.ok(child.parent_urn, "controls hang under their group");
   assert.match(child.annotation, /jurisdiction: EU/);
 });
+
+const cnPath = fileURLToPath(new URL("../../../../packs/cn-gb45438-labelling.oscal.yaml", import.meta.url));
+
+test("China labelling pack validates without errors", () => {
+  const doc = parse(readFileSync(cnPath, "utf8"));
+  const errors = validateCatalog(doc).filter(i => i.level === "error");
+  assert.deepEqual(errors, []);
+});
+
+test("China pack converts with English reference statements", () => {
+  const doc = parse(readFileSync(cnPath, "utf8"));
+  const lib: any = oscalToCisoLibrary(doc, { libraryId: "cn-gb45438-labelling" });
+  const nodes = lib.objects.framework.requirement_nodes;
+  const explicit = nodes.find((n: any) => n.ref_id === "cn-lbl-explicit");
+  assert.ok(explicit, "explicit label control present");
+  assert.match(explicit.annotation, /jurisdiction: CN/);
+  assert.match(explicit.annotation, /obligation-type: labelling/);
+  assert.ok(!/[\u4e00-\u9fff]/.test(explicit.description), "description is the English reference text");
+  assert.equal(nodes.filter((n: any) => n.assessable).length, 10);
+});

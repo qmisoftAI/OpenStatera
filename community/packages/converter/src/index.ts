@@ -24,7 +24,8 @@ export interface RequirementNode {
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function statement(c: { parts?: { name: string; prose?: string }[] }): string | undefined {
-  return c.parts?.find(p => p.name === "statement")?.prose;
+  // the reference statement has no class; translated statements carry a language class (e.g. zh-Hans)
+  return c.parts?.find(p => p.name === "statement" && !(p as { class?: string }).class)?.prose;
 }
 
 function annotation(c: Control): string | undefined {

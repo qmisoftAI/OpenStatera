@@ -72,7 +72,10 @@ export class ReadOnlyGovernanceServer {
     if (name === "get_control") {
       for (const { file, catalog } of this.catalogs) for (const c of allControls(catalog)) {
         if (c.id === args.id) return { ...summary(c, file),
-          statement: c.parts?.find(p => p.name === "statement")?.prose,
+          statement: c.parts?.find(p => p.name === "statement" && !(p as { class?: string }).class)?.prose,
+          translations: Object.fromEntries((c.parts ?? [])
+            .filter(p => p.name === "statement" && (p as { class?: string }).class)
+            .map(p => [(p as { class?: string }).class as string, p.prose])),
           guidance: c.parts?.find(p => p.name === "guidance")?.prose,
           related: (c.links ?? []).map(l => ({ href: l.href, rel: l.rel })) };
       }

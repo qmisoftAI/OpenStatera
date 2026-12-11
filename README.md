@@ -15,6 +15,7 @@ It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-communi
 - a **converter** OSCAL → CISO Assistant library format,
 - a **read-only MCP server** so agents can query requirements by jurisdiction, role and obligation,
 - a free **EU AI Act basic pack** (OSCAL),
+- an open **China labelling pack** (Measures for Labelling AI-Generated Content, GB 45438-2025), English and Chinese, draft – see [docs/pack-cn-labelling.md](docs/pack-cn-labelling.md),
 - a **governance hub and MCP proxy**: AI inventory of agents and MCP servers, manager grants with
   expiry, human approvals, delegation, enforcement of every agent tool call, hash-chained audit log,
 - a **pack manager** that verifies signed rule packs and imports them,
@@ -83,7 +84,7 @@ OpenStatera/
 │   ├── packages/mcp-readonly    read-only MCP server (CLI: openstatera-mcp)
 │   ├── packages/gateway         governance hub, MCP proxy, approvals, audit log (CLIs: openstatera-govern, openstatera-hub-proxy, …)
 │   ├── packages/pack-manager    verifies signed packs, imports them (CLI: openstatera-pack)
-│   └── packs/                   free EU AI Act basic pack (OSCAL)
+│   └── packs/                   open packs (OSCAL): EU AI Act basic, China labelling (draft)
 ├── schemas/                     machine-readable namespace definitions
 ├── docs/                        architecture, OSCAL profile, namespace page, sovereignty, content workflow, MCP setup
 ├── deploy/                      sovereign compose overlay, env and policy examples

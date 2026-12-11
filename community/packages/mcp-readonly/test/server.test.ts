@@ -28,3 +28,12 @@ test("notifications get no response; unknown methods fail", () => {
   assert.equal(s.handle({ jsonrpc: "2.0", method: "notifications/initialized" }), undefined);
   assert.equal((s.handle({ jsonrpc: "2.0", id: 9, method: "x" }) as any).error.code, -32601);
 });
+test("China labelling pack is loaded and bilingual", () => {
+  const found = call("find_controls", { jurisdiction: "CN", obligationType: "labelling" });
+  assert.ok(found.result.structuredContent.result.length >= 4);
+  const r = call("get_control", { id: "cn-lbl-implicit" });
+  assert.equal(r.result.isError, false);
+  const c = r.result.structuredContent.result;
+  assert.match(c.statement, /metadata/);
+  assert.match(c.translations["zh-Hans"], /元数据/);
+});

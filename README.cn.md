@@ -12,6 +12,7 @@ MCP（模型上下文协议）和 A2A 定义了AI智能体*如何*通信。OpenS
 - **转换器**：OSCAL → CISO Assistant 库格式，
 - **只读 MCP 服务器**：智能体可按法域、法律角色和义务类型查询要求，
 - 免费的**欧盟《人工智能法》基础包**（OSCAL 格式），
+- 开放的**中国标识内容包**（《人工智能生成合成内容标识办法》、GB 45438-2025），中英双语，草案——见 [docs/pack-cn-labelling.cn.md](docs/pack-cn-labelling.cn.md)，
 - **治理 Hub 与 MCP 代理**：智能体和 MCP 服务器的 AI 清单、管理者授予的带有效期权限、人工审批、委托、对每次智能体工具调用的强制执行、哈希链审计日志，
 - **内容包管理器**：校验已签名的规则包并导入，
 - 开放的**智能体集成标准**（中英文），附 JSON 模式和参考客户端。
@@ -73,7 +74,7 @@ OpenStatera/
 │   ├── packages/mcp-readonly    只读 MCP 服务器（命令：openstatera-mcp）
 │   ├── packages/gateway         治理 Hub、MCP 代理、审批、审计日志（命令：openstatera-govern、openstatera-hub-proxy 等）
 │   ├── packages/pack-manager    校验已签名内容包并导入（命令：openstatera-pack）
-│   └── packs/                   免费的欧盟《人工智能法》基础包（OSCAL）
+│   └── packs/                   开放内容包（OSCAL）：欧盟《人工智能法》基础包、中国标识包（草案）
 ├── schemas/                     机器可读的命名空间定义
 ├── docs/                        架构、OSCAL 扩展、命名空间页面、自主可控、内容流程、MCP 配置
 ├── deploy/                      自主可控部署的 compose 叠加文件、环境变量与策略示例
