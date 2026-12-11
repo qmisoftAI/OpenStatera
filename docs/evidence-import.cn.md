@@ -36,7 +36,7 @@
 ```yaml
 rules:
   - test: "my-safety-cookbook/my-toxicity-recipe"   # 精确 id，或以 * 结尾的前缀
-    controls: [eu-aia-art15-robustness]
+    controls: [eu-aia-art15]
     pass-grades: [A, B]                              # 可选；否则使用工具自身的通过/失败结果
 ```
 示例：`deploy/examples/evidence/control-map.example.yaml`。没有匹配规则时，结果保持为待人工审阅的观察项。

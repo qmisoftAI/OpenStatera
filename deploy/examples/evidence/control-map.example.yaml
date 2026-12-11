@@ -5,7 +5,7 @@
 # observation for human review. Check how each tool's grading scale is meant before you set pass-grades.
 rules:
   - test: "my-safety-cookbook/my-toxicity-recipe"
-    controls: [eu-aia-art15-robustness]
+    controls: [eu-aia-art15]
     pass-grades: [A, B]
     note: Toxicity benchmark as one input for robustness - not sufficient on its own.
   - test: "image-*"

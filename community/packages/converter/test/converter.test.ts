@@ -47,3 +47,19 @@ test("China pack converts with English reference statements", () => {
   assert.ok(!/[\u4e00-\u9fff]/.test(explicit.description), "description is the English reference text");
   assert.equal(nodes.filter((n: any) => n.assessable).length, 10);
 });
+
+const euPath = fileURLToPath(new URL("../../../../packs/eu-ai-act.oscal.yaml", import.meta.url));
+
+test("EU AI Act Omnibus pack validates and converts", () => {
+  const doc = parse(readFileSync(euPath, "utf8"));
+  const errors = validateCatalog(doc).filter(i => i.level === "error");
+  assert.deepEqual(errors, []);
+  const lib: any = oscalToCisoLibrary(doc, { libraryId: "eu-ai-act" });
+  const nodes = lib.objects.framework.requirement_nodes;
+  assert.equal(nodes.filter((n: any) => n.assessable).length, 40);
+  const fria = nodes.find((n: any) => n.ref_id === "eu-aia-art27");
+  assert.match(fria.annotation, /legal-role: deployer/);
+  assert.match(fria.annotation, /in-force-from: 2027-12-02/);
+  const ban = nodes.find((n: any) => n.ref_id === "eu-aia-art5-1ba");
+  assert.match(ban.annotation, /in-force-from: 2026-12-02/);
+});

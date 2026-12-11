@@ -43,7 +43,7 @@ New adapters are welcome: one file in `community/packages/evidence-import/src/ad
 ```yaml
 rules:
   - test: "my-safety-cookbook/my-toxicity-recipe"   # exact id, or prefix ending in *
-    controls: [eu-aia-art15-robustness]
+    controls: [eu-aia-art15]
     pass-grades: [A, B]                              # optional; otherwise the tool's pass/fail is used
 ```
 Example: `deploy/examples/evidence/control-map.example.yaml`. Without a matching rule a result stays an
