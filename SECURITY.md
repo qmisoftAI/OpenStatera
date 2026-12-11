@@ -3,7 +3,7 @@
 English | [中文](SECURITY.cn.md)
 
 ## Reporting a vulnerability
-Report vulnerabilities privately to <!-- TODO: security contact --> .
+Report vulnerabilities privately to **contact@openstatera.org** (subject: "Security") or through GitHub's private vulnerability reporting in this repository.
 Please include affected version, description and reproduction steps.
 We confirm receipt within 5 working days and aim to provide a fix or mitigation
 within 90 days. Coordinated disclosure is preferred.

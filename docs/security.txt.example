@@ -1,5 +1,5 @@
-Contact: mailto:security@example.org
+Contact: mailto:contact@openstatera.org
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en, de, zh
-Policy: https://example.org/openstatera/SECURITY.md
-Canonical: https://example.org/.well-known/security.txt
+Policy: https://github.com/qmisoftAI/OpenStatera/blob/main/SECURITY.md
+Canonical: https://openstatera.org/.well-known/security.txt
