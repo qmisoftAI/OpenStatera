@@ -2,14 +2,15 @@
 # Copyright 2026 The OpenStatera Authors
 # Open community pack (free, CC BY-SA 4.0). Own wording based on Regulation (EU) 2024/1689 as amended by
 # Regulation (EU) 2026/1744 (Digital Omnibus on AI, OJ L 24.7.2026, in force 27.7.2026), EUR-Lex.
-# Status: v0.1 - legal review pending. Not legal advice. Verify against the consolidated text before use.
+# Status: v0.1.1 - source review against EUR-Lex done 2026-12-11 (see docs/pack-eu-ai-act.md);
+# legal review by a qualified person pending. Not legal advice.
 catalog:
   uuid: 6866c165-7415-5aef-887c-8b045719d0fd
   metadata:
     title: EU AI Act as amended by the Digital Omnibus on AI (OpenStatera community pack)
-    version: 0.1.0
+    version: 0.1.1
     oscal-version: 1.1.2
-    last-modified: '2026-12-11T09:23:04Z'
+    last-modified: '2026-12-11T09:55:03Z'
     props:
     - name: jurisdiction
       ns: https://openstatera.org/ns/oscal/1.0
@@ -228,8 +229,12 @@ catalog:
           sexually explicit depictions of an identifiable natural person without that person's free, specific,
           informed, unambiguous and explicit consent.
       - name: guidance
-        prose: New with the Digital Omnibus on AI. Check also Art. 5(1a) and (1b) on placing on the market
-          and use.
+        prose: 'New with the Digital Omnibus on AI (point 7). Scope per Art. 5(1a): for providers the
+          ban applies where generation is the intended purpose or a reasonably foreseeable, reproducible
+          outcome without reasonable safeguards; for deployers where the system is used for that purpose.
+          Art. 5(1b): manipulation that does not increase the exposure of intimate parts or alter the
+          depiction of sexual activity is not covered. Applies from 2026-12-02 (Art. 113(a) as replaced
+          by point 40(a)).'
     - id: eu-aia-art5-1bb
       title: No generation of child sexual abuse material
       props:
@@ -260,8 +265,9 @@ catalog:
         prose: Do not place on the market, put into service or use AI systems that generate child sexual
           abuse material within the meaning of Directive 2011/93/EU.
       - name: guidance
-        prose: New with the Digital Omnibus on AI; national 'without right' defence applies as set out
-          in the provision.
+        prose: New with the Digital Omnibus on AI (point 7); the 'without right' defence applies as set
+          out in the provision. Scope for providers and deployers per Art. 5(1a) as for eu-aia-art5-1ba.
+          Applies from 2026-12-02.
     - id: eu-aia-art5-1c
       title: No social scoring
       props:
@@ -599,21 +605,23 @@ catalog:
         value: '2027-12-02'
       - name: source-ref
         ns: https://openstatera.org/ns/oscal/1.0
-        value: Reg. (EU) 2024/1689 Art. 10, as amended by Reg. (EU) 2026/1744 Art. 1(13); application
-          Art. 113(c) as amended
+        value: Reg. (EU) 2024/1689 Art. 10, as amended by Reg. (EU) 2026/1744 Art. 1(9); application Art.
+          113(c) as amended by Reg. (EU) 2026/1744 Art. 1(40)(b)
       - name: signoff-required
         ns: https://openstatera.org/ns/oscal/1.0
         value: 'true'
       parts:
       - name: statement
-        prose: 'Develop high-risk AI systems that use training with training, validation and testing data
-          sets that meet quality criteria: appropriate data governance and management practices, relevance,
-          sufficient representativeness, and examination for possible biases and appropriate measures
-          to detect, prevent and mitigate them.'
+        prose: 'High-risk AI systems that use techniques involving the training of AI models with data
+          are developed on the basis of training, validation and testing data sets that meet the quality
+          criteria of Art. 10(2) to (4) and Art. 4a(1) whenever such data sets are used: appropriate data
+          governance and management practices, relevance, sufficient representativeness, and examination
+          for possible biases with measures to detect, prevent and mitigate them. For high-risk AI systems
+          not using training techniques, these criteria apply only to the testing data sets.'
       - name: guidance
-        prose: Paragraphs 1 and 6 were revised and paragraph 5 deleted by the Omnibus; processing of special
-          categories of personal data for bias detection is now governed by Art. 4a (see eu-aia-art4a-1).
-          Verify the revised wording on EUR-Lex.
+        prose: 'Omnibus point 9: paragraphs 1 and 6 replaced (now referring to Art. 4a(1)), paragraph
+          5 deleted. Processing of special categories of personal data for bias detection is now governed
+          by Art. 4a (see eu-aia-art4a-1).'
     - id: eu-aia-art11
       title: Technical documentation
       props:
@@ -634,8 +642,8 @@ catalog:
         value: '2027-12-02'
       - name: source-ref
         ns: https://openstatera.org/ns/oscal/1.0
-        value: Reg. (EU) 2024/1689 Art. 11, Annex IV, as amended by Reg. (EU) 2026/1744 Art. 1(14); application
-          Art. 113(c) as amended
+        value: Reg. (EU) 2024/1689 Art. 11, Annex IV, as amended by Reg. (EU) 2026/1744 Art. 1(10); Art.
+          72(3) as amended by Reg. (EU) 2026/1744 Art. 1(30)
       parts:
       - name: statement
         prose: Draw up the technical documentation (Annex IV) before the high-risk AI system is placed
@@ -785,7 +793,7 @@ catalog:
         value: '2027-12-02'
       - name: source-ref
         ns: https://openstatera.org/ns/oscal/1.0
-        value: Reg. (EU) 2024/1689 Art. 16(c), Art. 17, as amended by Reg. (EU) 2026/1744 Art. 1(15);
+        value: Reg. (EU) 2024/1689 Art. 16(c), Art. 17, as amended by Reg. (EU) 2026/1744 Art. 1(11);
           Art. 63(1) as amended by Reg. (EU) 2026/1744 Art. 1(26)
       - name: signoff-required
         ns: https://openstatera.org/ns/oscal/1.0
@@ -832,8 +840,13 @@ catalog:
           a notified body (Annex VII) for Annex III systems as set out in Art. 43; for Annex I Section
           A products the procedure of the sectoral legislation applies.'
       - name: guidance
-        prose: Annex I systems from 2028-08-02. Repeat the assessment after substantial modification.
-          Notified bodies under Annex I Section A legislation must apply for designation by 2028-01-28.
+        prose: 'Application date: Art. 43 sits in Chapter III Section 5, which the Omnibus did not move;
+          it applies formally under the general date of Art. 113 (2 August 2026). It only bites for systems
+          classified as high-risk, and the classification rules (Section 1) apply from 2027-12-02 (Annex
+          III) and 2028-08-02 (Annex I) under Art. 113(c) as replaced by Omnibus point 40(b). The date
+          shown is therefore the effective date for Annex III systems. Repeat the assessment after substantial
+          modification. Notified bodies under Annex I Section A legislation must apply for designation
+          by 2028-01-28.'
     - id: eu-aia-art47-48
       title: EU declaration of conformity and CE marking
       props:
@@ -854,12 +867,15 @@ catalog:
         value: '2027-12-02'
       - name: source-ref
         ns: https://openstatera.org/ns/oscal/1.0
-        value: Reg. (EU) 2024/1689 Art. 47, Art. 48, Annex V
+        value: Reg. (EU) 2024/1689 Art. 47, Art. 48, Annex V (not amended by Reg. (EU) 2026/1744)
       parts:
       - name: statement
         prose: Draw up a written EU declaration of conformity for each high-risk AI system, keep it for
           ten years, and affix the CE marking visibly, legibly and indelibly - digitally for systems provided
           only digitally.
+      - name: guidance
+        prose: 'Effective date as for Art. 43: Section 5 applies formally from 2 August 2026, but only
+          to systems classified as high-risk, i.e. from 2027-12-02 (Annex III) or 2028-08-02 (Annex I).'
     - id: eu-aia-art49
       title: Registration in the EU database
       props:
@@ -894,8 +910,9 @@ catalog:
           6(3) that an Annex III system is not high-risk also register that system. Deployers that are
           public authorities or act on their behalf register their use of such systems.
       - name: guidance
-        prose: Critical infrastructure systems (Annex III point 2) are registered at national level. Law
-          enforcement, migration and border systems use the secure non-public section.
+        prose: Effective date as for Art. 43 (Section 5, formally 2 August 2026, effective with classification
+          from 2027-12-02). Critical infrastructure systems (Annex III point 2) are registered at national
+          level. Law enforcement, migration and border systems use the secure non-public section.
   - id: eu-aia-ch3-deployers
     title: Chapter III – Value chain and deployers (Art. 25–27)
     controls:
@@ -925,7 +942,7 @@ catalog:
         value: '2027-12-02'
       - name: source-ref
         ns: https://openstatera.org/ns/oscal/1.0
-        value: Reg. (EU) 2024/1689 Art. 25, as amended by Reg. (EU) 2026/1744 Art. 1(16)
+        value: Reg. (EU) 2024/1689 Art. 25, as amended by Reg. (EU) 2026/1744 Art. 1(12)
       - name: signoff-required
         ns: https://openstatera.org/ns/oscal/1.0
         value: 'true'
@@ -995,7 +1012,7 @@ catalog:
         value: '2027-12-02'
       - name: source-ref
         ns: https://openstatera.org/ns/oscal/1.0
-        value: Reg. (EU) 2024/1689 Art. 27, as amended by Reg. (EU) 2026/1744 Art. 1(17)
+        value: Reg. (EU) 2024/1689 Art. 27, as amended by Reg. (EU) 2026/1744 Art. 1(13)
       - name: signoff-required
         ns: https://openstatera.org/ns/oscal/1.0
         value: 'true'
@@ -1049,15 +1066,9 @@ catalog:
       - name: legal-role
         ns: https://openstatera.org/ns/oscal/1.0
         value: provider
-      - name: legal-role
-        ns: https://openstatera.org/ns/oscal/1.0
-        value: gpai-provider
       - name: risk-class
         ns: https://openstatera.org/ns/oscal/1.0
         value: transparency
-      - name: risk-class
-        ns: https://openstatera.org/ns/oscal/1.0
-        value: gpai
       - name: obligation-type
         ns: https://openstatera.org/ns/oscal/1.0
         value: labelling
@@ -1224,8 +1235,10 @@ catalog:
           risks of the high-risk AI system that actively collects and analyses data on its performance
           throughout its lifetime, based on a post-market monitoring plan.
       - name: guidance
-        prose: The plan is part of the Annex IV technical documentation. Commission guidance and a template
-          are due by 2027-09-02.
+        prose: 'The plan is part of the Annex IV technical documentation. Commission guidance and a template
+          are due by 2027-09-02. Application date: Chapter IX was not moved by the Omnibus and applies
+          formally from 2 August 2026, but only to systems classified as high-risk, i.e. effectively from
+          2027-12-02 (Annex III) or 2028-08-02 (Annex I).'
     - id: eu-aia-art73
       title: Reporting of serious incidents
       props:
@@ -1262,8 +1275,10 @@ catalog:
           in the event of a death. Investigate the incident and do not alter the system in a way that
           affects later evaluation before informing the authorities.
       - name: guidance
-        prose: Deployers inform the provider first, then importer or distributor and the authority. Prepare
-          a reporting procedure with contacts and deadlines before go-live.
+        prose: 'Deployers inform the provider first, then importer or distributor and the authority. Prepare
+          a reporting procedure with contacts and deadlines before go-live. Application date as for Art.
+          72: effective with high-risk classification from 2027-12-02 (Annex III) or 2028-08-02 (Annex
+          I).'
   - id: eu-aia-ch13-transition
     title: Transitional provisions (Art. 111)
     controls:
@@ -1312,15 +1327,9 @@ catalog:
       - name: legal-role
         ns: https://openstatera.org/ns/oscal/1.0
         value: provider
-      - name: legal-role
-        ns: https://openstatera.org/ns/oscal/1.0
-        value: gpai-provider
       - name: risk-class
         ns: https://openstatera.org/ns/oscal/1.0
         value: transparency
-      - name: risk-class
-        ns: https://openstatera.org/ns/oscal/1.0
-        value: gpai
       - name: obligation-type
         ns: https://openstatera.org/ns/oscal/1.0
         value: labelling

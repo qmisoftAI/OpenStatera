@@ -2,10 +2,11 @@
 
 English | [中文](pack-eu-ai-act.cn.md)
 
-Pack: `community/packs/eu-ai-act.oscal.yaml` (v0.1, CC BY-SA 4.0). Own wording based on Regulation (EU)
+Pack: `community/packs/eu-ai-act.oscal.yaml` (v0.1.1, CC BY-SA 4.0). Own wording based on Regulation (EU)
 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, OJ L 24.7.2026, in force
 27 July 2026). 40 requirements, each with its source article, roles, risk class and application date.
-Status: legal review pending. Not legal advice; verify against the consolidated text on EUR-Lex.
+Status: source review against EUR-Lex done on 11 December 2026 (see below); legal review by a qualified
+person pending. Not legal advice; verify against the consolidated text on EUR-Lex.
 
 The small `eu-ai-act-basic.oscal.yaml` stays as a quick starter; this pack is the complete one.
 
@@ -35,6 +36,11 @@ The small `eu-ai-act-basic.oscal.yaml` stays as a quick starter; this pack is th
 | 2 August 2028 | High-risk obligations for Annex I product systems |
 | 2 August 2030 | Legacy high-risk systems used by public authorities |
 
+Conformity assessment, declaration, CE marking and registration (Chapter III Section 5, Art. 40–49) and
+post-market monitoring and incident reporting (Chapter IX) were not moved by the Omnibus. They apply
+formally from 2 August 2026, but only to systems classified as high-risk – and the classification rules
+apply from 2 December 2027 (Annex III) and 2 August 2028 (Annex I). The pack shows these effective dates.
+
 ## Relief for SMEs and small mid-caps (SMCs)
 Simplified technical documentation (Art. 11(1)), proportionate quality management (Art. 17(2), Art. 63),
 penalties that take economic viability into account (Art. 99). These are noted in the guidance of the
@@ -43,3 +49,29 @@ affected requirements.
 ## Crosswalks
 Art. 50(2) and 50(4) relate to the China labelling pack, see [pack-cn-labelling.md](pack-cn-labelling.md).
 Test results for Art. 15 and other requirements can be imported as evidence, see [evidence-import.md](evidence-import.md).
+
+## Source review (11 December 2026)
+Checked against Regulation (EU) 2026/1744 on EUR-Lex (OJ L, 24.7.2026). This is a technical source
+review, not a legal opinion.
+
+| Checked | Result |
+|---|---|
+| Application dates (Art. 113 as amended by point 40) | Chapters I–II from 2 February 2025; Art. 5(1)(ba), (bb), (1a), (1b) from 2 December 2026; Chapter III Sections 1–3 from 2 December 2027 (Annex III) and 2 August 2028 (Annex I); Art. 102–110 from 27 July 2026 – all controls consistent |
+| Art. 10 (point 9) | Para. 1 replaced (training, validation and testing data sets meet Art. 10(2)–(4) and Art. 4a(1)); para. 5 deleted; para. 6 replaced (without training, criteria apply only to testing data sets) – statement updated |
+| Point numbers of the Omnibus | Corrected: Art. 10 = point 9, Art. 11 = 10, Art. 17 = 11, Art. 25 = 12, Art. 27 = 13 |
+| Art. 5(1a) and (1b) | Scope of the new bans added to the guidance (intended purpose or foreseeable outcome without safeguards; definition of manipulation) |
+| Art. 50(2), Art. 111(4) | Roles corrected: providers of AI systems (incl. general-purpose AI systems), not providers of GPAI models |
+| Not amended by the Omnibus | Art. 49, 53, 55, 73 – used as in Regulation (EU) 2024/1689 |
+
+## Checklist for the legal review
+Reviewers are welcome – please open an issue or write to contact@openstatera.org.
+1. Effective dates of Section 5 (Art. 43–49) and Chapter IX (Art. 72–73): is "formally 2 August 2026,
+   effective with classification" the right reading, also for the transitional rules in Art. 111?
+2. Art. 25: roles and the exemption for free and open-source tools in Art. 25(4) as amended.
+3. Art. 26 and Art. 27: completeness for public bodies (Gemeinden), including registration of use (Art. 49(3)).
+4. Art. 4a(1)(a)–(f): conditions summarised correctly; relation to GDPR Art. 9.
+5. Art. 73 deadlines (15 / 10 / 2 days) and the order of notification for deployers.
+6. Wording of all statements: no requirement narrower or broader than the regulation.
+
+Each reviewed requirement gets a note in the pack's change log with reviewer and date.
+
