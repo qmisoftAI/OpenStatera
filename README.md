@@ -14,7 +14,7 @@ It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-communi
 - an **AI-governance profile of OSCAL** (own namespace, no new base format),
 - a **converter** OSCAL → CISO Assistant library format,
 - a **read-only MCP server** so agents can query requirements by jurisdiction, role and obligation,
-- an open **EU AI Act pack with the Digital Omnibus on AI** (40 requirements incl. high-risk, deployer and GPAI duties and the new dates) – see [docs/pack-eu-ai-act.md](docs/pack-eu-ai-act.md) – plus a small basic pack as starter,
+- an open **EU AI Act pack with the Digital Omnibus on AI** (55 requirements incl. high-risk, importer, distributor, deployer and GPAI duties, real-world testing and the new dates) – see [docs/pack-eu-ai-act.md](docs/pack-eu-ai-act.md) – plus a small basic pack as starter,
 - an open **China labelling pack** (Measures for Labelling AI-Generated Content, GB 45438-2025), English and Chinese, draft – see [docs/pack-cn-labelling.md](docs/pack-cn-labelling.md),
 - a **governance hub and MCP proxy**: AI inventory of agents and MCP servers, manager grants with
   expiry, human approvals, delegation, enforcement of every agent tool call, hash-chained audit log,

@@ -2,15 +2,16 @@
 # Copyright 2026 The OpenStatera Authors
 # Open community pack (free, CC BY-SA 4.0). Own wording based on Regulation (EU) 2024/1689 as amended by
 # Regulation (EU) 2026/1744 (Digital Omnibus on AI, OJ L 24.7.2026, in force 27.7.2026), EUR-Lex.
-# Status: v0.1.1 - source review against EUR-Lex done 2026-12-11 (see docs/pack-eu-ai-act.md);
-# legal review by a qualified person pending. Not legal advice.
+# Status: v0.2.0 - coverage extended (Art. 16, 18-24, 51-52, 54, 56, 60, 60a, 61, 86); source review
+# against EUR-Lex 2026-12-11 (see docs/pack-eu-ai-act.md); legal review by a qualified person pending.
+# Not legal advice.
 catalog:
   uuid: 6866c165-7415-5aef-887c-8b045719d0fd
   metadata:
     title: EU AI Act as amended by the Digital Omnibus on AI (OpenStatera community pack)
-    version: 0.1.1
+    version: 0.2.0
     oscal-version: 1.1.2
-    last-modified: '2026-12-11T09:55:03Z'
+    last-modified: '2026-12-11T16:57:34Z'
     props:
     - name: jurisdiction
       ns: https://openstatera.org/ns/oscal/1.0
@@ -546,7 +547,11 @@ catalog:
           by Union harmonisation legislation in Annex I that requires third-party conformity assessment.
           If so, it is high-risk.
       - name: guidance
-        prose: Chapter III Sections 1–3 apply to Annex I systems from 2028-08-02.
+        prose: Chapter III Sections 1–3 apply to Annex I systems from 2028-08-02. The Omnibus moved the
+          Machinery Regulation (EU) 2023/1230 from Annex I Section A to Section B (point 41), and Art.
+          2(13) (point 3) allows the Commission to limit certain requirements of Art. 9–15 and 17–25 for
+          specific Annex I Section A systems by delegated act - check the current Annex I and any delegated
+          acts.
   - id: eu-aia-ch3-req
     title: Chapter III – Requirements for high-risk AI systems (Art. 9–15)
     controls:
@@ -773,6 +778,205 @@ catalog:
   - id: eu-aia-ch3-providers
     title: Chapter III – Obligations of providers of high-risk AI systems
     controls:
+    - id: eu-aia-art16
+      title: Overview of provider obligations
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: documentation
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 16 (not amended by Reg. (EU) 2026/1744); application Art. 113(c)
+          as amended by Reg. (EU) 2026/1744 Art. 1(40)(b)
+      parts:
+      - name: statement
+        prose: Providers of high-risk AI systems ensure their systems meet the requirements of Chapter
+          III Section 2; indicate their name, registered trade name or trade mark and contact address
+          on the system or, where not possible, on its packaging or documentation; and fulfil the duties
+          on quality management, documentation keeping, logs, conformity assessment, EU declaration of
+          conformity, CE marking, registration, corrective actions and cooperation. On reasoned request
+          of a national competent authority they demonstrate conformity, and they ensure compliance with
+          the EU accessibility requirements (Directives (EU) 2016/2102 and 2019/882).
+      - name: guidance
+        prose: 'Checklist control: each duty has its own requirement in this pack (Art. 17-22, 43, 47-49).
+          Annex I systems: from 2028-08-02.'
+    - id: eu-aia-art18
+      title: Keeping of documentation for ten years
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: record-keeping
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 18 (not amended by Reg. (EU) 2026/1744); application Art. 113(c)
+          as amended
+      parts:
+      - name: statement
+        prose: 'Keep at the disposal of the national competent authorities, for ten years after the high-risk
+          AI system has been placed on the market or put into service: the technical documentation, the
+          quality management system documentation, documentation of changes approved by notified bodies,
+          decisions and other documents issued by notified bodies, and the EU declaration of conformity.'
+      - name: guidance
+        prose: 'Plan for continuity: the obligation continues if the provider ceases activity or becomes
+          insolvent (Member States lay down conditions). Financial institutions keep the documentation
+          as part of their internal governance records.'
+    - id: eu-aia-art19
+      title: Keeping of automatically generated logs (providers)
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: record-keeping
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 19 (not amended by Reg. (EU) 2026/1744); application Art. 113(c)
+          as amended
+      parts:
+      - name: statement
+        prose: Keep the logs automatically generated by the high-risk AI system, to the extent they are
+          under your control, for a period appropriate to the intended purpose and of at least six months,
+          unless Union or national law, in particular on personal data protection, provides otherwise.
+      - name: guidance
+        prose: Deployers have the parallel duty in Art. 26(6). Define retention, access and deletion rules;
+          OpenStatera's audit log can serve as part of the evidence for agent actions.
+    - id: eu-aia-art20
+      title: Corrective actions and duty of information
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: post-market-monitoring
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 20, Art. 79(1) (not amended by Reg. (EU) 2026/1744); application
+          Art. 113(c) as amended
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: If you consider or have reason to consider that a high-risk AI system you placed on the
+          market or put into service is not in conformity, immediately take the necessary corrective actions
+          to bring it into conformity, withdraw, disable or recall it, and inform the distributors, deployers,
+          authorised representative and importers concerned. Where the system presents a risk within the
+          meaning of Art. 79(1), investigate the causes together with the reporting deployer where applicable,
+          and inform the competent market surveillance authorities and, where applicable, the notified
+          body of the non-compliance and the corrective actions taken.
+      - name: guidance
+        prose: Prepare a corrective-action procedure with contact lists of distributors, deployers and
+          importers before go-live.
+    - id: eu-aia-art21
+      title: Cooperation with competent authorities
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: documentation
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 21 (not amended by Reg. (EU) 2026/1744); application Art. 113(c)
+          as amended
+      parts:
+      - name: statement
+        prose: Upon a reasoned request of a competent authority, provide all information and documentation
+          necessary to demonstrate conformity of the high-risk AI system, in a language easily understood
+          by the authority in one of the official languages of the Union indicated by the Member State,
+          and give access to the automatically generated logs to the extent they are under your control.
+      - name: guidance
+        prose: Information obtained by authorities is treated confidentially (Art. 78).
+    - id: eu-aia-art22
+      title: Authorised representative for providers established outside the Union
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: authorised-representative
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: documentation
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 22 (not amended by Reg. (EU) 2026/1744); application Art. 113(c)
+          as amended
+      parts:
+      - name: statement
+        prose: Providers established in third countries appoint, by written mandate, an authorised representative
+          established in the Union before making their high-risk AI systems available on the Union market.
+          The representative verifies the EU declaration of conformity and technical documentation, keeps
+          the provider's contact details and the documents for ten years, provides information to authorities,
+          cooperates with them, and terminates the mandate if the provider acts contrary to its obligations.
+      - name: guidance
+        prose: Relevant for Asian providers entering the EU market. The mandate must empower the representative
+          to carry out the listed tasks; the representative informs the market surveillance authority
+          and, where applicable, the notified body when it terminates the mandate.
     - id: eu-aia-art17
       title: Quality management system
       props:
@@ -913,6 +1117,83 @@ catalog:
         prose: Effective date as for Art. 43 (Section 5, formally 2 August 2026, effective with classification
           from 2027-12-02). Critical infrastructure systems (Annex III point 2) are registered at national
           level. Law enforcement, migration and border systems use the secure non-public section.
+  - id: eu-aia-ch3-importers
+    title: Chapter III – Importers and distributors (Art. 23–24)
+    controls:
+    - id: eu-aia-art23
+      title: Obligations of importers
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: importer
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: conformity-assessment
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 23 (not amended by Reg. (EU) 2026/1744); application Art. 113(c)
+          as amended
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: Before placing a high-risk AI system on the market, importers verify that the provider
+          carried out the conformity assessment, drew up the technical documentation, affixed the CE marking
+          and supplied the EU declaration of conformity and instructions for use, and appointed an authorised
+          representative where required. Importers do not place a system on the market if they have reason
+          to believe it is not in conformity or that its documentation is falsified; they indicate their
+          name, trade name or trade mark and address on the system, its packaging or documentation; ensure
+          storage and transport conditions do not jeopardise compliance; keep copies of the certificate,
+          instructions for use and EU declaration for ten years; and cooperate with competent authorities.
+      - name: guidance
+        prose: Where a system presents a risk (Art. 79(1)), the importer informs the provider, the authorised
+          representative and the market surveillance authorities. Check whether you become the provider
+          under Art. 25 (see eu-aia-art25).
+    - id: eu-aia-art24
+      title: Obligations of distributors
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: distributor
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: conformity-assessment
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 24 (not amended by Reg. (EU) 2026/1744); application Art. 113(c)
+          as amended
+      parts:
+      - name: statement
+        prose: Before making a high-risk AI system available on the market, distributors verify that it
+          bears the CE marking, is accompanied by a copy of the EU declaration of conformity and the instructions
+          for use, and that the provider and importer have fulfilled their marking and quality management
+          duties. Distributors do not make a system available if they have reason to believe it is not
+          in conformity; ensure storage and transport conditions do not jeopardise compliance; take or
+          ensure corrective actions for non-conforming systems they made available; and provide information
+          and cooperate with competent authorities.
+      - name: guidance
+        prose: Where a system presents a risk (Art. 79(1)), the distributor immediately informs the provider
+          or importer and the competent authorities. Check whether you become the provider under Art.
+          25 (see eu-aia-art25).
   - id: eu-aia-ch3-deployers
     title: Chapter III – Value chain and deployers (Art. 25–27)
     controls:
@@ -1142,8 +1423,79 @@ catalog:
       - name: guidance
         prose: 'Related: China GB 45438-2025 (explicit labels).'
   - id: eu-aia-ch5
-    title: Chapter V – General-purpose AI models (Art. 53, 55)
+    title: Chapter V – General-purpose AI models (Art. 51–56)
     controls:
+    - id: eu-aia-art51-52
+      title: Classification as a model with systemic risk and notification
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai-provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai-systemic
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: classification
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-08-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 51, Art. 52 (not amended by Reg. (EU) 2026/1744)
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: Assess whether a general-purpose AI model has high-impact capabilities; this is presumed
+          when the cumulative amount of computation used for its training exceeds 10^25 floating-point
+          operations, and a model can also be designated by the Commission. Notify the Commission without
+          delay and in any event within two weeks after the threshold is met or it becomes known that
+          it will be met. The notification may include arguments that the model, exceptionally, does not
+          present systemic risks.
+      - name: guidance
+        prose: The Commission may adjust the threshold by delegated act. The Commission publishes and
+          keeps up to date a list of models with systemic risk.
+    - id: eu-aia-art54
+      title: Authorised representative for general-purpose AI model providers outside the Union
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai-provider
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: authorised-representative
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: documentation
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-08-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 54 (not amended by Reg. (EU) 2026/1744)
+      parts:
+      - name: statement
+        prose: Providers of general-purpose AI models established in third countries appoint, by written
+          mandate, an authorised representative established in the Union before placing the model on the
+          Union market. The representative verifies the technical documentation and compliance, keeps
+          the documentation for ten years, provides information to the AI Office and cooperates with it.
+      - name: guidance
+        prose: Free and open-source models are exempt unless they present systemic risk (Art. 54(6)).
+          Models placed on the market before 2025-08-02 comply by 2027-08-02 (Art. 111(3)).
     - id: eu-aia-art53
       title: Obligations of providers of general-purpose AI models
       props:
@@ -1205,8 +1557,161 @@ catalog:
           including adversarial testing, assess and mitigate possible systemic risks at Union level, track
           and report serious incidents to the AI Office without undue delay, and ensure an adequate level
           of cybersecurity for the model and its physical infrastructure.
+    - id: eu-aia-art56
+      title: Codes of practice for general-purpose AI models
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai-provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: gpai-systemic
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: documentation
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-08-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 53(4), 55(2), 56, Art. 56(6) as amended by Reg. (EU) 2026/1744
+          Art. 1(21)
+      parts:
+      - name: statement
+        prose: Providers of general-purpose AI models may rely on codes of practice approved under Art.
+          56 to demonstrate compliance with their obligations under Art. 53 and 55 until a harmonised
+          standard is published. Providers that do not adhere to an approved code demonstrate alternative
+          adequate means of compliance for assessment by the Commission.
+      - name: guidance
+        prose: Voluntary instrument with legal effect as a means of demonstrating compliance. The Commission
+          and the Board monitor the codes and publish their assessment of adequacy (Art. 56(6) as amended).
+          Record which code (and version) you follow.
+  - id: eu-aia-ch6
+    title: Chapter VI – Testing in real-world conditions (Art. 60–61)
+    controls:
+    - id: eu-aia-art60
+      title: Testing high-risk AI systems in real-world conditions outside sandboxes
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: assessment
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2026-08-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 60, as amended by Reg. (EU) 2026/1744 Art. 1(24); Art. 76
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: 'Providers or prospective providers may test high-risk AI systems listed in Annex III,
+          and since the Omnibus also systems covered by Annex I Section A, in real-world conditions outside
+          AI regulatory sandboxes before placing them on the market, alone or together with deployers,
+          only if the conditions of Art. 60(4) are met: a real-world testing plan submitted to and approved
+          by the market surveillance authority (tacit approval after 30 days where national law provides),
+          registration of the testing, establishment or a legal representative in the Union, appropriate
+          safeguards for data transfers, a duration not exceeding what is necessary (in principle six
+          months, extendable once), protection of vulnerable persons, informed consent, effective oversight
+          by qualified persons, and the possibility to reverse or disregard the system''s outputs.'
+      - name: guidance
+        prose: Chapter VI applies under the general date of Art. 113 (2 August 2026). Subjects may withdraw
+          at any time; serious incidents during testing are reported under Art. 73. The provider is liable
+          for damage caused during testing.
+    - id: eu-aia-art60a
+      title: Real-world testing for products under Annex I Section B
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: product-manufacturer
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: assessment
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2026-08-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 60a, inserted by Reg. (EU) 2026/1744 Art. 1(25); Art. 76(1) as
+          amended by Reg. (EU) 2026/1744 Art. 1(33)
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: For AI systems that are products or safety components covered by Annex I Section B (for
+          example machinery under Regulation (EU) 2023/1230), testing in real-world conditions is possible
+          where a Member State has set up a national framework for it, notified to the Commission, and
+          a real-world testing plan is in place.
+      - name: guidance
+        prose: 'New with the Digital Omnibus on AI. Check whether the Member State of testing has notified
+          such a framework. Market surveillance under Art. 76 applies to this testing. Date shown: general
+          application date of Chapter VI (Art. 113); the Omnibus entered into force on 2026-07-27 - verify
+          against the consolidated text.'
+    - id: eu-aia-art61
+      title: Informed consent for real-world testing
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: provider
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: deployer
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: assessment
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2026-08-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 61 (not amended by Reg. (EU) 2026/1744)
+      parts:
+      - name: statement
+        prose: Obtain freely given informed consent from subjects of testing in real-world conditions
+          before their participation, after informing them concisely and clearly about the nature and
+          objectives of the testing, its duration, their rights and guarantees (in particular to refuse
+          or withdraw at any time without detriment), the arrangements for requesting the reversal or
+          disregarding of the system's outputs, and the unique identification number of the testing and
+          contact details. Date and document the consent and give a copy to the subject or their legal
+          representative.
+      - name: guidance
+        prose: For law enforcement testing, Art. 60(5) and (6) set specific rules. Keep consent records
+          together with the testing plan.
   - id: eu-aia-ch9
-    title: Chapter IX – Post-market monitoring and serious incidents (Art. 72–73)
+    title: Chapter IX – Post-market monitoring, serious incidents and right to explanation (Art. 72–73,
+      86)
     controls:
     - id: eu-aia-art72
       title: Post-market monitoring
@@ -1279,6 +1784,40 @@ catalog:
           a reporting procedure with contacts and deadlines before go-live. Application date as for Art.
           72: effective with high-risk classification from 2027-12-02 (Annex III) or 2028-08-02 (Annex
           I).'
+    - id: eu-aia-art86
+      title: Right to explanation of individual decision-making
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: EU
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: deployer
+      - name: risk-class
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: high-risk
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: transparency
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2027-12-02'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Reg. (EU) 2024/1689 Art. 86 (not amended by Reg. (EU) 2026/1744)
+      parts:
+      - name: statement
+        prose: Where a deployer takes a decision on the basis of the output of a high-risk AI system listed
+          in Annex III (except point 2, critical infrastructure) that produces legal effects or similarly
+          significantly affects a person in a way they consider to have an adverse impact on their health,
+          safety or fundamental rights, the affected person has the right to obtain from the deployer
+          clear and meaningful explanations of the role of the AI system in the decision-making procedure
+          and of the main elements of the decision taken.
+      - name: guidance
+        prose: 'Prepare a process and template for explanation requests before go-live. The right applies
+          only where not otherwise provided under Union law. Application date as for Art. 72: Chapter
+          IX applies formally from 2 August 2026, effectively with high-risk classification from 2027-12-02
+          (Annex III).'
   - id: eu-aia-ch13-transition
     title: Transitional provisions (Art. 111)
     controls:

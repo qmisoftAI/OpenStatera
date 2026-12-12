@@ -3,6 +3,11 @@
 All notable changes to OpenStatera are recorded here.
 Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are previews.
 
+## [Unreleased]
+
+### Changed
+- EU AI Act pack v0.2.0: 55 requirements (was 40). New: provider obligations Art. 16, 18–22; importers and distributors Art. 23–24; general-purpose AI models Art. 51–52, 54, 56; testing in real-world conditions Art. 60 (as amended by the Omnibus), new Art. 60a and Art. 61; right to explanation Art. 86. Annex I classification notes the move of the Machinery Regulation to Section B and Art. 2(13). Validated against the NIST OSCAL 1.1.2 catalog schema. Legal review still pending.
+
 ## [0.1.0] – 2026-12-11 – first public preview
 
 Open-source AI governance for local AI agents.
