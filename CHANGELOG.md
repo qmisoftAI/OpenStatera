@@ -5,9 +5,19 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ## [Unreleased]
 
+## [0.3.0] – 2026-12-12
+
+### Changed
+- China labelling pack v0.3.0: 25 requirements (was 10). The technical requirements of GB 45438-2025 are added as nested controls: explicit labels per content type (text, image, audio, video, virtual scene, interface), the metadata label format with its five elements, optional watermarks, and the platform duty to read and extend the label; the six TC260 practice guides (metadata placement for image, video, audio and text files, label protection, detection framework) as non-binding nested controls. Links now point to the full EU AI Act pack (Art. 50(2), 50(4)). Valid against the NIST OSCAL 1.1.2 catalog schema. Native-speaker legal review still pending.
+
+### Added
+- Code of conduct (EN/ZH), issue templates (bug report, pack correction, legal review finding) and a pull request template with DCO checklist.
+- Legal review of the EU AI Act pack split into small GitHub issues (label `legal-review`); GitHub Discussions opened.
+
+## [0.2.0] – 2026-12-12
+
 ### Changed
 - EU AI Act pack v0.2.0: 55 requirements (was 40). New: provider obligations Art. 16, 18–22; importers and distributors Art. 23–24; general-purpose AI models Art. 51–52, 54, 56; testing in real-world conditions Art. 60 (as amended by the Omnibus), new Art. 60a and Art. 61; right to explanation Art. 86. Annex I classification notes the move of the Machinery Regulation to Section B and Art. 2(13). Validated against the NIST OSCAL 1.1.2 catalog schema. Legal review still pending.
-- China labelling pack v0.3.0: 25 requirements (was 10). The technical requirements of GB 45438-2025 are added as nested controls: explicit labels per content type (text, image, audio, video, virtual scene, interface), the metadata label format with its five elements, optional watermarks, and the platform duty to read and extend the label; the six TC260 practice guides (metadata placement for image, video, audio and text files, label protection, detection framework) as non-binding nested controls. Links now point to the full EU AI Act pack (Art. 50(2), 50(4)). Valid against the NIST OSCAL 1.1.2 catalog schema. Native-speaker legal review still pending.
 
 ## [0.1.0] – 2026-12-11 – first public preview
 
@@ -32,4 +42,7 @@ Licences: Apache-2.0 (code, schemas), CC BY-SA 4.0 (packs), CC BY 4.0 (docs, spe
 
 Contact: contact@openstatera.org – security reports: see [SECURITY.md](SECURITY.md).
 
+[Unreleased]: https://github.com/qmisoftAI/OpenStatera/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.3.0
+[0.2.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.2.0
 [0.1.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.1.0
