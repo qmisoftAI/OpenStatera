@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in the code does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security vulnerabilities go through private reporting (see SECURITY.md), not here.
+        Please never paste tokens, secrets or personal data.
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: e.g. converter, mcp-readonly, gateway, evidence-import, oscal-profile
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: Commands, input files (shortened), error output
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: OpenStatera version or commit, Node.js version, OS

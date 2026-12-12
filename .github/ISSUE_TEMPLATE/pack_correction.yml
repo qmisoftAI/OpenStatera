@@ -1,0 +1,45 @@
+name: Pack correction
+description: A requirement in a pack is wrong, outdated, too narrow or too broad.
+labels: ["pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Packs use their own wording based on official texts. Please point to the official source for your correction.
+        Not legal advice – corrections are reviewed before they are merged.
+  - type: dropdown
+    id: pack
+    attributes:
+      label: Pack
+      options:
+        - EU AI Act (eu-ai-act.oscal.yaml)
+        - EU AI Act basic (eu-ai-act-basic.oscal.yaml)
+        - China labelling (cn-gb45438-labelling.oscal.yaml)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: control
+    attributes:
+      label: Requirement ID
+      placeholder: e.g. eu-aia-art26
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong?
+      description: Statement, role, risk class, application date, source reference or translation.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Official source
+      placeholder: Act, article, paragraph, link (e.g. EUR-Lex, CAC, standard ID)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed wording (optional)

@@ -1,0 +1,38 @@
+name: Legal review finding
+description: Result or comment from a legal review of a pack.
+labels: ["legal-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing! Open review points are listed under the label `legal-review`.
+        Reviewers are credited in the pack's change log if they wish. Not legal advice.
+  - type: input
+    id: point
+    attributes:
+      label: Checklist point or requirement IDs
+      placeholder: e.g. checklist point 3, or eu-aia-art26, eu-aia-art27
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Correct as stated
+        - Needs a change
+        - Unclear – needs discussion
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding and reasoning
+      description: Please cite the official source (article, paragraph, recital, guideline).
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit in the change log (optional)
+      placeholder: Name and role, or leave empty to stay anonymous
