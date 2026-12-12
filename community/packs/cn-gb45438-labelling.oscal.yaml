@@ -5,14 +5,14 @@
 # Guo Xin Ban Tong Zi [2025] No. 2, cac.gov.cn) and the mandatory national standard GB 45438-2025.
 # Technical requirements are described in our own words; metadata field names are used for interoperability.
 # No standard text is reproduced.
-# Status: draft v0.2 - native-speaker legal review pending. Not legal advice.
+# Status: draft v0.3 - native-speaker legal review pending. Not legal advice.
 catalog:
   uuid: d730835f-0f2c-4a99-b6d0-b69d4f95b5cb
   metadata:
     title: China – labelling of AI-generated and synthetic content (OpenStatera community pack)
-    version: 0.2.0
+    version: 0.3.0
     oscal-version: 1.1.2
-    last-modified: '2026-12-12T08:50:35Z'
+    last-modified: '2026-12-12T09:08:33Z'
     props:
     - name: jurisdiction
       ns: https://openstatera.org/ns/oscal/1.0
@@ -20,9 +20,10 @@ catalog:
     - name: source-ref
       ns: https://openstatera.org/ns/oscal/1.0
       value: Measures for Labelling AI-Generated and Synthetic Content (2025-03-07, in force 2025-09-01); GB 45438-2025
-    remarks: 'Draft v0.2. Requirements are written in our own words in English (reference version) with a Simplified
-      Chinese wording in parts marked translation-of: en. v0.2 adds the technical requirements of GB 45438-2025
-      (explicit labels per content type, metadata label format, platform duties) as nested controls. Field names
+    remarks: 'Draft v0.3. Requirements are written in our own words in English (reference version) with a Simplified
+      Chinese wording in parts marked translation-of: en. v0.2 added the technical requirements of GB 45438-2025
+      (explicit labels per content type, metadata label format, platform duties); v0.3 adds the TC260 practice guides
+      (metadata placement per file type, label protection, detection), which are non-binding guidance. Field names
       of the metadata format are used for interoperability; no standard text is reproduced. Native-speaker legal
       review pending. Check the official texts and the current guidance of the competent authorities before use.'
   groups:
@@ -351,8 +352,8 @@ catalog:
         prose: 在每个生成合成内容文件的元数据中添加隐式标识，标明内容属于人工智能生成合成，并包含服务提供者名称或编码以及内容编号。鼓励另外以数字水印等形式在内容中添加隐式标识。
       - name: guidance
         prose: The metadata elements and format are the nested requirement cn-lbl-implicit-metadata (GB 45438-2025
-          §6.1, Annex E); platform codes follow the TC260 practice guide on service provider codes. Test that labels
-          survive your own export and conversion paths.
+          §6.1, Annex E); file-format placement follows the TC260 practice guides (nested requirements cn-lbl-implicit-format-*).
+          Test that labels survive your own export and conversion paths.
       controls:
       - id: cn-lbl-implicit-metadata
         title: 'Implicit label: metadata elements and format'
@@ -429,6 +430,183 @@ catalog:
         - name: guidance
           prose: 'Voluntary. Useful where metadata is often stripped (screenshots, re-encoding). Related: EU AI
             Act Art. 50(2), which asks for robust machine-readable marking.'
+      - id: cn-lbl-implicit-format-image
+        title: Metadata label in image files (TC260 practice guide)
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'TC260 practice guide: file metadata implicit labels – image files (2025-08)'
+        parts:
+        - name: statement
+          prose: Write the AIGC label into the image file's metadata as the practice guide describes, using the
+            XMP namespace http://www.tc260.org.cn/ns/AIGC/1.0/ (prefix TC260) with an AIGC element that holds the
+            label value. The guide covers JPEG/JPG, PNG, TIFF, WebP, HEIF/HEIC and GIF.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 按照实践指南在图片文件元数据中写入AIGC标识，使用XMP命名空间 http://www.tc260.org.cn/ns/AIGC/1.0/（前缀TC260）及承载标识值的AIGC元素。实践指南覆盖
+            JPEG/JPG、PNG、TIFF、WebP、HEIF/HEIC 和 GIF 格式。
+        - name: guidance
+          prose: 'TC260 practice guides (Aug 2025) are non-binding guidance that supports GB 45438-2025; following
+            them is the practical way to make labels readable by other tools and platforms. Evidence: one sample
+            file per format with an XMP dump; check that resizing, thumbnails and format conversion keep the element.'
+      - id: cn-lbl-implicit-format-video
+        title: Metadata label in video files (TC260 practice guide)
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'TC260-PG-20257A practice guide: file metadata implicit labels – video files (V1.0-202508)'
+        parts:
+        - name: statement
+          prose: 'Write the AIGC label into the native metadata slot of each container as the practice guide describes:
+            for MP4 and MOV (ISO BMFF) a key AIGC in moov.udta.meta with the value in the item list; for MKV and
+            WebM a SimpleTag named AIGC; for AVI an AIGC sub-chunk in the LIST/INFO chunk; for FLV an AIGC entry
+            in onMetaData. Formats without a native slot use the XMP fallback with the TC260 namespace.'
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 按照实践指南在各容器的原生元数据位置写入AIGC标识：MP4和MOV（ISO BMFF）在 moov.udta.meta 中写入键AIGC及其值；MKV和WebM使用名为AIGC的SimpleTag；AVI在LIST/INFO块中添加AIGC子块；FLV在onMetaData中添加AIGC条目。无原生位置的格式采用TC260命名空间的XMP方案。
+        - name: guidance
+          prose: 'TC260 practice guides (Aug 2025) are non-binding guidance that supports GB 45438-2025; following
+            them is the practical way to make labels readable by other tools and platforms. Re-encoding can drop
+            container metadata - test your own transcoding pipeline. Evidence: per container a sample file and a
+            metadata dump.'
+      - id: cn-lbl-implicit-format-audio
+        title: Metadata label in audio files (TC260 practice guide)
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'TC260 practice guide: file metadata implicit labels – audio files (2025-08)'
+        parts:
+        - name: statement
+          prose: Write the AIGC label into the metadata of each audio format following the scheme the practice guide
+            gives for that format, so that the label value with all five elements can be read back from the file.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 按照实践指南为各音频格式给出的方案，在音频文件元数据中写入AIGC标识，确保可从文件中读回包含五个要素的标识值。
+        - name: guidance
+          prose: 'TC260 practice guides (Aug 2025) are non-binding guidance that supports GB 45438-2025; following
+            them is the practical way to make labels readable by other tools and platforms. The format-specific
+            locations are in the guide; check them for every format you deliver (for example MP3, WAV, FLAC, M4A).
+            Evidence: sample file and metadata dump per format.'
+      - id: cn-lbl-implicit-format-text
+        title: Metadata label in text files (TC260 practice guide)
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'TC260 practice guide: file metadata implicit labels – text files (2025-08)'
+        parts:
+        - name: statement
+          prose: When generated text is delivered as a file, write the AIGC label into the file's metadata following
+            the scheme the practice guide gives for that text file format.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 生成文本以文件形式提供时，按照实践指南为该文本文件格式给出的方案，在文件元数据中写入AIGC标识。
+        - name: guidance
+          prose: 'TC260 practice guides (Aug 2025) are non-binding guidance that supports GB 45438-2025; following
+            them is the practical way to make labels readable by other tools and platforms. Typical deliverables
+            are documents such as PDF or office files; plain text without a metadata area relies on the explicit
+            label. Check the guide for each format you export. Evidence: sample export per format with its metadata.'
+      - id: cn-lbl-implicit-protection
+        title: Protect the metadata label (TC260 practice guide)
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: content-platform
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'TC260 practice guide: file metadata implicit labels – security protection (2025-08)'
+        parts:
+        - name: statement
+          prose: Protect the integrity of the metadata label as the practice guide on metadata security describes,
+            using the reserved fields ReservedCode1 (generation provider) and ReservedCode2 (dissemination provider)
+            for integrity data such as a hash or signature over the label elements, so that changes to the label
+            can be detected.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 按照元数据安全防护实践指南保护文件元数据隐式标识的完整性，使用预留字段 ReservedCode1（生成合成服务提供者）和 ReservedCode2（内容传播服务提供者）存放针对标识要素的哈希或签名等完整性信息，以便发现对标识的篡改。
+        - name: guidance
+          prose: 'TC260 practice guides (Aug 2025) are non-binding guidance that supports GB 45438-2025; following
+            them is the practical way to make labels readable by other tools and platforms. Keep signing keys out
+            of the content pipeline''s reach (rule: no secrets in code or prompts). Related: cn-lbl-no-tampering.'
     - id: cn-lbl-user-agreement
       title: Explain labelling in the user agreement
       props:
@@ -608,6 +786,42 @@ catalog:
           prose: 'How the three notice variants map to the Label values and when the platform must write its own
             information should be confirmed in the native-speaker legal review. Evidence: detection logic, test
             files for all three cases, metadata before and after publishing.'
+      - id: cn-lbl-platform-detection
+        title: 'Platforms: detect unlabelled AI content (TC260 practice guide)'
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: content-platform
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'Labelling Measures Art. 6; TC260 practice guide: detection framework for AI-generated content
+            (2025-08)'
+        parts:
+        - name: statement
+          prose: For content without a metadata label and without a user declaration, use detection methods along
+            the practice guide's detection framework to find traces of AI generation, and show the notice for suspected
+            AI-generated content where traces are found.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 对既无元数据隐式标识也无用户声明的内容，参照检测框架实践指南采用检测方法识别生成合成痕迹，发现痕迹时展示疑似人工智能生成合成的提示。
+        - name: guidance
+          prose: 'TC260 practice guides (Aug 2025) are non-binding guidance that supports GB 45438-2025; following
+            them is the practical way to make labels readable by other tools and platforms. Document the detection
+            method, its known error rates and how false positives can be corrected by users. Evidence: detection
+            test set and results; imported test results can be recorded as openstatera-evidence.'
   - id: cn-lbl-appstore
     title: App distribution platforms
     controls:

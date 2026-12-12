@@ -12,7 +12,7 @@ MCP（模型上下文协议）和 A2A 定义了AI智能体*如何*通信。OpenS
 - **转换器**：OSCAL → CISO Assistant 库格式，
 - **只读 MCP 服务器**：智能体可按法域、法律角色和义务类型查询要求，
 - 开放的**欧盟《人工智能法》内容包（含数字综合法案修订）**（55 项要求，包括高风险、进口商、分销商、部署者和通用人工智能义务、真实环境测试及新日期）——见 [docs/pack-eu-ai-act.cn.md](docs/pack-eu-ai-act.cn.md)——另有小型基础包作为入门，
-- 开放的**中国标识内容包**（《人工智能生成合成内容标识办法》、GB 45438-2025），19 项要求，含各内容类型的技术标识要求，中英双语，草案——见 [docs/pack-cn-labelling.cn.md](docs/pack-cn-labelling.cn.md)，
+- 开放的**中国标识内容包**（《人工智能生成合成内容标识办法》、GB 45438-2025），25 项要求，含各内容类型的技术标识要求及 TC260 文件格式实践指南，中英双语，草案——见 [docs/pack-cn-labelling.cn.md](docs/pack-cn-labelling.cn.md)，
 - **治理 Hub 与 MCP 代理**：智能体和 MCP 服务器的 AI 清单、管理者授予的带有效期权限、人工审批、委托、对每次智能体工具调用的强制执行、哈希链审计日志，
 - **内容包管理器**：校验已签名的规则包并导入，
 - **证据导入**：将任何测试工具的结果作为 OSCAL 评估结果导入清单（首个适配器：AI Verify Moonshot）——见 [docs/evidence-import.cn.md](docs/evidence-import.cn.md)，

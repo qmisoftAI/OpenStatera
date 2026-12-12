@@ -2,7 +2,7 @@
 
 [English](pack-cn-labelling.md) | 中文
 
-内容包：`community/packs/cn-gb45438-labelling.oscal.yaml`（v0.2，草案，CC BY-SA 4.0）。
+内容包：`community/packs/cn-gb45438-labelling.oscal.yaml`（v0.3，草案，CC BY-SA 4.0）。
 来源：《人工智能生成合成内容标识办法》（2025 年 9 月 1 日施行）以及强制性国家标准 GB 45438-2025（技术要求以自有措辞描述，未复制标准原文）。不构成法律意见。
 状态：尚待母语法律审阅——欢迎审阅者参与（请提交 issue）。
 
@@ -35,7 +35,21 @@
 | `cn-lbl-implicit-watermark` | 隐式标识 | 准许在内容中添加数字水印，不作强制要求 |
 | `cn-lbl-platform-metadata` | 平台核验 | 发布前读取标识，按其取值展示提示，填写传播要素，仅保留一份标识 |
 
-元数据标识在各文件格式中的位置参照 TC260 实践指南（图片：HEIF/HEIC、JPEG、PNG、TIFF、WebP、GIF）。平台提示与 Label 取值的对应关系列入法律审阅范围。
+平台提示与 Label 取值的对应关系列入法律审阅范围。
+
+## TC260 实践指南（自 v0.3 起）
+2025 年 8 月，全国网安标委发布了 6 项配套 GB 45438-2025 的网络安全标准实践指南：文本、图片、音频、视频文件的元数据隐式标识，元数据隐式标识安全防护，以及生成合成内容检测框架。实践指南不具强制性；遵循实践指南可使标识被其他工具和平台读取。
+
+| 控制项 | 上级 | 要求 |
+|---|---|---|
+| `cn-lbl-implicit-format-image` | 隐式标识 | XMP命名空间 `http://www.tc260.org.cn/ns/AIGC/1.0/`（前缀TC260）及AIGC元素；JPEG/JPG、PNG、TIFF、WebP、HEIF/HEIC、GIF |
+| `cn-lbl-implicit-format-video` | 隐式标识 | MP4/MOV：`moov.udta.meta` 中的键AIGC；MKV/WebM：名为AIGC的SimpleTag；AVI：LIST/INFO中的AIGC子块；FLV：onMetaData中的AIGC；其他格式：XMP方案（TC260-PG-20257A） |
+| `cn-lbl-implicit-format-audio` | 隐式标识 | 按音频指南的各格式方案写入，可读回五个要素 |
+| `cn-lbl-implicit-format-text` | 隐式标识 | 文本以文件形式提供时，按文本指南的各格式方案写入 |
+| `cn-lbl-implicit-protection` | 隐式标识 | 按安全防护指南在 ReservedCode1 / ReservedCode2 中存放哈希或签名等完整性信息 |
+| `cn-lbl-platform-detection` | 平台核验 | 对无标识且无声明的内容，参照检测框架识别生成合成痕迹，并对疑似内容进行提示 |
+
+未发现关于服务提供者编码的单独 TC260 实践指南；请使用登记名称或自行记录的稳定编码。
 
 ## 与欧盟《人工智能法》第 50 条的对照
 关系类型参照 NIST IR 8477：*交叉（intersects）*表示义务有重叠，但任何一方都不完全覆盖另一方。

@@ -2,7 +2,7 @@
 
 English | [中文](pack-cn-labelling.cn.md)
 
-Pack: `community/packs/cn-gb45438-labelling.oscal.yaml` (v0.2, draft, CC BY-SA 4.0).
+Pack: `community/packs/cn-gb45438-labelling.oscal.yaml` (v0.3, draft, CC BY-SA 4.0).
 Sources: Measures for Labelling AI-Generated and Synthetic Content (in force 1 September 2025) and the
 mandatory national standard GB 45438-2025, whose technical requirements are described in our own words (no standard text reproduced). Not legal advice.
 Status: native-speaker legal review pending – reviewers welcome (open an issue).
@@ -36,8 +36,23 @@ Nested under the duties above, in our own words; metadata field names are used f
 | `cn-lbl-implicit-watermark` | implicit | Watermarks inside the content are permitted, not required |
 | `cn-lbl-platform-metadata` | platform-verify | Read the label before publishing, show the notice that matches its value, fill the dissemination fields, keep one label |
 
-File-format placement of the metadata label follows the TC260 practice guides (for images: HEIF/HEIC, JPEG, PNG,
-TIFF, WebP, GIF). The mapping of the platform notices to the Label values is part of the legal review.
+The mapping of the platform notices to the Label values is part of the legal review.
+
+## TC260 practice guides (since v0.3)
+In August 2025 TC260 published six practice guides that support GB 45438-2025: metadata labels for text, image,
+audio and video files, protection of the metadata label, and a detection framework. They are non-binding guidance;
+following them makes labels readable by other tools and platforms.
+
+| Control | Parent | What it requires |
+|---|---|---|
+| `cn-lbl-implicit-format-image` | implicit | XMP namespace `http://www.tc260.org.cn/ns/AIGC/1.0/` (prefix TC260) with an AIGC element; JPEG/JPG, PNG, TIFF, WebP, HEIF/HEIC, GIF |
+| `cn-lbl-implicit-format-video` | implicit | MP4/MOV: key AIGC in `moov.udta.meta`; MKV/WebM: SimpleTag AIGC; AVI: AIGC sub-chunk in LIST/INFO; FLV: AIGC in onMetaData; other formats: XMP fallback (guide TC260-PG-20257A) |
+| `cn-lbl-implicit-format-audio` | implicit | Format-specific scheme from the audio guide, label readable with all five elements |
+| `cn-lbl-implicit-format-text` | implicit | Format-specific scheme from the text guide for text delivered as files |
+| `cn-lbl-implicit-protection` | implicit | Integrity data (hash or signature) in ReservedCode1 / ReservedCode2 as in the security protection guide |
+| `cn-lbl-platform-detection` | platform-verify | Detect traces of AI generation in unlabelled, undeclared content along the detection framework; notice for suspected content |
+
+There is no separate TC260 guide on service provider codes; use your registered name or a stable code you document.
 
 ## Crosswalk to the EU AI Act (Article 50)
 Relationship types follow NIST IR 8477: *intersects* means the obligations overlap but neither fully covers the other.
