@@ -7,6 +7,7 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ### Changed
 - EU AI Act pack v0.2.0: 55 requirements (was 40). New: provider obligations Art. 16, 18–22; importers and distributors Art. 23–24; general-purpose AI models Art. 51–52, 54, 56; testing in real-world conditions Art. 60 (as amended by the Omnibus), new Art. 60a and Art. 61; right to explanation Art. 86. Annex I classification notes the move of the Machinery Regulation to Section B and Art. 2(13). Validated against the NIST OSCAL 1.1.2 catalog schema. Legal review still pending.
+- China labelling pack v0.2.0: 19 requirements (was 10). The technical requirements of GB 45438-2025 are added as nested controls: explicit labels per content type (text, image, audio, video, virtual scene, interface), the metadata label format with its five elements, optional watermarks, and the platform duty to read and extend the label. Links now point to the full EU AI Act pack (Art. 50(2), 50(4)). Valid against the NIST OSCAL 1.1.2 catalog schema. Native-speaker legal review still pending.
 
 ## [0.1.0] – 2026-12-11 – first public preview
 

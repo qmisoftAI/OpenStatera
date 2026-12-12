@@ -2,9 +2,9 @@
 
 English | [中文](pack-cn-labelling.cn.md)
 
-Pack: `community/packs/cn-gb45438-labelling.oscal.yaml` (v0.1, draft, CC BY-SA 4.0).
+Pack: `community/packs/cn-gb45438-labelling.oscal.yaml` (v0.2, draft, CC BY-SA 4.0).
 Sources: Measures for Labelling AI-Generated and Synthetic Content (in force 1 September 2025) and the
-mandatory national standard GB 45438-2025, referenced by identifier only. Not legal advice.
+mandatory national standard GB 45438-2025, whose technical requirements are described in our own words (no standard text reproduced). Not legal advice.
 Status: native-speaker legal review pending – reviewers welcome (open an issue).
 
 ## Controls
@@ -21,13 +21,31 @@ Status: native-speaker legal review pending – reviewers welcome (open an issue
 | `cn-lbl-user-declare` | user | Declare AI content when publishing |
 | `cn-lbl-no-tampering` | everyone | No removal, falsification or concealment of labels |
 
+## Technical requirements of GB 45438-2025 (since v0.2)
+Nested under the duties above, in our own words; metadata field names are used for interoperability only.
+
+| Control | Parent | What it requires |
+|---|---|---|
+| `cn-lbl-explicit-text` | explicit | Text notice with an AI element and a generation element, or an "AI" superscript; beginning, end or suitable middle position |
+| `cn-lbl-explicit-image` | explicit | Text notice at an edge or corner; text height at least 5 % of the shortest side |
+| `cn-lbl-explicit-audio` | explicit | Spoken notice or the rhythm short-long-short-short (Morse "AI"); per interaction round for assistants |
+| `cn-lbl-explicit-video` | explicit | Text notice on the opening frame, edge or corner, at least 5 % text height, at least 2 seconds |
+| `cn-lbl-explicit-scene` | explicit | Text notice on the opening view of a virtual scene, edge or corner, at least 5 % text height |
+| `cn-lbl-explicit-interface` | explicit | Continuous text notice in interaction interfaces (near the content, top, bottom or background) |
+| `cn-lbl-implicit-metadata` | implicit | One metadata label in an "AIGC" field with Label (1 / 2 / 3), ContentProducer, ProduceID, ContentPropagator, PropagateID; reserved integrity fields |
+| `cn-lbl-implicit-watermark` | implicit | Watermarks inside the content are permitted, not required |
+| `cn-lbl-platform-metadata` | platform-verify | Read the label before publishing, show the notice that matches its value, fill the dissemination fields, keep one label |
+
+File-format placement of the metadata label follows the TC260 practice guides (for images: HEIF/HEIC, JPEG, PNG,
+TIFF, WebP, GIF). The mapping of the platform notices to the Label values is part of the legal review.
+
 ## Crosswalk to the EU AI Act (Article 50)
 Relationship types follow NIST IR 8477: *intersects* means the obligations overlap but neither fully covers the other.
 
 | China control | EU AI Act | Relationship | Note |
 |---|---|---|---|
-| `cn-lbl-implicit` | Art. 50(2) machine-readable marking (`eu-aia-art50-marking`) | intersects | Both require machine-readable marking; China fixes metadata fields, the EU requires effective, interoperable and robust solutions |
-| `cn-lbl-explicit` | Art. 50(2) and 50(4) disclosure | intersects | China requires visible labels for defined cases; the EU requires deployers to disclose deep fakes and certain published texts |
+| `cn-lbl-implicit` | Art. 50(2) machine-readable marking (`eu-aia-art50-2`) | intersects | Both require machine-readable marking; China fixes metadata fields, the EU requires effective, interoperable and robust solutions |
+| `cn-lbl-explicit` | Art. 50(4) disclosure (`eu-aia-art50-4`) | intersects | China requires visible labels for defined cases; the EU requires deployers to disclose deep fakes and certain published texts |
 | `cn-lbl-platform-verify` | – | no EU counterpart | Platform duties to verify and notify have no direct equivalent in Art. 50 |
 | `cn-lbl-no-tampering` | Art. 50 (marking must stay effective) | intersects | The EU has no explicit tampering ban for third parties |
 

@@ -45,7 +45,13 @@ test("China pack converts with English reference statements", () => {
   assert.match(explicit.annotation, /jurisdiction: CN/);
   assert.match(explicit.annotation, /obligation-type: labelling/);
   assert.ok(!/[\u4e00-\u9fff]/.test(explicit.description), "description is the English reference text");
-  assert.equal(nodes.filter((n: any) => n.assessable).length, 10);
+  assert.equal(nodes.filter((n: any) => n.assessable).length, 19);
+  const image = nodes.find((n: any) => n.ref_id === "cn-lbl-explicit-image");
+  assert.ok(image, "GB 45438-2025 image requirement present");
+  assert.match(image.description, /5 %/);
+  assert.equal(image.parent_urn, explicit.urn, "technical requirement nested under the explicit-label duty");
+  const meta = nodes.find((n: any) => n.ref_id === "cn-lbl-implicit-metadata");
+  assert.match(meta.description, /ContentProducer/);
 });
 
 const euPath = fileURLToPath(new URL("../../../../packs/eu-ai-act.oscal.yaml", import.meta.url));

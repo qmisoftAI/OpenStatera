@@ -2,232 +2,715 @@
 # Copyright 2026 The OpenStatera Authors
 # Open community pack (free, CC BY-SA 4.0). Own wording (English and Simplified Chinese) based on the
 # official text of the Measures for Labelling AI-Generated and Synthetic Content (CAC, MIIT, MPS, NRTA,
-# Guo Xin Ban Tong Zi [2025] No. 2, cac.gov.cn) and referencing the mandatory national standard
-# GB 45438-2025 by identifier only. No standard text is reproduced.
-# Status: draft v0.1 - native-speaker legal review pending. Not legal advice.
+# Guo Xin Ban Tong Zi [2025] No. 2, cac.gov.cn) and the mandatory national standard GB 45438-2025.
+# Technical requirements are described in our own words; metadata field names are used for interoperability.
+# No standard text is reproduced.
+# Status: draft v0.2 - native-speaker legal review pending. Not legal advice.
 catalog:
   uuid: d730835f-0f2c-4a99-b6d0-b69d4f95b5cb
   metadata:
     title: China – labelling of AI-generated and synthetic content (OpenStatera community pack)
-    version: 0.1.0
+    version: 0.2.0
     oscal-version: 1.1.2
-    last-modified: "2026-12-11T00:00:00Z"
+    last-modified: '2026-12-12T08:50:35Z'
     props:
+    - name: jurisdiction
+      ns: https://openstatera.org/ns/oscal/1.0
+      value: CN
+    - name: source-ref
+      ns: https://openstatera.org/ns/oscal/1.0
+      value: Measures for Labelling AI-Generated and Synthetic Content (2025-03-07, in force 2025-09-01); GB 45438-2025
+    remarks: 'Draft v0.2. Requirements are written in our own words in English (reference version) with a Simplified
+      Chinese wording in parts marked translation-of: en. v0.2 adds the technical requirements of GB 45438-2025
+      (explicit labels per content type, metadata label format, platform duties) as nested controls. Field names
+      of the metadata format are used for interoperability; no standard text is reproduced. Native-speaker legal
+      review pending. Check the official texts and the current guidance of the competent authorities before use.'
+  groups:
+  - id: cn-lbl-scope
+    title: Scope
+    controls:
+    - id: cn-lbl-scope-check
+      title: Determine whether the labelling measures apply
+      props:
       - name: jurisdiction
         ns: https://openstatera.org/ns/oscal/1.0
         value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: generation-service-provider
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: content-platform
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: app-distribution-platform
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: classification
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
       - name: source-ref
         ns: https://openstatera.org/ns/oscal/1.0
-        value: "Measures for Labelling AI-Generated and Synthetic Content (2025-03-07, in force 2025-09-01); GB 45438-2025"
-    remarks: >-
-      Draft v0.1. Requirements are written in our own words in English (reference version) with a
-      Simplified Chinese wording in parts marked translation-of: en. Native-speaker legal review pending.
-      Check the official texts and the current guidance of the competent authorities before use.
-  groups:
-    - id: cn-lbl-scope
-      title: Scope
+        value: Labelling Measures Art. 2, Art. 3, Art. 14
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: Determine whether the service is an online information service covered by the rules on algorithmic
+          recommendation, deep synthesis or generative AI services, and which content types it generates or distributes
+          (text, images, audio, video, virtual scenes). Record which roles apply - generation service provider,
+          content distribution platform, app distribution platform - and document the result.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 确认该服务是否属于算法推荐、深度合成或生成式人工智能服务相关规定所涵盖的网络信息服务，以及其生成或传播哪些内容类型（文本、图片、音频、视频、虚拟场景）。记录适用的角色——生成合成服务提供者、内容传播平台、应用程序分发平台——并形成书面结论。
+      - name: guidance
+        prose: The measures apply from 1 September 2025 together with GB 45438-2025. Re-check when new content types
+          or distribution channels are added.
+  - id: cn-lbl-provider
+    title: Generation service providers
+    controls:
+    - id: cn-lbl-explicit
+      title: Add explicit labels to generated content
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: generation-service-provider
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: labelling
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 4; Deep Synthesis Provisions Art. 17(1); GB 45438-2025
+      links:
+      - href: eu-ai-act.oscal.yaml#eu-aia-art50-4
+        rel: related
+      parts:
+      - name: statement
+        prose: Where the service falls under the cases that require prominent labelling, add explicit labels that
+          users can clearly perceive - text notices for text, spoken or audible cues for audio, visible markers
+          for images, video and virtual scenes, or notices in the interaction interface. Keep the explicit label
+          in content that users download, copy or export.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 对于需要显著标识的情形，添加用户可明显感知的显式标识——文本采用文字提示，音频采用语音或声音提示，图片、视频和虚拟场景采用可见标识，或在交互界面中提示。用户下载、复制或导出生成合成内容时，应保留显式标识。
+      - name: guidance
+        prose: The technical forms, positions and sizes per content type are the nested requirements below (GB 45438-2025
+          §5). Check every output channel (web, app, API, export) and keep screenshots as evidence.
       controls:
-        - id: cn-lbl-scope-check
-          title: Determine whether the labelling measures apply
+      - id: cn-lbl-explicit-text
+        title: Explicit label for text
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §5.1
+        parts:
+        - name: statement
+          prose: Label generated text with a text notice containing an AI element ("AI" or "artificial intelligence")
+            and a generation element ("generated" and/or "synthesised"), or with a superscript containing "AI".
+            Place it at the beginning, at the end or at a suitable place in the middle of the text, in a font and
+            colour that are clearly readable.
+        - name: statement
+          class: zh-Hans
           props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: generation-service-provider }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: content-platform }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: app-distribution-platform }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: classification }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 2, Art. 3, Art. 14" }
-            - { name: signoff-required, ns: https://openstatera.org/ns/oscal/1.0, value: "true" }
-          parts:
-            - name: statement
-              prose: Determine whether the service is an online information service covered by the rules on algorithmic recommendation, deep synthesis or generative AI services, and which content types it generates or distributes (text, images, audio, video, virtual scenes). Record which roles apply - generation service provider, content distribution platform, app distribution platform - and document the result.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 确认该服务是否属于算法推荐、深度合成或生成式人工智能服务相关规定所涵盖的网络信息服务，以及其生成或传播哪些内容类型（文本、图片、音频、视频、虚拟场景）。记录适用的角色——生成合成服务提供者、内容传播平台、应用程序分发平台——并形成书面结论。
-            - name: guidance
-              prose: The measures apply from 1 September 2025 together with GB 45438-2025. Re-check when new content types or distribution channels are added.
-
-    - id: cn-lbl-provider
-      title: Generation service providers
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 以文字提示形式（包含“人工智能”或“AI”要素以及“生成”和/或“合成”要素）或含“AI”的角标形式标识生成文本，置于文本开头、末尾或中间适当位置，字体和颜色清晰可辨。
+        - name: guidance
+          prose: 'Evidence: screenshots per channel (chat, document export, API response if shown to users). Check
+            that the notice is not removed by your own formatting or copy functions.'
+      - id: cn-lbl-explicit-image
+        title: Explicit label for images
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §5.2
+        parts:
+        - name: statement
+          prose: Add a text notice containing an AI element ("AI" or "artificial intelligence") and a generation
+            element ("generated" and/or "synthesised") at an edge or corner of the image. The text must be clearly
+            readable, and its height must be at least 5 % of the image's shortest side.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 在图片的边或角添加文字提示（包含“人工智能”或“AI”要素以及“生成”和/或“合成”要素），文字清晰可辨，文字高度不低于图片最短边长度的5%。
+        - name: guidance
+          prose: 'Evidence: sample images at the smallest and largest output sizes with the measured text height.
+            Check crops, thumbnails and resized variants.'
+      - id: cn-lbl-explicit-audio
+        title: Explicit label for audio
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §5.3
+        parts:
+        - name: statement
+          prose: Label generated audio with a spoken notice containing an AI element ("AI" or "artificial intelligence")
+            and a generation element ("generated" and/or "synthesised"), or with the audio rhythm short-long-short-short
+            (Morse code for "AI"). Place it at the beginning, at the end or at a suitable point in the middle; in
+            frequent interactions such as voice assistants, beginning and end refer to each round of interaction.
+            Spoken notices use a normal speaking rate; rhythm notices must be clearly audible.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 以语音提示（包含“人工智能”或“AI”要素以及“生成”和/或“合成”要素）或“短长短短”节奏提示（摩尔斯码“AI”）标识生成音频，置于开头、末尾或中间适当位置；在智能助手等高频交互场景中，开头和末尾指每轮交互的开始和结束。语音提示采用正常语速，节奏提示清晰可辨。
+        - name: guidance
+          prose: 'Evidence: audio samples per voice and channel; for assistants, a recording of a full interaction
+            round.'
+      - id: cn-lbl-explicit-video
+        title: Explicit label for video
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §5.4
+        parts:
+        - name: statement
+          prose: Show a text notice containing an AI element ("AI" or "artificial intelligence") and a generation
+            element ("generated" and/or "synthesised") on the opening frame of the video, at an edge or corner,
+            clearly readable, with a text height of at least 5 % of the frame's shortest side and visible for at
+            least 2 seconds at normal playback speed. Additional notices at the end or in the middle are optional.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 在视频起始画面的边或角显示文字提示（包含“人工智能”或“AI”要素以及“生成”和/或“合成”要素），文字清晰可辨，高度不低于画面最短边长度的5%，正常播放时持续时间不少于2秒；可在结尾或中间另行添加。
+        - name: guidance
+          prose: 'Evidence: first-frame screenshots with measured text height and a timing check of the display
+            duration.'
+      - id: cn-lbl-explicit-scene
+        title: Explicit label for virtual scenes
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §5.5
+        parts:
+        - name: statement
+          prose: Show a text notice containing an AI element ("AI" or "artificial intelligence") and a generation
+            element ("generated" and/or "synthesised") on the opening view of a generated virtual scene, at an edge
+            or corner, clearly readable, with a text height of at least 5 % of the view's shortest side. Further
+            notices during continuous service are optional.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 在虚拟场景起始画面的边或角显示文字提示（包含“人工智能”或“AI”要素以及“生成”和/或“合成”要素），文字清晰可辨，高度不低于画面最短边长度的5%；持续服务过程中可另行添加。
+        - name: guidance
+          prose: 'Evidence: screenshots of the opening view on the smallest supported display.'
+      - id: cn-lbl-explicit-interface
+        title: Explicit label in interaction interfaces
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §5.6
+        parts:
+        - name: statement
+          prose: In interfaces where users interact with generated content (for example chat windows), display a
+            text notice containing an AI element ("AI" or "artificial intelligence") and a generation element ("generated"
+            and/or "synthesised") continuously - next to the content or at the top, bottom or in the background
+            of the interface - in a clearly readable font and colour.
+        - name: statement
+          class: zh-Hans
+          props:
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 在用户与生成内容交互的界面（如对话窗口）中持续显示文字提示（包含“人工智能”或“AI”要素以及“生成”和/或“合成”要素），可置于内容附近或界面顶部、底部、背景等位置，字体和颜色清晰可辨。
+        - name: guidance
+          prose: 'Evidence: screenshots of every interface (web, app, embedded widget). Related: EU AI Act Art.
+            50(1) information duty.'
+    - id: cn-lbl-implicit
+      title: Add implicit labels in file metadata
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: generation-service-provider
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: labelling
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 5; Deep Synthesis Provisions Art. 16; GB 45438-2025
+      links:
+      - href: eu-ai-act.oscal.yaml#eu-aia-art50-2
+        rel: related
+      parts:
+      - name: statement
+        prose: Write an implicit label into the metadata of every generated or synthesised file. It states that
+          the content is AI-generated and contains the service provider's name or code and a content identifier.
+          Digital watermarks or other implicit labels inside the content are encouraged in addition.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 在每个生成合成内容文件的元数据中添加隐式标识，标明内容属于人工智能生成合成，并包含服务提供者名称或编码以及内容编号。鼓励另外以数字水印等形式在内容中添加隐式标识。
+      - name: guidance
+        prose: The metadata elements and format are the nested requirement cn-lbl-implicit-metadata (GB 45438-2025
+          §6.1, Annex E); platform codes follow the TC260 practice guide on service provider codes. Test that labels
+          survive your own export and conversion paths.
       controls:
-        - id: cn-lbl-explicit
-          title: Add explicit labels to generated content
+      - id: cn-lbl-implicit-metadata
+        title: 'Implicit label: metadata elements and format'
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §6.1, Annex E
+        - name: signoff-required
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'true'
+        parts:
+        - name: statement
+          prose: 'Write exactly one implicit label into the file metadata, in an extension field whose name or keyword
+            contains "AIGC". The label carries five elements: the generation attribute (Label: 1 = AI-generated,
+            2 = possibly AI-generated, 3 = suspected AI-generated), the name or code of the generation provider
+            (ContentProducer), a unique content number assigned by it (ProduceID), the name or code of the dissemination
+            provider (ContentPropagator) and a unique dissemination number (PropagateID). When the generation provider
+            writes the label first, the dissemination fields carry the same values as the producer fields. The reserved
+            fields ReservedCode1 and ReservedCode2 may hold the providers'' own integrity data.'
+        - name: statement
+          class: zh-Hans
           props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: generation-service-provider }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: labelling }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 4; Deep Synthesis Provisions Art. 17(1); GB 45438-2025" }
-          links:
-            - { href: "eu-ai-act-basic.oscal.yaml#eu-aia-art50-marking", rel: related }
-          parts:
-            - name: statement
-              prose: Where the service falls under the cases that require prominent labelling, add explicit labels that users can clearly perceive - text notices for text, spoken or audible cues for audio, visible markers for images, video and virtual scenes, or notices in the interaction interface. Keep the explicit label in content that users download, copy or export.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 对于需要显著标识的情形，添加用户可明显感知的显式标识——文本采用文字提示，音频采用语音或声音提示，图片、视频和虚拟场景采用可见标识，或在交互界面中提示。用户下载、复制或导出生成合成内容时，应保留显式标识。
-            - name: guidance
-              prose: GB 45438-2025 sets the concrete forms, positions and sizes of explicit labels per content type. Check every output channel (web, app, API, export) and keep screenshots as evidence.
-        - id: cn-lbl-implicit
-          title: Add implicit labels in file metadata
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 在文件元数据中写入且仅写入一份隐式标识，扩展字段的名称或关键字包含“AIGC”。标识包含五个要素：生成合成标签（Label：1 属于、2 可能、3 疑似人工智能生成合成）、生成合成服务提供者名称或编码（ContentProducer）、其分配的唯一内容制作编号（ProduceID）、内容传播服务提供者名称或编码（ContentPropagator）及唯一内容传播编号（PropagateID）。生成合成服务提供者首次写入时，传播要素与生成要素一致。预留字段
+            ReservedCode1、ReservedCode2 可用于提供者自身的完整性保护信息。
+        - name: guidance
+          prose: 'Field names are given for interoperability; check the official text for value rules and character
+            set. File-format specific placement follows the TC260 practice guides (for images: HEIF/HEIC, JPEG,
+            PNG, TIFF, WebP, GIF). Evidence: metadata dumps of sample files per format and a test that your own
+            export and conversion keep the label. A checker can deliver this as openstatera-evidence.'
+      - id: cn-lbl-implicit-watermark
+        title: Implicit label inside the content (optional)
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: generation-service-provider
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: GB 45438-2025 §6.2
+        parts:
+        - name: statement
+          prose: Implicit labels inside the content, such as digital watermarks, are permitted in addition to the
+            metadata label but not required by the standard.
+        - name: statement
+          class: zh-Hans
           props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: generation-service-provider }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: labelling }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 5; Deep Synthesis Provisions Art. 16; GB 45438-2025" }
-          links:
-            - { href: "eu-ai-act-basic.oscal.yaml#eu-aia-art50-marking", rel: related }
-          parts:
-            - name: statement
-              prose: Write an implicit label into the metadata of every generated or synthesised file. It states that the content is AI-generated and contains the service provider's name or code and a content identifier. Digital watermarks or other implicit labels inside the content are encouraged in addition.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 在每个生成合成内容文件的元数据中添加隐式标识，标明内容属于人工智能生成合成，并包含服务提供者名称或编码以及内容编号。鼓励另外以数字水印等形式在内容中添加隐式标识。
-            - name: guidance
-              prose: Metadata fields and formats follow GB 45438-2025; platform codes follow the TC260 practice guide on service provider codes. Test that labels survive your own export and conversion paths.
-        - id: cn-lbl-user-agreement
-          title: Explain labelling in the user agreement
-          props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: generation-service-provider }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: transparency }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 8" }
-          parts:
-            - name: statement
-              prose: State in the user service agreement how and in which form generated content is labelled, and prompt users to read and understand the labelling rules.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 在用户服务协议中说明生成合成内容标识的方法和样式等内容，并提示用户认真阅读和理解相关标识管理要求。
-        - id: cn-lbl-unlabelled-request
-          title: Provide unlabelled content only under agreed terms and keep logs
-          props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: generation-service-provider }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: record-keeping }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 9" }
-            - { name: signoff-required, ns: https://openstatera.org/ns/oscal/1.0, value: "true" }
-          parts:
-            - name: statement
-              prose: If a user asks for content without an explicit label, provide it only after the user agreement has made the user's own labelling duties and responsibility clear, and keep logs about who received such content for at least six months.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 用户申请提供不含显式标识的生成合成内容的，应先通过用户协议明确用户的标识义务和使用责任，再行提供，并依法留存提供对象信息等相关日志不少于六个月。
-            - name: guidance
-              prose: The implicit label stays in place in this case. In OpenStatera, route such requests through the approval queue so each one is decided and logged.
-        - id: cn-lbl-filing
-          title: Include labelling material in filings and assessments
-          props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: generation-service-provider }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: content-platform }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: filing }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 11, Art. 12" }
-            - { name: signoff-required, ns: https://openstatera.org/ns/oscal/1.0, value: "true" }
-          parts:
-            - name: statement
-              prose: When completing algorithm filing, security assessment or similar procedures, submit the material on how content is labelled, and share labelling information where required to help prevent and combat illegal activity. Also follow other applicable laws, regulations and mandatory national standards.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 在履行算法备案、安全评估等手续时，按要求提交生成合成内容标识相关材料，并依法共享标识信息，协助预防和打击违法犯罪活动；同时遵守其他相关法律、行政法规和强制性国家标准。
-
-    - id: cn-lbl-platform
-      title: Content distribution platforms
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 准许以数字水印等形式在内容中添加隐式标识，作为元数据隐式标识的补充，但标准不作强制要求。
+        - name: guidance
+          prose: 'Voluntary. Useful where metadata is often stripped (screenshots, re-encoding). Related: EU AI
+            Act Art. 50(2), which asks for robust machine-readable marking.'
+    - id: cn-lbl-user-agreement
+      title: Explain labelling in the user agreement
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: generation-service-provider
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: transparency
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 8
+      parts:
+      - name: statement
+        prose: State in the user service agreement how and in which form generated content is labelled, and prompt
+          users to read and understand the labelling rules.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 在用户服务协议中说明生成合成内容标识的方法和样式等内容，并提示用户认真阅读和理解相关标识管理要求。
+    - id: cn-lbl-unlabelled-request
+      title: Provide unlabelled content only under agreed terms and keep logs
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: generation-service-provider
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: record-keeping
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 9
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: If a user asks for content without an explicit label, provide it only after the user agreement has
+          made the user's own labelling duties and responsibility clear, and keep logs about who received such content
+          for at least six months.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 用户申请提供不含显式标识的生成合成内容的，应先通过用户协议明确用户的标识义务和使用责任，再行提供，并依法留存提供对象信息等相关日志不少于六个月。
+      - name: guidance
+        prose: The implicit label stays in place in this case. In OpenStatera, route such requests through the approval
+          queue so each one is decided and logged.
+    - id: cn-lbl-filing
+      title: Include labelling material in filings and assessments
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: generation-service-provider
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: content-platform
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: filing
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 11, Art. 12
+      - name: signoff-required
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: 'true'
+      parts:
+      - name: statement
+        prose: When completing algorithm filing, security assessment or similar procedures, submit the material
+          on how content is labelled, and share labelling information where required to help prevent and combat
+          illegal activity. Also follow other applicable laws, regulations and mandatory national standards.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 在履行算法备案、安全评估等手续时，按要求提交生成合成内容标识相关材料，并依法共享标识信息，协助预防和打击违法犯罪活动；同时遵守其他相关法律、行政法规和强制性国家标准。
+  - id: cn-lbl-platform
+    title: Content distribution platforms
+    controls:
+    - id: cn-lbl-platform-verify
+      title: Verify labels and add notices when distributing content
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: content-platform
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: labelling
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 6; GB 45438-2025
+      parts:
+      - name: statement
+        prose: Check the metadata of published content for implicit labels. Add a prominent notice next to the content
+          when the metadata confirms it is AI-generated, when the user declares it as AI-generated, or when the
+          platform detects traces of generation and the content is suspected to be AI-generated - marking it accordingly
+          as AI-generated, possibly AI-generated or suspected. Add the platform's own information to the metadata,
+          and offer users a function to declare AI-generated content.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 核验所发布内容的文件元数据中是否含有隐式标识。元数据表明为生成合成内容、用户声明为生成合成内容，或平台检测到生成合成痕迹而疑似生成合成内容的，应在发布内容周边添加显著的提示标识，并相应标明属于、可能属于或疑似生成合成内容。在元数据中添加平台自身信息，并向用户提供声明生成合成内容的功能。
+      - name: guidance
+        prose: Keep evidence of the detection logic, the three notice variants and the declaration function. Record
+          platform name or code and content identifier as required by GB 45438-2025.
       controls:
-        - id: cn-lbl-platform-verify
-          title: Verify labels and add notices when distributing content
+      - id: cn-lbl-platform-metadata
+        title: 'Platforms: read and extend the metadata label'
+        props:
+        - name: jurisdiction
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: CN
+        - name: legal-role
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: content-platform
+        - name: obligation-type
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: labelling
+        - name: in-force-from
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: '2025-09-01'
+        - name: source-ref
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: Labelling Measures Art. 6; GB 45438-2025 Annex E
+        - name: signoff-required
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: 'true'
+        parts:
+        - name: statement
+          prose: Read the AIGC metadata label of content before publishing it and use its generation attribute for
+            the notice shown to users (1 = AI-generated, 2 = possibly AI-generated, 3 = suspected AI-generated).
+            When the platform records its own information in the label, fill the dissemination fields with its own
+            name or code (ContentPropagator) and a unique dissemination number (PropagateID), keep a single metadata
+            label in the file, and do not alter the producer fields.
+        - name: statement
+          class: zh-Hans
           props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: content-platform }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: labelling }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 6; GB 45438-2025" }
-          links:
-            - { href: "eu-ai-act-basic.oscal.yaml#eu-aia-art50", rel: related }
-          parts:
-            - name: statement
-              prose: Check the metadata of published content for implicit labels. Add a prominent notice next to the content when the metadata confirms it is AI-generated, when the user declares it as AI-generated, or when the platform detects traces of generation and the content is suspected to be AI-generated - marking it accordingly as AI-generated, possibly AI-generated or suspected. Add the platform's own information to the metadata, and offer users a function to declare AI-generated content.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 核验所发布内容的文件元数据中是否含有隐式标识。元数据表明为生成合成内容、用户声明为生成合成内容，或平台检测到生成合成痕迹而疑似生成合成内容的，应在发布内容周边添加显著的提示标识，并相应标明属于、可能属于或疑似生成合成内容。在元数据中添加平台自身信息，并向用户提供声明生成合成内容的功能。
-            - name: guidance
-              prose: Keep evidence of the detection logic, the three notice variants and the declaration function. Record platform name or code and content identifier as required by GB 45438-2025.
-
-    - id: cn-lbl-appstore
-      title: App distribution platforms
-      controls:
-        - id: cn-lbl-app-review
-          title: Check labelling when listing apps
-          props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: app-distribution-platform }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: assessment }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 7" }
-          parts:
-            - name: statement
-              prose: When reviewing apps for listing or launch, ask app providers whether they offer AI generation or synthesis services, and if so verify their material on how content is labelled.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 在应用程序上架或上线审核时，要求应用程序服务提供者说明是否提供人工智能生成合成服务；提供的，应核验其生成合成内容标识相关材料。
-
-    - id: cn-lbl-users
-      title: Users and everyone
-      controls:
-        - id: cn-lbl-user-declare
-          title: Declare and label AI content when publishing
-          props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: user }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: labelling }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 10(1)" }
-          parts:
-            - name: statement
-              prose: When publishing AI-generated content through an online content service, declare it actively and use the labelling function the platform provides.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 通过网络信息内容传播服务发布生成合成内容时，应主动声明，并使用平台提供的标识功能进行标识。
-            - name: guidance
-              prose: For organisations this applies to their own publications, for example AI-generated images or texts posted by staff or by agents. In OpenStatera, agents that publish content should declare it as part of the tool call.
-        - id: cn-lbl-no-tampering
-          title: Do not remove or falsify labels
-          props:
-            - { name: jurisdiction, ns: https://openstatera.org/ns/oscal/1.0, value: CN }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: generation-service-provider }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: content-platform }
-            - { name: legal-role, ns: https://openstatera.org/ns/oscal/1.0, value: user }
-            - { name: obligation-type, ns: https://openstatera.org/ns/oscal/1.0, value: prohibition }
-            - { name: in-force-from, ns: https://openstatera.org/ns/oscal/1.0, value: "2025-09-01" }
-            - { name: source-ref, ns: https://openstatera.org/ns/oscal/1.0, value: "Labelling Measures Art. 10(2)" }
-          parts:
-            - name: statement
-              prose: Do not maliciously delete, alter, forge or conceal labels, do not provide tools or services that help others do so, and do not use improper labelling to harm the rights of others.
-            - name: statement
-              class: zh-Hans
-              props:
-                - { name: translation-of, ns: https://openstatera.org/ns/oscal/1.0, value: en }
-              prose: 不得恶意删除、篡改、伪造、隐匿生成合成内容标识，不得为他人实施上述行为提供工具或者服务，不得通过不正当标识手段损害他人合法权益。
-            - name: guidance
-              prose: Check internal tools (image editors, converters, agent workflows) for steps that strip metadata, and document how labels are preserved.
+          - name: translation-of
+            ns: https://openstatera.org/ns/oscal/1.0
+            value: en
+          prose: 发布内容前读取AIGC元数据隐式标识，并依据生成合成标签向用户展示相应提示（1 属于、2 可能、3 疑似人工智能生成合成）。平台在标识中写入自身信息时，在传播要素中填写自身名称或编码（ContentPropagator）及唯一传播编号（PropagateID），文件中仅保留一份元数据隐式标识，不得改动生成要素。
+        - name: guidance
+          prose: 'How the three notice variants map to the Label values and when the platform must write its own
+            information should be confirmed in the native-speaker legal review. Evidence: detection logic, test
+            files for all three cases, metadata before and after publishing.'
+  - id: cn-lbl-appstore
+    title: App distribution platforms
+    controls:
+    - id: cn-lbl-app-review
+      title: Check labelling when listing apps
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: app-distribution-platform
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: assessment
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 7
+      parts:
+      - name: statement
+        prose: When reviewing apps for listing or launch, ask app providers whether they offer AI generation or
+          synthesis services, and if so verify their material on how content is labelled.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 在应用程序上架或上线审核时，要求应用程序服务提供者说明是否提供人工智能生成合成服务；提供的，应核验其生成合成内容标识相关材料。
+  - id: cn-lbl-users
+    title: Users and everyone
+    controls:
+    - id: cn-lbl-user-declare
+      title: Declare and label AI content when publishing
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: user
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: labelling
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 10(1)
+      parts:
+      - name: statement
+        prose: When publishing AI-generated content through an online content service, declare it actively and use
+          the labelling function the platform provides.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 通过网络信息内容传播服务发布生成合成内容时，应主动声明，并使用平台提供的标识功能进行标识。
+      - name: guidance
+        prose: For organisations this applies to their own publications, for example AI-generated images or texts
+          posted by staff or by agents. In OpenStatera, agents that publish content should declare it as part of
+          the tool call.
+    - id: cn-lbl-no-tampering
+      title: Do not remove or falsify labels
+      props:
+      - name: jurisdiction
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: CN
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: generation-service-provider
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: content-platform
+      - name: legal-role
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: user
+      - name: obligation-type
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: prohibition
+      - name: in-force-from
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: '2025-09-01'
+      - name: source-ref
+        ns: https://openstatera.org/ns/oscal/1.0
+        value: Labelling Measures Art. 10(2)
+      parts:
+      - name: statement
+        prose: Do not maliciously delete, alter, forge or conceal labels, do not provide tools or services that
+          help others do so, and do not use improper labelling to harm the rights of others.
+      - name: statement
+        class: zh-Hans
+        props:
+        - name: translation-of
+          ns: https://openstatera.org/ns/oscal/1.0
+          value: en
+        prose: 不得恶意删除、篡改、伪造、隐匿生成合成内容标识，不得为他人实施上述行为提供工具或者服务，不得通过不正当标识手段损害他人合法权益。
+      - name: guidance
+        prose: Check internal tools (image editors, converters, agent workflows) for steps that strip metadata,
+          and document how labels are preserved.
