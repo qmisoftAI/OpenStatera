@@ -4,12 +4,12 @@
   "title": "OpenStatera",
   "description": "EU AI Act and China AI-labelling rules as open data for AI agents. Offline, with sources.",
   "repository": { "url": "https://github.com/qmisoftAI/OpenStatera", "source": "github" },
-  "version": "0.4.0",
+  "version": "0.4.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "openstatera",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }

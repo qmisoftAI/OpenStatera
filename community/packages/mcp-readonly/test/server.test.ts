@@ -37,3 +37,16 @@ test("China labelling pack is loaded and bilingual", () => {
   assert.match(c.statement, /metadata/);
   assert.match(c.translations["zh-Hans"], /元数据/);
 });
+test("every tool and parameter is described", () => {
+  const list: any = s.handle({ jsonrpc: "2.0", id: 3, method: "tools/list" });
+  for (const t of list.result.tools) {
+    assert.equal(t.annotations.readOnlyHint, true);
+    for (const p of Object.values<any>(t.inputSchema.properties)) assert.ok(p.description);
+  }
+});
+test("misspelled filters are refused instead of ignored", () => {
+  assert.match(call("find_controls", { role: "deployer" }).result.content[0].text, /unknown argument 'role'.*legalRole/);
+  assert.match(call("find_controls", { jurisdiction: "Europe" }).result.content[0].text, /use one of: EU/);
+  assert.equal(call("find_controls", { limit: 0 }).result.isError, true);
+  assert.equal(call("find_controls", { limit: 3 }).result.structuredContent.result.length, 3);
+});

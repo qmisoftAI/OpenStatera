@@ -1,7 +1,7 @@
 {
   "name": "openstatera-workspace",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "OpenStatera – Open Governance Architecture for AI (EU AI Act + Asian requirements), on CISO Assistant",
   "license": "Apache-2.0",
   "type": "module",

@@ -5,6 +5,12 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ## [Unreleased]
 
+## [0.4.1] – 2026-12-30
+
+### Changed
+- MCP server: all tools and parameters are described for agents, with the allowed values and a read-only marker.
+- MCP server: unknown arguments and values return an error that lists the valid ones. Before, they were ignored or returned nothing.
+
 ## [0.4.0] – 2026-12-30
 
 ### Added
@@ -52,7 +58,8 @@ Licences: Apache-2.0 (code, schemas), CC BY-SA 4.0 (packs), CC BY 4.0 (docs, spe
 
 Contact: contact@openstatera.org – security reports: see [SECURITY.md](SECURITY.md).
 
-[Unreleased]: https://github.com/qmisoftAI/OpenStatera/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/qmisoftAI/OpenStatera/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.4.1
 [0.4.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.4.0
 [0.3.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.3.0
 [0.2.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.2.0
