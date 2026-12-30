@@ -9,6 +9,7 @@ logs each decision. It includes the EU AI Act and China's AI-labelling rules as 
 runs on your own premises.
 
 [![test](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml/badge.svg)](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml)
+[![OpenStatera MCP server](https://glama.ai/mcp/servers/qmisoftAI/OpenStatera/badges/score.svg)](https://glama.ai/mcp/servers/qmisoftAI/OpenStatera)
 
 ![Terminal demo: an agent's tool calls are held for a human, allowed or denied, and a manipulated log is detected](docs/assets/demo.gif)
 
