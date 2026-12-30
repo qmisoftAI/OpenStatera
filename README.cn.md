@@ -2,25 +2,44 @@
 
 [English](README.md) | 中文
 
-**面向AI治理的开放架构 —— 覆盖欧盟与亚洲，本地部署，自主可控的运行环境，只使用本地AI模型。**
+**掌控您的 AI 智能体可以做什么。**
 
-MCP（模型上下文协议）和 A2A 定义了AI智能体*如何*通信。OpenStatera 帮助回答它们*是否可以*这样做——依据欧盟《人工智能法》（EU AI Act）以及亚洲相关规定（例如中国关于AI生成合成内容标识的要求 GB 45438-2025）——并为每一项决定保留可审计的记录。
+OpenStatera 检查经由其网关发出的每一次 MCP 工具调用，在需要时请人工决定，并记录每一项决定。
+它以开放数据的形式包含欧盟《人工智能法》和中国的 AI 生成内容标识规则，并在您自己的环境中运行。
 
-本项目以 [CISO Assistant](https://github.com/intuitem/ciso-assistant-community)（intuitem 开发的开源 GRC 平台，AGPL-3.0）作为**独立、未经修改**的核心，并在其之上增加：
+[![test](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml/badge.svg)](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml)
 
-- **基于 OSCAL 的AI治理扩展**（自有命名空间，不另造基础格式），
-- **转换器**：OSCAL → CISO Assistant 库格式，
-- **只读 MCP 服务器**：智能体可按法域、法律角色和义务类型查询要求，
-- 开放的**欧盟《人工智能法》内容包（含数字综合法案修订）**（55 项要求，包括高风险、进口商、分销商、部署者和通用人工智能义务、真实环境测试及新日期）——见 [docs/pack-eu-ai-act.cn.md](docs/pack-eu-ai-act.cn.md)——另有小型基础包作为入门，
-- 开放的**中国标识内容包**（《人工智能生成合成内容标识办法》、GB 45438-2025），25 项要求，含各内容类型的技术标识要求及 TC260 文件格式实践指南，中英双语，草案——见 [docs/pack-cn-labelling.cn.md](docs/pack-cn-labelling.cn.md)，
-- **治理 Hub 与 MCP 代理**：智能体和 MCP 服务器的 AI 清单、管理者授予的带有效期权限、人工审批、委托、对每次智能体工具调用的强制执行、哈希链审计日志，
-- **内容包管理器**：校验已签名的规则包并导入，
-- **证据导入**：将任何测试工具的结果作为 OSCAL 评估结果导入清单（首个适配器：AI Verify Moonshot）——见 [docs/evidence-import.cn.md](docs/evidence-import.cn.md)，
-- 开放的**智能体集成标准**（中英文），附 JSON 模式和参考客户端。
+![终端演示：智能体的工具调用被转交人工、允许或拒绝，被篡改的日志会被发现](docs/assets/demo.gif)
 
-全部以 **Apache-2.0** 开源——没有企业版，没有收费核心。
+## 立即试用
+需要 Node.js 22 或更高版本。演示使用模拟智能体，任何数据都不会离开您的计算机。
 
-状态：**v0.1，早期版本。** 本项目内容不构成法律意见。
+```bash
+npx openstatera demo                # 查看调用如何被允许、转交人工或拒绝
+npx openstatera rules labelling     # 搜索规则；加上 EU 或 CN 可缩小范围
+```
+
+让您自己的智能体查询规则（适用于任何 MCP 客户端）：
+
+```json
+{ "mcpServers": { "openstatera": { "command": "npx", "args": ["-y", "openstatera", "mcp"] } } }
+```
+
+然后可以问它：*“在欧盟和中国，AI 生成的图片分别有哪些标识义务？”*
+
+要让真实的智能体通过网关运行，请参阅[智能体集成标准](docs/agent-integration.cn.md)。
+
+## 主要内容
+- **智能体网关**：带有效期的权限、对不可撤销操作的人工审批、紧急停止，以及哈希链审计日志。
+- **[欧盟《人工智能法》规则](docs/pack-eu-ai-act.cn.md)**：55 项要求，附来源，并包含数字综合法案修订后的新日期。
+- **[中国标识规则](docs/pack-cn-labelling.cn.md)**：25 项要求（GB 45438-2025），中英双语，并与欧盟规则相互关联。
+- **[测试证据](docs/evidence-import.cn.md)**：导入 AI Verify Moonshot 等测试工具的结果。
+- **开放格式**：规则采用 [OSCAL](docs/oscal-profile.cn.md)，可转换为
+  [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) 格式；后者始终是独立、未经修改的程序。
+
+全部以 **Apache-2.0** 开源（规则包：CC BY-SA 4.0）——没有企业版，没有收费核心。
+
+状态：**早期预览版**，见[更新日志](CHANGELOG.md)。规则包的法律审查尚未完成。本项目内容不构成法律意见。
 
 ## 为什么有这个项目
 AI 规则的增加速度已经超过了团队的跟进能力。欧盟《人工智能法》、中国的标识规定、韩国《人工智能基本法》、越南《人工智能法》——每一部都有自己的条文、期限和角色，而同一项义务往往以不同的措辞出现在多个地方。
@@ -41,15 +60,14 @@ OpenStatera 就是为改变这一点而存在：
 
 对内容包的贡献只需签署（`Signed-off-by:`）；详见 `CONTRIBUTING.md`。
 
-## 快速开始
+## 参与开发
 ```bash
 npm ci                       # 从自建 npm 镜像安装，见 .npmrc
 npm test                     # 构建并运行全部测试
+npm run demo                 # 从本地工作副本运行演示
 npm run check:headers && npm run check:boundaries
-# 通过 MCP（stdio）查询免费的欧盟《人工智能法》基础包
-OPENSTATERA_CATALOG_DIR=community/packs node community/packages/mcp-readonly/dist/src/main.js
 # 将目录转换为 CISO Assistant 库格式
-node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basic.oscal.yaml eu-ai-act-basic.library.yaml eu-ai-act-basic
+node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act.oscal.yaml eu-ai-act.library.yaml eu-ai-act
 ```
 
 ## 许可证
@@ -69,6 +87,7 @@ node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basi
 OpenStatera/
 ├── LICENSE, LICENSING.md, NOTICE, CONTRIBUTING.md, SECURITY.md, AGENTS.md
 ├── community/                   全部代码（Apache-2.0）和开放内容包（CC BY-SA 4.0）
+│   ├── packages/cli             `openstatera` 命令：demo、rules、mcp
 │   ├── packages/oscal-profile   命名空间定义 + 校验器
 │   ├── packages/converter       OSCAL → CISO Assistant 库 YAML（命令：openstatera-convert）
 │   ├── packages/l0-adapter      CISO Assistant 的 REST 客户端（仅 https，主机白名单）

@@ -1,0 +1,15 @@
+{
+  "name": "openstatera",
+  "version": "0.4.0",
+  "type": "module",
+  "description": "Control what AI agents may do: MCP tool-call approvals, audit log, and open EU AI Act and China AI-labelling rules. Runs offline.",
+  "license": "Apache-2.0",
+  "bin": {
+    "openstatera": "dist/src/main.js"
+  },
+  "dependencies": {
+    "@openstatera/gateway": "0.4.0",
+    "@openstatera/mcp-readonly": "0.4.0",
+    "@openstatera/oscal-profile": "0.4.0"
+  }
+}

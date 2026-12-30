@@ -117,7 +117,7 @@ export class HubProxy {
     const reply = (result: unknown) => ({ jsonrpc: "2.0", id: msg.id ?? null, result });
     switch (msg.method) {
       case "initialize": return reply({ protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "openstatera-hub-proxy", version: "0.1.0" },
+        serverInfo: { name: "openstatera-hub-proxy", version: "0.4.0" },
         instructions: `You act as agent '${this.agent}'. Every tool call is decided by the OpenStatera governance hub and audited. ` +
           `Calls outside your granted scope or irreversible actions are queued for approval and NOT executed until approved. ` +
           `Add a short "_reason" argument to say why you need a call.` });
