@@ -8,6 +8,7 @@ OpenStatera 检查经由其网关发出的每一次 MCP 工具调用，在需要
 它以开放数据的形式包含欧盟《人工智能法》和中国的 AI 生成内容标识规则，并在您自己的环境中运行。
 
 [![test](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml/badge.svg)](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml)
+[![OpenStatera MCP server](https://glama.ai/mcp/servers/qmisoftAI/OpenStatera/badges/score.svg)](https://glama.ai/mcp/servers/qmisoftAI/OpenStatera)
 
 ![终端演示：智能体的工具调用被转交人工、允许或拒绝，被篡改的日志会被发现](docs/assets/demo.gif)
 

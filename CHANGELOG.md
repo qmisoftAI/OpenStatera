@@ -5,6 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ## [Unreleased]
 
+## [0.4.0] – 2026-12-30
+
 ### Added
 - npm package `openstatera` with the rule packs included: `npx openstatera demo`, `rules` and `mcp`. Built with `npm run package`.
 - `server.json` for the MCP Registry and a GitHub Actions workflow that runs the tests and checks.
@@ -50,7 +52,8 @@ Licences: Apache-2.0 (code, schemas), CC BY-SA 4.0 (packs), CC BY 4.0 (docs, spe
 
 Contact: contact@openstatera.org – security reports: see [SECURITY.md](SECURITY.md).
 
-[Unreleased]: https://github.com/qmisoftAI/OpenStatera/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/qmisoftAI/OpenStatera/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.4.0
 [0.3.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.3.0
 [0.2.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.2.0
 [0.1.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.1.0
