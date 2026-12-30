@@ -2,29 +2,46 @@
 
 English | [中文](README.cn.md)
 
-**Open Governance Architecture for AI – EU and Asia, on-premises, sovereign runtime, local AI only.**
+**Control what your AI agents are allowed to do.**
 
-MCP and A2A define *how* AI agents communicate. OpenStatera helps answer *whether they
-may* – under the EU AI Act and Asian rules such as China's labelling requirements for
-AI-generated content (GB 45438-2025) – and keeps an auditable record of every decision.
+OpenStatera checks every MCP tool call sent through its gateway, asks a human when needed and
+logs each decision. It includes the EU AI Act and China's AI-labelling rules as open data, and
+runs on your own premises.
 
-It builds on [CISO Assistant](https://github.com/intuitem/ciso-assistant-community)
-(open-source GRC platform by intuitem, AGPL-3.0) as a **separate, unmodified** core and adds:
+[![test](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml/badge.svg)](https://github.com/qmisoftAI/OpenStatera/actions/workflows/test.yml)
 
-- an **AI-governance profile of OSCAL** (own namespace, no new base format),
-- a **converter** OSCAL → CISO Assistant library format,
-- a **read-only MCP server** so agents can query requirements by jurisdiction, role and obligation,
-- an open **EU AI Act pack with the Digital Omnibus on AI** (55 requirements incl. high-risk, importer, distributor, deployer and GPAI duties, real-world testing and the new dates) – see [docs/pack-eu-ai-act.md](docs/pack-eu-ai-act.md) – plus a small basic pack as starter,
-- an open **China labelling pack** (Measures for Labelling AI-Generated Content, GB 45438-2025), 25 requirements incl. the technical label formats per content type and the TC260 file-format guides, English and Chinese, draft – see [docs/pack-cn-labelling.md](docs/pack-cn-labelling.md),
-- a **governance hub and MCP proxy**: AI inventory of agents and MCP servers, manager grants with
-  expiry, human approvals, delegation, enforcement of every agent tool call, hash-chained audit log,
-- a **pack manager** that verifies signed rule packs and imports them,
-- an **evidence import** that brings results of any testing tool (first adapter: AI Verify Moonshot) into the inventory as OSCAL Assessment Results – see [docs/evidence-import.md](docs/evidence-import.md),
-- an open **agent integration standard** (English and Chinese) with JSON schemas and a reference client.
+![Terminal demo: an agent's tool calls are held for a human, allowed or denied, and a manipulated log is detected](docs/assets/demo.gif)
 
-Everything is open source under **Apache-2.0** – no enterprise edition, no paid core.
+## Try it
+You need Node.js 22 or newer. The demo uses a simulated agent and nothing leaves your machine.
 
-Status: **v0.1, early stage.** Not legal advice.
+```bash
+npx openstatera demo                # watch calls being allowed, held for a human or denied
+npx openstatera rules labelling     # search the rules; add EU or CN to narrow it down
+```
+
+Let your own agent look up the rules, in any MCP client:
+
+```json
+{ "mcpServers": { "openstatera": { "command": "npx", "args": ["-y", "openstatera", "mcp"] } } }
+```
+
+Then ask it: *"Which labelling duties apply to AI-generated images in the EU and in China?"*
+
+To put real agents behind the gateway, follow the [agent integration standard](docs/agent-integration.md).
+
+## What you get
+- **A gateway for agents**: permissions with an expiry date, human approval for anything that
+  cannot be undone, an emergency stop and a hash-chained audit log.
+- **[EU AI Act rules](docs/pack-eu-ai-act.md)**: 55 requirements with sources and the new dates from the Digital Omnibus on AI.
+- **[China labelling rules](docs/pack-cn-labelling.md)**: 25 requirements (GB 45438-2025), in English and Chinese, linked to the EU rules.
+- **[Test evidence](docs/evidence-import.md)**: import results from testing tools such as AI Verify Moonshot.
+- **Open formats**: rules are [OSCAL](docs/oscal-profile.md) and convert to
+  [CISO Assistant](https://github.com/intuitem/ciso-assistant-community), which stays a separate, unmodified program.
+
+Everything is open source under **Apache-2.0** (rule packs: CC BY-SA 4.0) – no enterprise edition, no paid core.
+
+Status: **early preview**, see the [changelog](CHANGELOG.md). Legal review of the packs is pending. Not legal advice.
 
 ## Why this project exists
 AI rules are multiplying faster than teams can follow them. The EU AI Act, China's labelling
@@ -51,15 +68,14 @@ OpenStatera exists to change that:
 
 Contributions to packs need only a sign-off (`Signed-off-by:`); see `CONTRIBUTING.md`.
 
-## Quick start
+## Work on the code
 ```bash
 npm ci                       # from your own npm mirror, see .npmrc
 npm test                     # builds and runs all tests
+npm run demo                 # the demo from your working copy
 npm run check:headers && npm run check:boundaries
-# query the free EU AI Act pack via MCP (stdio)
-OPENSTATERA_CATALOG_DIR=community/packs node community/packages/mcp-readonly/dist/src/main.js
 # convert a catalog for CISO Assistant
-node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act-basic.oscal.yaml eu-ai-act-basic.library.yaml eu-ai-act-basic
+node community/packages/converter/dist/src/cli.js community/packs/eu-ai-act.oscal.yaml eu-ai-act.library.yaml eu-ai-act
 ```
 
 ## Licences
@@ -79,6 +95,7 @@ Companies may offer services and separate commercial modules around OpenStatera;
 OpenStatera/
 ├── LICENSE, LICENSING.md, NOTICE, CONTRIBUTING.md, SECURITY.md, AGENTS.md
 ├── community/                   all code (Apache-2.0) and open packs (CC BY-SA 4.0)
+│   ├── packages/cli             the `openstatera` command: demo, rules, mcp
 │   ├── packages/oscal-profile   namespace definitions + validator
 │   ├── packages/converter       OSCAL → CISO Assistant library YAML (CLI: openstatera-convert)
 │   ├── packages/l0-adapter      REST client to CISO Assistant (https, host allowlist)

@@ -22,6 +22,9 @@
     },
     {
       "path": "community/packages/evidence-import"
+    },
+    {
+      "path": "community/packages/cli"
     }
   ]
 }

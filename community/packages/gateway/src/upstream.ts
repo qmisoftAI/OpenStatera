@@ -52,7 +52,7 @@ export class Upstream implements McpUpstream {
     createInterface({ input: this.child.stdout }).on("line", l => this.onLine(l));
     this.ready = (async () => {
       await this.call("initialize", { protocolVersion: "2025-06-18", capabilities: {},
-        clientInfo: { name: "openstatera-hub-proxy", version: "0.1.0" } });
+        clientInfo: { name: "openstatera-hub-proxy", version: "0.4.0" } });
       this.send({ jsonrpc: "2.0", method: "notifications/initialized" });
     })();
     this.ready.catch(() => { this.ready = undefined; });

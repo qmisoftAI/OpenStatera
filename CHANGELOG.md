@@ -5,6 +5,14 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ## [Unreleased]
 
+### Added
+- npm package `openstatera` with the rule packs included: `npx openstatera demo`, `rules` and `mcp`. Built with `npm run package`.
+- `server.json` for the MCP Registry and a GitHub Actions workflow that runs the tests and checks.
+
+### Changed
+- README opening (EN/ZH): what the project does, a demo and one-command setup come first.
+- All packages now share the version of the release (0.4.0).
+
 ## [0.3.0] – 2026-12-12
 
 ### Changed

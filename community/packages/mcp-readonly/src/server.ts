@@ -7,6 +7,7 @@
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { createInterface } from "node:readline";
 import { parse } from "yaml";
 import { type Catalog, type Control, allControls, ourProp, ourProps, validateCatalog } from "@openstatera/oscal-profile";
 
@@ -92,7 +93,7 @@ export class ReadOnlyGovernanceServer {
     switch (msg.method) {
       case "initialize":
         return reply({ protocolVersion: PROTOCOL_VERSION, capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: "openstatera-readonly", version: "0.1.0" },
+          serverInfo: { name: "openstatera-readonly", version: "0.4.0" },
           instructions: "Read-only access to OpenStatera governance catalogs. Results support compliance work; they are not legal advice." });
       case "ping": return reply({});
       case "tools/list": return reply({ tools: TOOLS });
@@ -108,4 +109,16 @@ export class ReadOnlyGovernanceServer {
       default: return fail(-32601, `method not found: ${msg.method}`);
     }
   }
+}
+
+/** Serve the catalogs over stdio, one JSON-RPC message per line. */
+export function serveStdio(catalogs: LoadedCatalog[]): void {
+  const server = new ReadOnlyGovernanceServer(catalogs);
+  createInterface({ input: process.stdin }).on("line", line => {
+    if (!line.trim()) return;
+    let res;
+    try { res = server.handle(JSON.parse(line)); }
+    catch { res = { jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } }; }
+    if (res) process.stdout.write(JSON.stringify(res) + "\n");
+  });
 }
