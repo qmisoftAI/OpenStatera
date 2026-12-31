@@ -7,11 +7,14 @@
  */
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { createInterface } from "node:readline";
+import { launch } from "./launch.js";
 
 /** stdio: command (+args, env, cwd). HTTP: url (+headers). Values may reference environment variables as ${NAME}. */
 export interface UpstreamDef {
   command?: string; args?: string[]; env?: Record<string, string>; cwd?: string;
   url?: string; headers?: Record<string, string>; timeoutMs?: number;
+  /** Do not pass on what the server writes to stderr. */
+  quiet?: boolean;
 }
 /** What the proxy needs from any real MCP server. */
 export interface McpUpstream { readonly id: string; tools(): Promise<UpstreamTool[]>; callTool(name: string, args: unknown): Promise<Record<string, unknown>>; stop(): void; }
@@ -26,7 +29,7 @@ export function createUpstream(id: string, d: UpstreamDef): McpUpstream {
   if (d.command) return new Upstream(id, d);
   throw new Error(`server ${id}: url or command required`);
 }
-export interface UpstreamTool { name: string; description?: string; inputSchema?: unknown; }
+export interface UpstreamTool { name: string; description?: string; inputSchema?: unknown; annotations?: { readOnlyHint?: boolean; [k: string]: unknown }; }
 type Json = Record<string, unknown>;
 
 /** stdio upstream. */
@@ -40,19 +43,18 @@ export class Upstream implements McpUpstream {
 
   start(): Promise<void> {
     if (this.ready) return this.ready;
-    const win = process.platform === "win32";
-    // Node refuses .cmd/.bat without a shell on Windows; the command comes from the manager's config only.
-    const shell = win && /\.(cmd|bat)$/i.test(this.def.command!);
     const env = Object.fromEntries(Object.entries(this.def.env ?? {}).map(([k, v]) => [k, expandEnv(v)]));
-    this.child = spawn(this.def.command!, this.def.args ?? [], { cwd: this.def.cwd, shell, windowsHide: true,
+    const run = launch(this.def.command!, this.def.args ?? []);
+    this.child = spawn(run.file, run.args, { cwd: this.def.cwd, windowsHide: true, windowsVerbatimArguments: run.verbatim,
       env: { ...process.env, ...env }, stdio: ["pipe", "pipe", "pipe"] });
-    this.child.stderr.on("data", d => process.stderr.write(`[${this.id}] ${d}`));
+    this.child.stderr.on("data", d => { if (!this.def.quiet) process.stderr.write(`[${this.id}] ${d}`); });
+    this.child.stdin.on("error", () => { /* reported by exit */ });
     this.child.on("exit", code => this.failAll(new Error(`server ${this.id} exited (${code})`)));
     this.child.on("error", e => this.failAll(new Error(`server ${this.id}: ${e.message}`)));
     createInterface({ input: this.child.stdout }).on("line", l => this.onLine(l));
     this.ready = (async () => {
       await this.call("initialize", { protocolVersion: "2025-06-18", capabilities: {},
-        clientInfo: { name: "openstatera-hub-proxy", version: "0.4.1" } });
+        clientInfo: { name: "openstatera-hub-proxy", version: "0.5.0" } });
       this.send({ jsonrpc: "2.0", method: "notifications/initialized" });
     })();
     this.ready.catch(() => { this.ready = undefined; });
@@ -61,7 +63,7 @@ export class Upstream implements McpUpstream {
 
   async tools(): Promise<UpstreamTool[]> { await this.start(); return ((await this.call("tools/list", {})) as { tools: UpstreamTool[] }).tools ?? []; }
   async callTool(name: string, args: unknown): Promise<Json> { await this.start(); return await this.call("tools/call", { name, arguments: args }) as Json; }
-  stop() { this.child?.kill(); this.ready = undefined; }
+  stop() { this.child?.stdin.end(); this.child?.kill(); this.ready = undefined; }
 
   private send(m: Json) { this.child!.stdin.write(JSON.stringify(m) + "\n"); }
   private call(method: string, params: Json): Promise<unknown> {

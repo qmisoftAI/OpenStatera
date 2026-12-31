@@ -10,7 +10,7 @@ import { AuditLog } from "./audit.js";
 import { ApprovalQueue, type Proposal } from "./queue.js";
 import { type Policy, allowedTool, allowedPath } from "./policy.js";
 import type { L0 } from "./l0.js";
-export * from "./audit.js"; export * from "./queue.js"; export * from "./policy.js"; export * from "./l0.js"; export * from "./hub.js"; export * from "./proxy.js"; export * from "./upstream.js"; export * from "./http-proxy.js";
+export * from "./audit.js"; export * from "./queue.js"; export * from "./policy.js"; export * from "./l0.js"; export * from "./hub.js"; export * from "./proxy.js"; export * from "./upstream.js"; export * from "./http-proxy.js"; export * from "./passcode.js"; export * from "./approval-page.js"; export * from "./launch.js"; export * from "./page-host.js";
 
 type Json = Record<string, unknown>;
 interface Rpc { jsonrpc: "2.0"; id?: number | string | null; method: string; params?: Json; }
@@ -57,7 +57,7 @@ export class AgentGateway {
     const reply = (result: unknown) => ({ jsonrpc: "2.0", id: msg.id ?? null, result });
     switch (msg.method) {
       case "initialize": return reply({ protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "openstatera-gateway", version: "0.4.1" },
+        serverInfo: { name: "openstatera-gateway", version: "0.5.0" },
         instructions: "Changes are proposals and need human approval. All calls are audited." });
       case "ping": return reply({});
       case "tools/list": return reply({ tools: TOOLS.filter(t => allowedTool(this.policy, this.agent, t.name)) });

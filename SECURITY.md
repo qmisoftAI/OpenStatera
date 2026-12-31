@@ -8,6 +8,10 @@ Please include affected version, description and reproduction steps.
 We confirm receipt within 5 working days and aim to provide a fix or mitigation
 within 90 days. Coordinated disclosure is preferred.
 
+## Known limits
+An agent with a shell under the manager's own user account can go around the gateway. Set an approval passcode and separate
+the accounts, see [docs/protect.md](docs/protect.md#what-this-does-not-protect-against).
+
 ## Supported versions
 The latest minor release receives security fixes. <!-- TODO: define support period (CRA) -->
 

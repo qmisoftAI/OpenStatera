@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { userInfo } from "node:os";
 import { GovernanceHub } from "./hub.js";
+import { askHidden, askNewPasscode } from "./passcode.js";
 
 const hub = new GovernanceHub(process.env.OPENSTATERA_DATA_DIR ?? "./data");
 const me = userInfo().username;
@@ -19,6 +20,7 @@ const json = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 const out = (v: unknown) => console.log(typeof v === "string" ? v : JSON.stringify(v, null, 2));
 const usage = `usage (acting user: ${me}):
   init <display-name> [--four-eyes]           first manager = you
+  passcode                                   set or change the approval passcode, then needed for every change and approval
   manager-add <id> <os-user> <display-name>
   agent-add <agent.json> | server-add <server.json>   (same id again = update, logged with before/after)
   agent-remove <id> | server-remove <id>     decommission; revokes the related grants
@@ -30,8 +32,12 @@ const usage = `usage (acting user: ${me}):
   grants | requests [status] | approve <request-id> | reject <request-id>
   evidence <system-id> <assessment-results.json>   record imported test evidence (from openstatera-evidence)
   inventory [--cyclonedx] [--out file] | verify-log`;
+const READ_ONLY = new Set(["check", "pending", "grants", "requests", "inventory", "verify-log", "init", undefined]);
 try {
+  let old: string | undefined;
+  if (hub.passcodeSet() && !READ_ONLY.has(cmd)) { old = await askHidden("Approval passcode: "); hub.unlock(old); }
   switch (cmd) {
+    case "passcode": hub.setPasscode(me, await askNewPasscode(), old); out("passcode saved – do not give it to an agent"); break;
     case "init": out(hub.init(me, a[0] ?? me, a.includes("--four-eyes"))); break;
     case "manager-add": hub.addManager(me, { id: a[0], osUser: a[1], name: a[2] ?? a[0] }); out("ok"); break;
     case "agent-add": hub.registerAgent(me, json(a[0])); out("ok"); break;

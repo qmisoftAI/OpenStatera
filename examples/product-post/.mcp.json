@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "rules": { "command": "npx", "args": ["-y", "openstatera", "mcp"] },
+    "publisher": { "command": "node", "args": ["publisher.mjs"] }
+  }
+}

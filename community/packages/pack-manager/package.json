@@ -1,6 +1,6 @@
 {
   "name": "@openstatera/pack-manager",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "type": "module",
   "description": "Verifies signed OpenStatera content packs and imports them into CISO Assistant via its REST API",
   "license": "Apache-2.0",

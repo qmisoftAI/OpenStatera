@@ -1,6 +1,6 @@
 {
   "name": "@openstatera/l0-adapter",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "type": "module",
   "description": "Minimal REST adapter to CISO Assistant (L0). Talks only over its documented API.",
   "license": "Apache-2.0",
