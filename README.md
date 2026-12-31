@@ -38,7 +38,7 @@ To put real agents behind the gateway, follow the [agent integration standard](d
 - **[China labelling rules](docs/pack-cn-labelling.md)**: 25 requirements (GB 45438-2025), in English and Chinese, linked to the EU rules.
 - **[Test evidence](docs/evidence-import.md)**: import results from testing tools such as AI Verify Moonshot.
 - **Open formats**: rules are [OSCAL](docs/oscal-profile.md) and convert to
-  [CISO Assistant](https://github.com/intuitem/ciso-assistant-community), which stays a separate, unmodified program.
+  [CISO Assistant](https://github.com/intuitem/ciso-assistant-community), which stays a separate, unmodified program. Ready-made libraries are in [`community/ciso-assistant`](community/ciso-assistant/).
 
 Everything is open source under **Apache-2.0** (rule packs: CC BY-SA 4.0) – no enterprise edition, no paid core.
 

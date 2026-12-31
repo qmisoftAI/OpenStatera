@@ -21,5 +21,6 @@ jobs:
       - run: npm test
       - run: npm run check:headers
       - run: npm run check:boundaries
+      - run: node tools/build-ciso-libraries.mjs --check
       - run: npm run package
       - run: npm pack ./build/npm --dry-run

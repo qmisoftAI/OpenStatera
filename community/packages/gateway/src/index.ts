@@ -57,7 +57,7 @@ export class AgentGateway {
     const reply = (result: unknown) => ({ jsonrpc: "2.0", id: msg.id ?? null, result });
     switch (msg.method) {
       case "initialize": return reply({ protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "openstatera-gateway", version: "0.4.0" },
+        serverInfo: { name: "openstatera-gateway", version: "0.4.1" },
         instructions: "Changes are proposals and need human approval. All calls are audited." });
       case "ping": return reply({});
       case "tools/list": return reply({ tools: TOOLS.filter(t => allowedTool(this.policy, this.agent, t.name)) });

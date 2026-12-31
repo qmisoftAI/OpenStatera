@@ -36,7 +36,7 @@ npx openstatera rules labelling     # 搜索规则；加上 EU 或 CN 可缩小�
 - **[中国标识规则](docs/pack-cn-labelling.cn.md)**：25 项要求（GB 45438-2025），中英双语，并与欧盟规则相互关联。
 - **[测试证据](docs/evidence-import.cn.md)**：导入 AI Verify Moonshot 等测试工具的结果。
 - **开放格式**：规则采用 [OSCAL](docs/oscal-profile.cn.md)，可转换为
-  [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) 格式；后者始终是独立、未经修改的程序。
+  [CISO Assistant](https://github.com/intuitem/ciso-assistant-community) 格式；后者始终是独立、未经修改的程序。现成的库文件见 [`community/ciso-assistant`](community/ciso-assistant/README.cn.md)。
 
 全部以 **Apache-2.0** 开源（规则包：CC BY-SA 4.0）——没有企业版，没有收费核心。
 

@@ -1,0 +1,523 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Copyright 2026 The OpenStatera Authors
+# Generated from community/packs/cn-gb45438-labelling.oscal.yaml with "npm run libraries". Draft, legal review pending. Not legal advice.
+urn: urn:openstatera:risk:library:cn-ai-labelling
+locale: en
+ref_id: cn-ai-labelling
+name: China – labelling of AI-generated and synthetic content (OpenStatera
+  community pack)
+description: Generated from OSCAL catalog d730835f-0f2c-4a99-b6d0-b69d4f95b5cb
+  (OpenStatera profile https://openstatera.org/ns/oscal/1.0).
+copyright: The OpenStatera Authors
+version: 1
+publication_date: 2026-12-12
+provider: OpenStatera
+packager: openstatera
+objects:
+  framework:
+    urn: urn:openstatera:risk:framework:cn-ai-labelling
+    ref_id: cn-ai-labelling
+    name: China – labelling of AI-generated and synthetic content (OpenStatera
+      community pack)
+    description: Source catalog version 0.3.0
+    requirement_nodes:
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-scope
+        assessable: false
+        depth: 1
+        ref_id: cn-lbl-scope
+        name: Scope
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-scope-check
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-scope
+        ref_id: cn-lbl-scope-check
+        name: Determine whether the labelling measures apply
+        description: Determine whether the service is an online information service
+          covered by the rules on algorithmic recommendation, deep synthesis or
+          generative AI services, and which content types it generates or
+          distributes (text, images, audio, video, virtual scenes). Record which
+          roles apply - generation service provider, content distribution
+          platform, app distribution platform - and document the result.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider, content-platform,
+          app-distribution-platform
+
+          obligation-type: classification
+
+          in-force-from: 2025-09-01
+
+          source-ref: Labelling Measures Art. 2, Art. 3, Art. 14
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-provider
+        assessable: false
+        depth: 1
+        ref_id: cn-lbl-provider
+        name: Generation service providers
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-provider
+        ref_id: cn-lbl-explicit
+        name: Add explicit labels to generated content
+        description: Where the service falls under the cases that require prominent
+          labelling, add explicit labels that users can clearly perceive - text
+          notices for text, spoken or audible cues for audio, visible markers
+          for images, video and virtual scenes, or notices in the interaction
+          interface. Keep the explicit label in content that users download,
+          copy or export.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: Labelling Measures Art. 4; Deep Synthesis Provisions Art.
+          17(1); GB 45438-2025
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit-text
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit
+        ref_id: cn-lbl-explicit-text
+        name: Explicit label for text
+        description: Label generated text with a text notice containing an AI element
+          ("AI" or "artificial intelligence") and a generation element
+          ("generated" and/or "synthesised"), or with a superscript containing
+          "AI". Place it at the beginning, at the end or at a suitable place in
+          the middle of the text, in a font and colour that are clearly
+          readable.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §5.1
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit-image
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit
+        ref_id: cn-lbl-explicit-image
+        name: Explicit label for images
+        description: Add a text notice containing an AI element ("AI" or "artificial
+          intelligence") and a generation element ("generated" and/or
+          "synthesised") at an edge or corner of the image. The text must be
+          clearly readable, and its height must be at least 5 % of the image's
+          shortest side.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §5.2
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit-audio
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit
+        ref_id: cn-lbl-explicit-audio
+        name: Explicit label for audio
+        description: Label generated audio with a spoken notice containing an AI element
+          ("AI" or "artificial intelligence") and a generation element
+          ("generated" and/or "synthesised"), or with the audio rhythm
+          short-long-short-short (Morse code for "AI"). Place it at the
+          beginning, at the end or at a suitable point in the middle; in
+          frequent interactions such as voice assistants, beginning and end
+          refer to each round of interaction. Spoken notices use a normal
+          speaking rate; rhythm notices must be clearly audible.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §5.3
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit-video
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit
+        ref_id: cn-lbl-explicit-video
+        name: Explicit label for video
+        description: Show a text notice containing an AI element ("AI" or "artificial
+          intelligence") and a generation element ("generated" and/or
+          "synthesised") on the opening frame of the video, at an edge or
+          corner, clearly readable, with a text height of at least 5 % of the
+          frame's shortest side and visible for at least 2 seconds at normal
+          playback speed. Additional notices at the end or in the middle are
+          optional.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §5.4
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit-scene
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit
+        ref_id: cn-lbl-explicit-scene
+        name: Explicit label for virtual scenes
+        description: Show a text notice containing an AI element ("AI" or "artificial
+          intelligence") and a generation element ("generated" and/or
+          "synthesised") on the opening view of a generated virtual scene, at an
+          edge or corner, clearly readable, with a text height of at least 5 %
+          of the view's shortest side. Further notices during continuous service
+          are optional.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §5.5
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit-interface
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-explicit
+        ref_id: cn-lbl-explicit-interface
+        name: Explicit label in interaction interfaces
+        description: In interfaces where users interact with generated content (for
+          example chat windows), display a text notice containing an AI element
+          ("AI" or "artificial intelligence") and a generation element
+          ("generated" and/or "synthesised") continuously - next to the content
+          or at the top, bottom or in the background of the interface - in a
+          clearly readable font and colour.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §5.6
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-provider
+        ref_id: cn-lbl-implicit
+        name: Add implicit labels in file metadata
+        description: Write an implicit label into the metadata of every generated or
+          synthesised file. It states that the content is AI-generated and
+          contains the service provider's name or code and a content identifier.
+          Digital watermarks or other implicit labels inside the content are
+          encouraged in addition.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: Labelling Measures Art. 5; Deep Synthesis Provisions Art.
+          16; GB 45438-2025
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit-metadata
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        ref_id: cn-lbl-implicit-metadata
+        name: "Implicit label: metadata elements and format"
+        description: "Write exactly one implicit label into the file metadata, in an
+          extension field whose name or keyword contains \"AIGC\". The label
+          carries five elements: the generation attribute (Label: 1 =
+          AI-generated, 2 = possibly AI-generated, 3 = suspected AI-generated),
+          the name or code of the generation provider (ContentProducer), a
+          unique content number assigned by it (ProduceID), the name or code of
+          the dissemination provider (ContentPropagator) and a unique
+          dissemination number (PropagateID). When the generation provider
+          writes the label first, the dissemination fields carry the same values
+          as the producer fields. The reserved fields ReservedCode1 and
+          ReservedCode2 may hold the providers' own integrity data."
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §6.1, Annex E
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit-watermark
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        ref_id: cn-lbl-implicit-watermark
+        name: Implicit label inside the content (optional)
+        description: Implicit labels inside the content, such as digital watermarks, are
+          permitted in addition to the metadata label but not required by the
+          standard.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: GB 45438-2025 §6.2
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit-format-image
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        ref_id: cn-lbl-implicit-format-image
+        name: Metadata label in image files (TC260 practice guide)
+        description: Write the AIGC label into the image file's metadata as the practice
+          guide describes, using the XMP namespace
+          http://www.tc260.org.cn/ns/AIGC/1.0/ (prefix TC260) with an AIGC
+          element that holds the label value. The guide covers JPEG/JPG, PNG,
+          TIFF, WebP, HEIF/HEIC and GIF.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: TC260 practice guide: file metadata implicit labels –
+          image files (2025-08)
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit-format-video
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        ref_id: cn-lbl-implicit-format-video
+        name: Metadata label in video files (TC260 practice guide)
+        description: "Write the AIGC label into the native metadata slot of each
+          container as the practice guide describes: for MP4 and MOV (ISO BMFF)
+          a key AIGC in moov.udta.meta with the value in the item list; for MKV
+          and WebM a SimpleTag named AIGC; for AVI an AIGC sub-chunk in the
+          LIST/INFO chunk; for FLV an AIGC entry in onMetaData. Formats without
+          a native slot use the XMP fallback with the TC260 namespace."
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: TC260-PG-20257A practice guide: file metadata implicit
+          labels – video files (V1.0-202508)
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit-format-audio
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        ref_id: cn-lbl-implicit-format-audio
+        name: Metadata label in audio files (TC260 practice guide)
+        description: Write the AIGC label into the metadata of each audio format
+          following the scheme the practice guide gives for that format, so that
+          the label value with all five elements can be read back from the file.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: TC260 practice guide: file metadata implicit labels –
+          audio files (2025-08)
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit-format-text
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        ref_id: cn-lbl-implicit-format-text
+        name: Metadata label in text files (TC260 practice guide)
+        description: When generated text is delivered as a file, write the AIGC label
+          into the file's metadata following the scheme the practice guide gives
+          for that text file format.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: TC260 practice guide: file metadata implicit labels – text
+          files (2025-08)
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit-protection
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-implicit
+        ref_id: cn-lbl-implicit-protection
+        name: Protect the metadata label (TC260 practice guide)
+        description: Protect the integrity of the metadata label as the practice guide
+          on metadata security describes, using the reserved fields
+          ReservedCode1 (generation provider) and ReservedCode2 (dissemination
+          provider) for integrity data such as a hash or signature over the
+          label elements, so that changes to the label can be detected.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: generation-service-provider, content-platform
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: TC260 practice guide: file metadata implicit labels –
+          security protection (2025-08)
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-user-agreement
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-provider
+        ref_id: cn-lbl-user-agreement
+        name: Explain labelling in the user agreement
+        description: State in the user service agreement how and in which form generated
+          content is labelled, and prompt users to read and understand the
+          labelling rules.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: transparency
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 8
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-unlabelled-request
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-provider
+        ref_id: cn-lbl-unlabelled-request
+        name: Provide unlabelled content only under agreed terms and keep logs
+        description: If a user asks for content without an explicit label, provide it
+          only after the user agreement has made the user's own labelling duties
+          and responsibility clear, and keep logs about who received such
+          content for at least six months.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider
+          obligation-type: record-keeping
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 9
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-filing
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-provider
+        ref_id: cn-lbl-filing
+        name: Include labelling material in filings and assessments
+        description: When completing algorithm filing, security assessment or similar
+          procedures, submit the material on how content is labelled, and share
+          labelling information where required to help prevent and combat
+          illegal activity. Also follow other applicable laws, regulations and
+          mandatory national standards.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider, content-platform
+          obligation-type: filing
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 11, Art. 12
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-platform
+        assessable: false
+        depth: 1
+        ref_id: cn-lbl-platform
+        name: Content distribution platforms
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-platform-verify
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-platform
+        ref_id: cn-lbl-platform-verify
+        name: Verify labels and add notices when distributing content
+        description: Check the metadata of published content for implicit labels. Add a
+          prominent notice next to the content when the metadata confirms it is
+          AI-generated, when the user declares it as AI-generated, or when the
+          platform detects traces of generation and the content is suspected to
+          be AI-generated - marking it accordingly as AI-generated, possibly
+          AI-generated or suspected. Add the platform's own information to the
+          metadata, and offer users a function to declare AI-generated content.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: content-platform
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 6; GB 45438-2025
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-platform-metadata
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-platform-verify
+        ref_id: cn-lbl-platform-metadata
+        name: "Platforms: read and extend the metadata label"
+        description: Read the AIGC metadata label of content before publishing it and
+          use its generation attribute for the notice shown to users (1 =
+          AI-generated, 2 = possibly AI-generated, 3 = suspected AI-generated).
+          When the platform records its own information in the label, fill the
+          dissemination fields with its own name or code (ContentPropagator) and
+          a unique dissemination number (PropagateID), keep a single metadata
+          label in the file, and do not alter the producer fields.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: content-platform
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 6; GB 45438-2025 Annex E
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-platform-detection
+        assessable: true
+        depth: 3
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-platform-verify
+        ref_id: cn-lbl-platform-detection
+        name: "Platforms: detect unlabelled AI content (TC260 practice guide)"
+        description: For content without a metadata label and without a user
+          declaration, use detection methods along the practice guide's
+          detection framework to find traces of AI generation, and show the
+          notice for suspected AI-generated content where traces are found.
+        annotation: >-
+          jurisdiction: CN
+
+          legal-role: content-platform
+
+          obligation-type: labelling
+
+          in-force-from: 2025-09-01
+
+          source-ref: Labelling Measures Art. 6; TC260 practice guide: detection
+          framework for AI-generated content (2025-08)
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-appstore
+        assessable: false
+        depth: 1
+        ref_id: cn-lbl-appstore
+        name: App distribution platforms
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-app-review
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-appstore
+        ref_id: cn-lbl-app-review
+        name: Check labelling when listing apps
+        description: When reviewing apps for listing or launch, ask app providers
+          whether they offer AI generation or synthesis services, and if so
+          verify their material on how content is labelled.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: app-distribution-platform
+          obligation-type: assessment
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 7
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-users
+        assessable: false
+        depth: 1
+        ref_id: cn-lbl-users
+        name: Users and everyone
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-user-declare
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-users
+        ref_id: cn-lbl-user-declare
+        name: Declare and label AI content when publishing
+        description: When publishing AI-generated content through an online content
+          service, declare it actively and use the labelling function the
+          platform provides.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: user
+          obligation-type: labelling
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 10(1)
+      - urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-no-tampering
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:cn-ai-labelling:cn-lbl-users
+        ref_id: cn-lbl-no-tampering
+        name: Do not remove or falsify labels
+        description: Do not maliciously delete, alter, forge or conceal labels, do not
+          provide tools or services that help others do so, and do not use
+          improper labelling to harm the rights of others.
+        annotation: |-
+          jurisdiction: CN
+          legal-role: generation-service-provider, content-platform, user
+          obligation-type: prohibition
+          in-force-from: 2025-09-01
+          source-ref: Labelling Measures Art. 10(2)

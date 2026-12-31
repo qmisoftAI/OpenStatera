@@ -1,7 +1,7 @@
 {
   "name": "openstatera-workspace",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "OpenStatera – Open Governance Architecture for AI (EU AI Act + Asian requirements), on CISO Assistant",
   "license": "Apache-2.0",
   "type": "module",
@@ -16,6 +16,7 @@
     "test": "npm run build && node --test \"community/packages/*/dist/test/*.test.js\"",
     "demo": "npm run --silent build && node community/packages/cli/dist/src/main.js demo",
     "package": "npm run build && node tools/build-npm-package.mjs",
+    "libraries": "npm run build && node tools/build-ciso-libraries.mjs",
     "check:headers": "node tools/check-headers.mjs",
     "check:boundaries": "node tools/check-boundaries.mjs"
   },

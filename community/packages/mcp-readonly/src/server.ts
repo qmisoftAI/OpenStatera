@@ -9,9 +9,10 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { parse } from "yaml";
-import { type Catalog, type Control, allControls, ourProp, ourProps, validateCatalog } from "@openstatera/oscal-profile";
+import { type Catalog, type Control, NAMES, allControls, ourProp, ourProps, validateCatalog } from "@openstatera/oscal-profile";
 
 export const PROTOCOL_VERSION = "2025-06-18";
+const DEFAULT_LIMIT = 50;
 type Json = Record<string, unknown>;
 interface Rpc { jsonrpc: "2.0"; id?: number | string | null; method: string; params?: Json; }
 
@@ -29,16 +30,44 @@ export function loadCatalogs(dir: string): LoadedCatalog[] {
     });
 }
 
+const NO_SIDE_EFFECTS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const TOOLS = [
-  { name: "list_catalogs", description: "List loaded governance catalogs (laws/standards packs) with version and number of controls.",
-    inputSchema: { type: "object", properties: {} } },
-  { name: "find_controls", description: "Find requirements by jurisdiction (EU, CN, KR, VN, JP, SG …), legal role, obligation type or free text.",
-    inputSchema: { type: "object", properties: {
-      jurisdiction: { type: "string" }, legalRole: { type: "string" }, obligationType: { type: "string" },
-      riskClass: { type: "string" }, text: { type: "string" }, limit: { type: "number" } } } },
-  { name: "get_control", description: "Get one requirement with statement, provenance and related requirements.",
-    inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } }
+  { name: "list_catalogs", title: "List rule catalogs",
+    description: "List the rule catalogs this server has loaded, each with file name, title, version and number of requirements. "
+      + "Call it first to see which laws are covered. To search the requirements themselves, use find_controls. Reads local files only.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: NO_SIDE_EFFECTS },
+  { name: "find_controls", title: "Search legal requirements",
+    description: "Search legal requirements on AI, such as the EU AI Act and China's AI-labelling rules. All filters are optional and combined with AND; "
+      + "without filters it lists everything up to the limit. Returns a summary per requirement: id, title, jurisdiction, legal roles, risk class, "
+      + "obligation type, start date (inForceFrom) and source article. It does not return the requirement text: pass the id to get_control for that. "
+      + "An empty list means that no loaded requirement matches, not that no legal duty exists. Reads local files only; not legal advice.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      jurisdiction: { type: "string", enum: NAMES["jurisdiction"], description: "Where the rule applies: EU, CN (China) and so on, INT for international. list_catalogs shows what is loaded." },
+      legalRole: { type: "string", enum: NAMES["legal-role"], description: "Role of the organisation under the law. EU example: 'deployer' uses an AI system, 'provider' develops or markets it. China example: 'generation-service-provider'." },
+      obligationType: { type: "string", enum: NAMES["obligation-type"], description: "Kind of duty, for example 'labelling', 'transparency' or 'human-oversight'." },
+      riskClass: { type: "string", enum: NAMES["risk-class"], description: "Risk class in the EU AI Act sense, for example 'high-risk' or 'prohibited'. Requirements from China have none, so leave it out when searching them." },
+      text: { type: "string", description: "Word or phrase to find in title, requirement text, guidance or translation. Matched as one exact phrase, ignoring case; a single word such as 'image' finds the most." },
+      limit: { type: "integer", minimum: 1, default: DEFAULT_LIMIT, description: `Maximum number of results, ${DEFAULT_LIMIT} if omitted. If exactly this many come back, there may be more.` } } },
+    annotations: NO_SIDE_EFFECTS },
+  { name: "get_control", title: "Read one legal requirement",
+    description: "Get the full entry of one requirement by its id: the requirement in plain words, guidance, translations, source article, start date and links to related requirements in other laws. "
+      + "Use it after find_controls, which supplies the ids. An unknown id returns an error. The text is a summary in our own words, not the wording of the law; not legal advice.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      id: { type: "string", description: "Requirement id exactly as returned by find_controls, for example 'eu-aia-art50-2' or 'cn-lbl-explicit-image'." } }, required: ["id"] },
+    annotations: NO_SIDE_EFFECTS }
 ];
+
+/** Reject misspelled filters and values: ignoring them would return rules that do not match the question. */
+function checkArgs(name: string, args: Json): void {
+  const props = TOOLS.find(t => t.name === name)?.inputSchema.properties as Record<string, { type: string; enum?: readonly string[] }> | undefined;
+  if (!props) return;
+  for (const [key, value] of Object.entries(args)) {
+    const rule = Object.hasOwn(props, key) ? props[key] : undefined;
+    if (!rule) throw new Error(`unknown argument '${key}' – use: ${Object.keys(props).join(", ") || "none"}`);
+    if (rule.type === "integer" ? !(Number.isInteger(value) && Number(value) > 0) : typeof value !== rule.type) throw new Error(`'${key}' must be a ${rule.type === "integer" ? "positive integer" : rule.type}`);
+    if (rule.enum && !rule.enum.includes(String(value))) throw new Error(`unknown ${key} '${String(value)}' – use one of: ${rule.enum.join(", ")}`);
+  }
+}
 
 function summary(c: Control, file: string): Json {
   return { id: c.id, title: c.title, catalog: file,
@@ -51,12 +80,13 @@ export class ReadOnlyGovernanceServer {
   constructor(private readonly catalogs: LoadedCatalog[]) {}
 
   private callTool(name: string, args: Json): unknown {
+    checkArgs(name, args);
     if (name === "list_catalogs") {
       return this.catalogs.map(({ file, catalog }) => ({ file, title: catalog.metadata.title,
         version: catalog.metadata.version, controls: [...allControls(catalog)].length }));
     }
     if (name === "find_controls") {
-      const limit = typeof args.limit === "number" ? args.limit : 50;
+      const limit = typeof args.limit === "number" ? args.limit : DEFAULT_LIMIT;
       const text = typeof args.text === "string" ? args.text.toLowerCase() : undefined;
       const out: Json[] = [];
       for (const { file, catalog } of this.catalogs) for (const c of allControls(catalog)) {
@@ -93,7 +123,7 @@ export class ReadOnlyGovernanceServer {
     switch (msg.method) {
       case "initialize":
         return reply({ protocolVersion: PROTOCOL_VERSION, capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: "openstatera-readonly", version: "0.4.0" },
+          serverInfo: { name: "openstatera-readonly", version: "0.4.1" },
           instructions: "Read-only access to OpenStatera governance catalogs. Results support compliance work; they are not legal advice." });
       case "ping": return reply({});
       case "tools/list": return reply({ tools: TOOLS });

@@ -1,0 +1,1379 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Copyright 2026 The OpenStatera Authors
+# Generated from community/packs/eu-ai-act.oscal.yaml with "npm run libraries". Draft, legal review pending. Not legal advice.
+urn: urn:openstatera:risk:library:eu-ai-act-omnibus
+locale: en
+ref_id: eu-ai-act-omnibus
+name: EU AI Act as amended by the Digital Omnibus on AI (OpenStatera community pack)
+description: Generated from OSCAL catalog 6866c165-7415-5aef-887c-8b045719d0fd
+  (OpenStatera profile https://openstatera.org/ns/oscal/1.0).
+copyright: The OpenStatera Authors
+version: 1
+publication_date: 2026-12-11
+provider: OpenStatera
+packager: openstatera
+objects:
+  framework:
+    urn: urn:openstatera:risk:framework:eu-ai-act-omnibus
+    ref_id: eu-ai-act-omnibus
+    name: EU AI Act as amended by the Digital Omnibus on AI (OpenStatera community
+      pack)
+    description: Source catalog version 0.2.0
+    requirement_nodes:
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch1
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch1
+        name: Chapter I – General provisions
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art4
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch1
+        ref_id: eu-aia-art4
+        name: AI literacy measures
+        description: Providers and deployers take measures to support a sufficient level
+          of AI literacy of their staff and of other persons operating or using
+          AI systems on their behalf, taking into account their knowledge,
+          experience, education and the context of use. The obligation does not
+          require a specific level of AI literacy to be guaranteed.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: prohibited, high-risk, transparency, gpai, minimal
+
+          obligation-type: literacy
+
+          in-force-from: 2025-02-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 4, as replaced by Reg. (EU)
+          2026/1744 Art. 1(5)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art4a-1
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch1
+        ref_id: eu-aia-art4a-1
+        name: Special categories of personal data for bias detection (providers)
+        description: Providers may, exceptionally and only to the extent strictly
+          necessary, process special categories of personal data to detect and
+          correct bias in AI systems, provided the conditions in Art.
+          4a(1)(a)–(f) are met.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: data-governance
+
+          in-force-from: 2026-07-27
+
+          source-ref: Reg. (EU) 2024/1689 Art. 4a(1), inserted by Reg. (EU)
+          2026/1744 Art. 1(6)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art4a-2
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch1
+        ref_id: eu-aia-art4a-2
+        name: Special categories of personal data for bias detection (other systems,
+          deployers)
+        description: The possibility to process special categories of personal data for
+          bias detection and correction under the same conditions extends to
+          other AI systems and to deployers as set out in Art. 4a(2).
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: minimal, transparency
+
+          obligation-type: data-governance
+
+          in-force-from: 2026-07-27
+
+          source-ref: Reg. (EU) 2024/1689 Art. 4a(2), inserted by Reg. (EU)
+          2026/1744 Art. 1(6)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch2
+        name: Chapter II – Prohibited AI practices (Art. 5)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1a
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1a
+        name: No manipulative or deceptive techniques
+        description: Do not place on the market, put into service or use AI systems that
+          deploy subliminal, purposefully manipulative or deceptive techniques
+          that materially distort behaviour and cause or are likely to cause
+          significant harm.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider, deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(a)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1b
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1b
+        name: No exploitation of vulnerabilities
+        description: Do not use AI systems that exploit vulnerabilities due to age,
+          disability or a specific social or economic situation to materially
+          distort behaviour in a way that causes or is likely to cause
+          significant harm.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider, deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(b)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1ba
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1ba
+        name: No non-consensual intimate imagery of identifiable persons
+        description: Do not place on the market, put into service or use AI systems that
+          generate intimate or sexually explicit depictions of an identifiable
+          natural person without that person's free, specific, informed,
+          unambiguous and explicit consent.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: prohibited
+
+          obligation-type: prohibition
+
+          in-force-from: 2026-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(ba), inserted by Reg. (EU)
+          2026/1744 Art. 1(7); application Art. 113(a) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1bb
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1bb
+        name: No generation of child sexual abuse material
+        description: Do not place on the market, put into service or use AI systems that
+          generate child sexual abuse material within the meaning of Directive
+          2011/93/EU.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: prohibited
+
+          obligation-type: prohibition
+
+          in-force-from: 2026-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(bb), inserted by Reg. (EU)
+          2026/1744 Art. 1(7); application Art. 113(a) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1c
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1c
+        name: No social scoring
+        description: Do not use AI systems that evaluate or classify persons over time
+          based on social behaviour or personal characteristics where the
+          resulting score leads to detrimental treatment in unrelated contexts
+          or treatment that is unjustified or disproportionate.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider, deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(c)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1d
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1d
+        name: No crime prediction based solely on profiling
+        description: Do not use AI systems to assess or predict the risk of a person
+          committing a criminal offence based solely on profiling or personality
+          traits, except to support a human assessment based on objective,
+          verifiable facts.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider, deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(d)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1e
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1e
+        name: No untargeted scraping of facial images
+        description: Do not use AI systems that create or expand facial recognition
+          databases through untargeted scraping of facial images from the
+          internet or CCTV footage.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider, deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(e)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1f
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1f
+        name: No emotion recognition at work or in education
+        description: Do not use AI systems to infer emotions of persons in the workplace
+          or in education institutions, except for medical or safety reasons.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider, deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(f)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1g
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1g
+        name: No biometric categorisation for sensitive traits
+        description: Do not use biometric categorisation systems that individually
+          categorise persons to deduce or infer race, political opinions, trade
+          union membership, religious or philosophical beliefs, sex life or
+          sexual orientation (with the exceptions set out in the provision).
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider, deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(g)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art5-1h
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch2
+        ref_id: eu-aia-art5-1h
+        name: Real-time remote biometric identification for law enforcement only under
+          strict conditions
+        description: Do not use real-time remote biometric identification in publicly
+          accessible spaces for law enforcement, unless strictly necessary for
+          one of the listed objectives and subject to prior authorisation,
+          notification and the safeguards in Art. 5(2)–(7).
+        annotation: |-
+          jurisdiction: EU
+          legal-role: deployer
+          risk-class: prohibited
+          obligation-type: prohibition
+          in-force-from: 2025-02-02
+          source-ref: Reg. (EU) 2024/1689 Art. 5(1)(h), 5(2)–(7)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-class
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch3-class
+        name: Chapter III – Classification of high-risk AI systems (Art. 6)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art6-safety-component
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-class
+        ref_id: eu-aia-art6-safety-component
+        name: Safety component test
+        description: "Determine whether the AI system is a safety component: it fulfils
+          a safety function where its intended purpose is to prevent or mitigate
+          risks to health and safety. Systems used solely for non-safety
+          purposes (e.g. convenience or quality control) are not safety
+          components; systems whose failure would endanger health and safety
+          are."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, product-manufacturer
+
+          risk-class: high-risk, not-classified
+
+          obligation-type: classification
+
+          in-force-from: 2026-07-27
+
+          source-ref: Reg. (EU) 2024/1689 Art. 3(14) and 6(1a)–(1c), as amended
+          by Reg. (EU) 2026/1744 Art. 1(4)(a) and 1(8)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art6-2-annex3
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-class
+        ref_id: eu-aia-art6-2-annex3
+        name: Classification as high-risk under Annex III
+        description: Determine whether the AI system is intended for a use listed in
+          Annex III. If it is, it is high-risk unless the provider documents,
+          before placing on the market, that it does not pose a significant risk
+          (Art. 6(3)) and registers it (Art. 49(2)).
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: classification
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 6(2)–(4), Annex III; application
+          Art. 113(c) as amended by Reg. (EU) 2026/1744 Art. 1(40)(b)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art6-1-annex1
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-class
+        ref_id: eu-aia-art6-1-annex1
+        name: Classification as high-risk under Annex I (products)
+        description: Determine whether the AI system is a product, or a safety component
+          of a product, covered by Union harmonisation legislation in Annex I
+          that requires third-party conformity assessment. If so, it is
+          high-risk.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, product-manufacturer
+
+          risk-class: high-risk
+
+          obligation-type: classification
+
+          in-force-from: 2028-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 6(1), Annex I; application Art.
+          113(c) as amended by Reg. (EU) 2026/1744 Art. 1(40)(b)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch3-req
+        name: Chapter III – Requirements for high-risk AI systems (Art. 9–15)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art9
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        ref_id: eu-aia-art9
+        name: Risk management system
+        description: "Establish, document and maintain a risk management system that
+          runs through the whole lifecycle of the high-risk AI system: identify
+          and analyse known and reasonably foreseeable risks to health, safety
+          and fundamental rights, estimate risks under intended use and
+          reasonably foreseeable misuse, evaluate risks from post-market
+          monitoring, and adopt targeted risk management measures. Test the
+          system against prior defined metrics before placing it on the market."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: risk-management
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 9; application Art. 113(c) as
+          amended by Reg. (EU) 2026/1744 Art. 1(40)(b)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art10
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        ref_id: eu-aia-art10
+        name: Data and data governance
+        description: "High-risk AI systems that use techniques involving the training of
+          AI models with data are developed on the basis of training, validation
+          and testing data sets that meet the quality criteria of Art. 10(2) to
+          (4) and Art. 4a(1) whenever such data sets are used: appropriate data
+          governance and management practices, relevance, sufficient
+          representativeness, and examination for possible biases with measures
+          to detect, prevent and mitigate them. For high-risk AI systems not
+          using training techniques, these criteria apply only to the testing
+          data sets."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: data-governance
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 10, as amended by Reg. (EU)
+          2026/1744 Art. 1(9); application Art. 113(c) as amended by Reg. (EU)
+          2026/1744 Art. 1(40)(b)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art11
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        ref_id: eu-aia-art11
+        name: Technical documentation
+        description: Draw up the technical documentation (Annex IV) before the high-risk
+          AI system is placed on the market or put into service, and keep it up
+          to date. It demonstrates compliance with the requirements and gives
+          authorities the information needed to assess it.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: documentation
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 11, Annex IV, as amended by Reg.
+          (EU) 2026/1744 Art. 1(10); Art. 72(3) as amended by Reg. (EU)
+          2026/1744 Art. 1(30)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art12
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        ref_id: eu-aia-art12
+        name: Record-keeping (automatic logs)
+        description: Design high-risk AI systems so that they automatically record
+          events (logs) over their lifetime, to allow identification of risk
+          situations, post-market monitoring and monitoring of operation by
+          deployers.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: record-keeping
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 12; application Art. 113(c) as
+          amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art13
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        ref_id: eu-aia-art13
+        name: Transparency and instructions for use
+        description: Design high-risk AI systems so that deployers can interpret their
+          output and use them appropriately, and supply instructions for use
+          with the provider's identity, the system's characteristics,
+          capabilities and limitations, accuracy levels, human oversight
+          measures and expected lifetime and maintenance.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: transparency
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 13; application Art. 113(c) as
+          amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art14
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        ref_id: eu-aia-art14
+        name: Human oversight
+        description: "Design high-risk AI systems so that natural persons can
+          effectively oversee them while in use: understand capacities and
+          limitations, remain aware of automation bias, interpret output, decide
+          not to use or to override the output, and intervene or stop the
+          system."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: human-oversight
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 14; application Art. 113(c) as
+          amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art15
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-req
+        ref_id: eu-aia-art15
+        name: Accuracy, robustness and cybersecurity
+        description: Design and develop high-risk AI systems to achieve an appropriate
+          level of accuracy, robustness and cybersecurity, and to perform
+          consistently in those respects throughout their lifecycle; declare
+          accuracy levels and metrics in the instructions for use and protect
+          against attempts to alter use, outputs or performance by exploiting
+          vulnerabilities.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: accuracy-robustness
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 15, Art. 42(3) as inserted by
+          Reg. (EU) 2026/1744 Art. 1(18); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch3-providers
+        name: Chapter III – Obligations of providers of high-risk AI systems
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art16
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art16
+        name: Overview of provider obligations
+        description: Providers of high-risk AI systems ensure their systems meet the
+          requirements of Chapter III Section 2; indicate their name, registered
+          trade name or trade mark and contact address on the system or, where
+          not possible, on its packaging or documentation; and fulfil the duties
+          on quality management, documentation keeping, logs, conformity
+          assessment, EU declaration of conformity, CE marking, registration,
+          corrective actions and cooperation. On reasoned request of a national
+          competent authority they demonstrate conformity, and they ensure
+          compliance with the EU accessibility requirements (Directives (EU)
+          2016/2102 and 2019/882).
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: documentation
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 16 (not amended by Reg. (EU)
+          2026/1744); application Art. 113(c) as amended by Reg. (EU) 2026/1744
+          Art. 1(40)(b)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art18
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art18
+        name: Keeping of documentation for ten years
+        description: "Keep at the disposal of the national competent authorities, for
+          ten years after the high-risk AI system has been placed on the market
+          or put into service: the technical documentation, the quality
+          management system documentation, documentation of changes approved by
+          notified bodies, decisions and other documents issued by notified
+          bodies, and the EU declaration of conformity."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: record-keeping
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 18 (not amended by Reg. (EU)
+          2026/1744); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art19
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art19
+        name: Keeping of automatically generated logs (providers)
+        description: Keep the logs automatically generated by the high-risk AI system,
+          to the extent they are under your control, for a period appropriate to
+          the intended purpose and of at least six months, unless Union or
+          national law, in particular on personal data protection, provides
+          otherwise.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: record-keeping
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 19 (not amended by Reg. (EU)
+          2026/1744); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art20
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art20
+        name: Corrective actions and duty of information
+        description: If you consider or have reason to consider that a high-risk AI
+          system you placed on the market or put into service is not in
+          conformity, immediately take the necessary corrective actions to bring
+          it into conformity, withdraw, disable or recall it, and inform the
+          distributors, deployers, authorised representative and importers
+          concerned. Where the system presents a risk within the meaning of Art.
+          79(1), investigate the causes together with the reporting deployer
+          where applicable, and inform the competent market surveillance
+          authorities and, where applicable, the notified body of the
+          non-compliance and the corrective actions taken.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: post-market-monitoring
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 20, Art. 79(1) (not amended by
+          Reg. (EU) 2026/1744); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art21
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art21
+        name: Cooperation with competent authorities
+        description: Upon a reasoned request of a competent authority, provide all
+          information and documentation necessary to demonstrate conformity of
+          the high-risk AI system, in a language easily understood by the
+          authority in one of the official languages of the Union indicated by
+          the Member State, and give access to the automatically generated logs
+          to the extent they are under your control.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: documentation
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 21 (not amended by Reg. (EU)
+          2026/1744); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art22
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art22
+        name: Authorised representative for providers established outside the Union
+        description: Providers established in third countries appoint, by written
+          mandate, an authorised representative established in the Union before
+          making their high-risk AI systems available on the Union market. The
+          representative verifies the EU declaration of conformity and technical
+          documentation, keeps the provider's contact details and the documents
+          for ten years, provides information to authorities, cooperates with
+          them, and terminates the mandate if the provider acts contrary to its
+          obligations.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, authorised-representative
+
+          risk-class: high-risk
+
+          obligation-type: documentation
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 22 (not amended by Reg. (EU)
+          2026/1744); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art17
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art17
+        name: Quality management system
+        description: Put in place a documented quality management system covering
+          regulatory compliance strategy, design and development, testing and
+          validation, data management, risk management, post-market monitoring,
+          incident reporting, communication with authorities, record-keeping,
+          resources and an accountability framework.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: quality-management
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 16(c), Art. 17, as amended by
+          Reg. (EU) 2026/1744 Art. 1(11); Art. 63(1) as amended by Reg. (EU)
+          2026/1744 Art. 1(26)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art43
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art43
+        name: Conformity assessment
+        description: "Before placing a high-risk AI system on the market or putting it
+          into service, carry out the applicable conformity assessment
+          procedure: internal control (Annex VI) or assessment with a notified
+          body (Annex VII) for Annex III systems as set out in Art. 43; for
+          Annex I Section A products the procedure of the sectoral legislation
+          applies."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: conformity-assessment
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 43, as amended by Reg. (EU)
+          2026/1744 Art. 1(19)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art47-48
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art47-48
+        name: EU declaration of conformity and CE marking
+        description: Draw up a written EU declaration of conformity for each high-risk
+          AI system, keep it for ten years, and affix the CE marking visibly,
+          legibly and indelibly - digitally for systems provided only digitally.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: conformity-assessment
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 47, Art. 48, Annex V (not amended
+          by Reg. (EU) 2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art49
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-providers
+        ref_id: eu-aia-art49
+        name: Registration in the EU database
+        description: Before placing on the market or putting into service a high-risk AI
+          system listed in Annex III, register yourself and the system in the EU
+          database. Providers who conclude under Art. 6(3) that an Annex III
+          system is not high-risk also register that system. Deployers that are
+          public authorities or act on their behalf register their use of such
+          systems.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: high-risk
+
+          obligation-type: registration
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 49, Art. 6(4), Art. 71 (Art. 49
+          not amended by Reg. (EU) 2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-importers
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch3-importers
+        name: Chapter III – Importers and distributors (Art. 23–24)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art23
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-importers
+        ref_id: eu-aia-art23
+        name: Obligations of importers
+        description: Before placing a high-risk AI system on the market, importers
+          verify that the provider carried out the conformity assessment, drew
+          up the technical documentation, affixed the CE marking and supplied
+          the EU declaration of conformity and instructions for use, and
+          appointed an authorised representative where required. Importers do
+          not place a system on the market if they have reason to believe it is
+          not in conformity or that its documentation is falsified; they
+          indicate their name, trade name or trade mark and address on the
+          system, its packaging or documentation; ensure storage and transport
+          conditions do not jeopardise compliance; keep copies of the
+          certificate, instructions for use and EU declaration for ten years;
+          and cooperate with competent authorities.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: importer
+
+          risk-class: high-risk
+
+          obligation-type: conformity-assessment
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 23 (not amended by Reg. (EU)
+          2026/1744); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art24
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-importers
+        ref_id: eu-aia-art24
+        name: Obligations of distributors
+        description: Before making a high-risk AI system available on the market,
+          distributors verify that it bears the CE marking, is accompanied by a
+          copy of the EU declaration of conformity and the instructions for use,
+          and that the provider and importer have fulfilled their marking and
+          quality management duties. Distributors do not make a system available
+          if they have reason to believe it is not in conformity; ensure storage
+          and transport conditions do not jeopardise compliance; take or ensure
+          corrective actions for non-conforming systems they made available; and
+          provide information and cooperate with competent authorities.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: distributor
+
+          risk-class: high-risk
+
+          obligation-type: conformity-assessment
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 24 (not amended by Reg. (EU)
+          2026/1744); application Art. 113(c) as amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-deployers
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch3-deployers
+        name: Chapter III – Value chain and deployers (Art. 25–27)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art25
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-deployers
+        ref_id: eu-aia-art25
+        name: Check whether you become a provider
+        description: A distributor, importer, deployer or other third party becomes the
+          provider of a high-risk AI system if it puts its name or trademark on
+          it, makes a substantial modification, or changes the intended purpose
+          of an AI system so that it becomes high-risk; the initial provider
+          then cooperates and supplies the necessary information.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: deployer, distributor, importer
+
+          risk-class: high-risk
+
+          obligation-type: classification
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 25, as amended by Reg. (EU)
+          2026/1744 Art. 1(12)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art26
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-deployers
+        ref_id: eu-aia-art26
+        name: Obligations of deployers of high-risk AI systems
+        description: Use high-risk AI systems in accordance with the instructions for
+          use; assign human oversight to persons with the necessary competence,
+          training and authority; ensure input data under your control is
+          relevant; monitor operation and inform the provider and authorities of
+          risks and serious incidents; keep automatically generated logs for at
+          least six months; inform workers' representatives and affected workers
+          before using a system at the workplace; and inform natural persons
+          that they are subject to the use of a high-risk system where it makes
+          or assists decisions about them.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: deployer
+
+          risk-class: high-risk
+
+          obligation-type: human-oversight
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 26; application Art. 113(c) as
+          amended
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art27
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch3-deployers
+        ref_id: eu-aia-art27
+        name: Fundamental rights impact assessment
+        description: "Before first use of a high-risk AI system listed in Annex III,
+          deployers that are bodies governed by public law or private entities
+          providing public services, and deployers of systems for
+          creditworthiness assessment or life and health insurance pricing,
+          assess the impact on fundamental rights: processes, period and
+          frequency of use, affected persons, specific risks of harm, human
+          oversight measures and measures if risks materialise, and notify the
+          market surveillance authority of the results."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: deployer
+
+          risk-class: high-risk
+
+          obligation-type: assessment
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 27, as amended by Reg. (EU)
+          2026/1744 Art. 1(13)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch4
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch4
+        name: Chapter IV – Transparency obligations (Art. 50)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art50-1
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch4
+        ref_id: eu-aia-art50-1
+        name: Inform persons that they interact with an AI system
+        description: Providers design AI systems intended to interact directly with
+          natural persons so that those persons are informed that they are
+          interacting with an AI system, unless this is obvious from the
+          context.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider
+          risk-class: transparency
+          obligation-type: transparency
+          in-force-from: 2026-08-02
+          source-ref: Reg. (EU) 2024/1689 Art. 50(1); application Art. 113
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art50-2
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch4
+        ref_id: eu-aia-art50-2
+        name: Machine-readable marking of synthetic content
+        description: Providers of AI systems, including general-purpose AI systems, that
+          generate synthetic audio, image, video or text ensure that outputs are
+          marked in a machine-readable format and detectable as artificially
+          generated or manipulated, as far as technically feasible.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: provider
+          risk-class: transparency
+          obligation-type: labelling
+          in-force-from: 2026-08-02
+          source-ref: Reg. (EU) 2024/1689 Art. 50(2); application Art. 113
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art50-3
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch4
+        ref_id: eu-aia-art50-3
+        name: Inform about emotion recognition and biometric categorisation
+        description: Deployers of emotion recognition or biometric categorisation
+          systems inform the exposed natural persons of the operation of the
+          system and process personal data in line with data protection law.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: deployer
+          risk-class: transparency
+          obligation-type: transparency
+          in-force-from: 2026-08-02
+          source-ref: Reg. (EU) 2024/1689 Art. 50(3); application Art. 113
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art50-4
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch4
+        ref_id: eu-aia-art50-4
+        name: Disclose deep fakes and AI-generated public-interest text
+        description: Deployers disclose that image, audio or video content constituting
+          a deep fake has been artificially generated or manipulated, and
+          disclose AI-generated or manipulated text published to inform the
+          public on matters of public interest unless it underwent human review
+          or editorial control with editorial responsibility.
+        annotation: |-
+          jurisdiction: EU
+          legal-role: deployer
+          risk-class: transparency
+          obligation-type: labelling
+          in-force-from: 2026-08-02
+          source-ref: Reg. (EU) 2024/1689 Art. 50(4); application Art. 113
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch5
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch5
+        name: Chapter V – General-purpose AI models (Art. 51–56)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art51-52
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch5
+        ref_id: eu-aia-art51-52
+        name: Classification as a model with systemic risk and notification
+        description: Assess whether a general-purpose AI model has high-impact
+          capabilities; this is presumed when the cumulative amount of
+          computation used for its training exceeds 10^25 floating-point
+          operations, and a model can also be designated by the Commission.
+          Notify the Commission without delay and in any event within two weeks
+          after the threshold is met or it becomes known that it will be met.
+          The notification may include arguments that the model, exceptionally,
+          does not present systemic risks.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: gpai-provider
+
+          risk-class: gpai, gpai-systemic
+
+          obligation-type: classification
+
+          in-force-from: 2025-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 51, Art. 52 (not amended by Reg.
+          (EU) 2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art54
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch5
+        ref_id: eu-aia-art54
+        name: Authorised representative for general-purpose AI model providers outside
+          the Union
+        description: Providers of general-purpose AI models established in third
+          countries appoint, by written mandate, an authorised representative
+          established in the Union before placing the model on the Union market.
+          The representative verifies the technical documentation and
+          compliance, keeps the documentation for ten years, provides
+          information to the AI Office and cooperates with it.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: gpai-provider, authorised-representative
+
+          risk-class: gpai
+
+          obligation-type: documentation
+
+          in-force-from: 2025-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 54 (not amended by Reg. (EU)
+          2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art53
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch5
+        ref_id: eu-aia-art53
+        name: Obligations of providers of general-purpose AI models
+        description: Providers of general-purpose AI models draw up and keep up to date
+          technical documentation (Annex XI), provide information and
+          documentation to downstream providers (Annex XII), put in place a
+          policy to comply with Union copyright law including reservations of
+          rights, and publish a sufficiently detailed summary of the content
+          used for training using the AI Office template.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: gpai-provider
+
+          risk-class: gpai
+
+          obligation-type: documentation
+
+          in-force-from: 2025-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 53, Annexes XI and XII (not
+          amended by Reg. (EU) 2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art55
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch5
+        ref_id: eu-aia-art55
+        name: Obligations for models with systemic risk
+        description: Providers of general-purpose AI models with systemic risk
+          additionally perform model evaluations including adversarial testing,
+          assess and mitigate possible systemic risks at Union level, track and
+          report serious incidents to the AI Office without undue delay, and
+          ensure an adequate level of cybersecurity for the model and its
+          physical infrastructure.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: gpai-provider
+
+          risk-class: gpai-systemic
+
+          obligation-type: risk-management
+
+          in-force-from: 2025-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 51, Art. 55 (not amended by Reg.
+          (EU) 2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art56
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch5
+        ref_id: eu-aia-art56
+        name: Codes of practice for general-purpose AI models
+        description: Providers of general-purpose AI models may rely on codes of
+          practice approved under Art. 56 to demonstrate compliance with their
+          obligations under Art. 53 and 55 until a harmonised standard is
+          published. Providers that do not adhere to an approved code
+          demonstrate alternative adequate means of compliance for assessment by
+          the Commission.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: gpai-provider
+
+          risk-class: gpai, gpai-systemic
+
+          obligation-type: documentation
+
+          in-force-from: 2025-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 53(4), 55(2), 56, Art. 56(6) as
+          amended by Reg. (EU) 2026/1744 Art. 1(21)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch6
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch6
+        name: Chapter VI – Testing in real-world conditions (Art. 60–61)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art60
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch6
+        ref_id: eu-aia-art60
+        name: Testing high-risk AI systems in real-world conditions outside sandboxes
+        description: "Providers or prospective providers may test high-risk AI systems
+          listed in Annex III, and since the Omnibus also systems covered by
+          Annex I Section A, in real-world conditions outside AI regulatory
+          sandboxes before placing them on the market, alone or together with
+          deployers, only if the conditions of Art. 60(4) are met: a real-world
+          testing plan submitted to and approved by the market surveillance
+          authority (tacit approval after 30 days where national law provides),
+          registration of the testing, establishment or a legal representative
+          in the Union, appropriate safeguards for data transfers, a duration
+          not exceeding what is necessary (in principle six months, extendable
+          once), protection of vulnerable persons, informed consent, effective
+          oversight by qualified persons, and the possibility to reverse or
+          disregard the system's outputs."
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: assessment
+
+          in-force-from: 2026-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 60, as amended by Reg. (EU)
+          2026/1744 Art. 1(24); Art. 76
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art60a
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch6
+        ref_id: eu-aia-art60a
+        name: Real-world testing for products under Annex I Section B
+        description: For AI systems that are products or safety components covered by
+          Annex I Section B (for example machinery under Regulation (EU)
+          2023/1230), testing in real-world conditions is possible where a
+          Member State has set up a national framework for it, notified to the
+          Commission, and a real-world testing plan is in place.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, product-manufacturer
+
+          risk-class: high-risk
+
+          obligation-type: assessment
+
+          in-force-from: 2026-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 60a, inserted by Reg. (EU)
+          2026/1744 Art. 1(25); Art. 76(1) as amended by Reg. (EU) 2026/1744
+          Art. 1(33)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art61
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch6
+        ref_id: eu-aia-art61
+        name: Informed consent for real-world testing
+        description: Obtain freely given informed consent from subjects of testing in
+          real-world conditions before their participation, after informing them
+          concisely and clearly about the nature and objectives of the testing,
+          its duration, their rights and guarantees (in particular to refuse or
+          withdraw at any time without detriment), the arrangements for
+          requesting the reversal or disregarding of the system's outputs, and
+          the unique identification number of the testing and contact details.
+          Date and document the consent and give a copy to the subject or their
+          legal representative.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: high-risk
+
+          obligation-type: assessment
+
+          in-force-from: 2026-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 61 (not amended by Reg. (EU)
+          2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch9
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch9
+        name: Chapter IX – Post-market monitoring, serious incidents and right to
+          explanation (Art. 72–73, 86)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art72
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch9
+        ref_id: eu-aia-art72
+        name: Post-market monitoring
+        description: Establish and document a post-market monitoring system
+          proportionate to the nature and risks of the high-risk AI system that
+          actively collects and analyses data on its performance throughout its
+          lifetime, based on a post-market monitoring plan.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: high-risk
+
+          obligation-type: post-market-monitoring
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 72, as amended by Reg. (EU)
+          2026/1744 Art. 1(30)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art73
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch9
+        ref_id: eu-aia-art73
+        name: Reporting of serious incidents
+        description: Report any serious incident to the market surveillance authority of
+          the Member State where it occurred immediately after establishing a
+          causal link or its reasonable likelihood, and in any event no later
+          than 15 days after becoming aware of it; no later than 2 days for a
+          widespread infringement or a serious incident affecting critical
+          infrastructure; and no later than 10 days in the event of a death.
+          Investigate the incident and do not alter the system in a way that
+          affects later evaluation before informing the authorities.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: high-risk
+
+          obligation-type: incident-reporting
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 73, Art. 26(5) (Art. 73 not
+          amended by Reg. (EU) 2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art86
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch9
+        ref_id: eu-aia-art86
+        name: Right to explanation of individual decision-making
+        description: Where a deployer takes a decision on the basis of the output of a
+          high-risk AI system listed in Annex III (except point 2, critical
+          infrastructure) that produces legal effects or similarly significantly
+          affects a person in a way they consider to have an adverse impact on
+          their health, safety or fundamental rights, the affected person has
+          the right to obtain from the deployer clear and meaningful
+          explanations of the role of the AI system in the decision-making
+          procedure and of the main elements of the decision taken.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: deployer
+
+          risk-class: high-risk
+
+          obligation-type: transparency
+
+          in-force-from: 2027-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 86 (not amended by Reg. (EU)
+          2026/1744)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch13-transition
+        assessable: false
+        depth: 1
+        ref_id: eu-aia-ch13-transition
+        name: Transitional provisions (Art. 111)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art111-2
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch13-transition
+        ref_id: eu-aia-art111-2
+        name: High-risk systems already on the market; public authorities
+        description: High-risk AI systems placed on the market or put into service
+          before the applicable Chapter III date fall under the Regulation only
+          if they undergo significant changes in their design (assessed per type
+          and model, from the first unit placed on the market). Providers and
+          deployers of high-risk AI systems intended to be used by public
+          authorities comply by 2030-08-02.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider, deployer
+
+          risk-class: high-risk
+
+          obligation-type: conformity-assessment
+
+          in-force-from: 2030-08-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 111(2), as replaced by Reg. (EU)
+          2026/1744 Art. 1(39)(a)
+      - urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-art111-4
+        assessable: true
+        depth: 2
+        parent_urn: urn:openstatera:risk:req_node:eu-ai-act-omnibus:eu-aia-ch13-transition
+        ref_id: eu-aia-art111-4
+        name: Marking of synthetic content for systems placed on the market before 2
+          August 2026
+        description: Providers of AI systems, including general-purpose AI systems,
+          generating synthetic content that were placed on the market before
+          2026-08-02 comply with Art. 50(2) by 2026-12-02.
+        annotation: >-
+          jurisdiction: EU
+
+          legal-role: provider
+
+          risk-class: transparency
+
+          obligation-type: labelling
+
+          in-force-from: 2026-12-02
+
+          source-ref: Reg. (EU) 2024/1689 Art. 111(4), inserted by Reg. (EU)
+          2026/1744 Art. 1(39)(b)
