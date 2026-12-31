@@ -5,7 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ## [Unreleased]
 
-## [0.4.1] – 2026-12-30
+## [0.4.1] – 2026-12-31
+
+### Added
+- Ready-made libraries for CISO Assistant in `community/ciso-assistant/`.
 
 ### Changed
 - MCP server: all tools and parameters are described for agents, with the allowed values and a read-only marker.
