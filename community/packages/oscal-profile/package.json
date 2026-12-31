@@ -1,6 +1,6 @@
 {
   "name": "@openstatera/oscal-profile",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "type": "module",
   "description": "OpenStatera AI-governance profile of OSCAL: namespace definitions and validation",
   "license": "Apache-2.0",

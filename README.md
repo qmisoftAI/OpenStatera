@@ -21,6 +21,15 @@ npx openstatera demo                # watch calls being allowed, held for a huma
 npx openstatera rules labelling     # search the rules; add EU or CN to narrow it down
 ```
 
+**Protect the AI app you already use** (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf):
+
+```bash
+npx openstatera protect             # run it yourself in a terminal, it asks for a new approval passcode
+```
+
+Read-only tools keep running. Anything else waits for your click on a local approval page.
+Undo it with `npx openstatera unprotect`. [How it works and what it cannot stop](docs/protect.md)
+
 Let your own agent look up the rules, in any MCP client:
 
 ```json
@@ -29,7 +38,7 @@ Let your own agent look up the rules, in any MCP client:
 
 Then ask it: *"Which labelling duties apply to AI-generated images in the EU and in China?"*
 
-To put real agents behind the gateway, follow the [agent integration standard](docs/agent-integration.md).
+To set up the gateway by hand or for agents of your own, follow the [agent integration standard](docs/agent-integration.md).
 
 ## What you get
 - **A gateway for agents**: permissions with an expiry date, human approval for anything that

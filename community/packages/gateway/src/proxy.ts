@@ -15,7 +15,15 @@ import { createUpstream, type McpUpstream, type UpstreamDef, type UpstreamTool }
 
 type Json = Record<string, unknown>;
 interface Rpc { jsonrpc: "2.0"; id?: number | string | null; method: string; params?: Json; }
-export interface ProxyConfig { agent: string; servers: Record<string, UpstreamDef>; http?: { host?: string; port: number }; }
+export interface ProxyConfig {
+  agent: string; servers: Record<string, UpstreamDef>; http?: { host?: string; port: number };
+  /** Exactly one server: offer its tools under their own names, so the proxy can take its place in a client. */
+  plainNames?: boolean;
+  /** Seconds a call waits for a person before it returns "NOT EXECUTED" (default 0). Keep it below the client's timeout. */
+  waitSeconds?: number;
+  /** Serve the approval page on this local port. */
+  approvalPage?: { port?: number; openBrowser?: boolean };
+}
 
 const SEP = "__";
 const GOV = [
@@ -31,8 +39,12 @@ const GOV = [
 
 export class HubProxy {
   private readonly up = new Map<string, McpUpstream>();
+  private readonly running = new Map<string | number, AbortController>();
   constructor(private readonly hub: GovernanceHub, private readonly cfg: ProxyConfig,
-              upstreamFactory: (id: string, d: UpstreamDef) => McpUpstream = createUpstream) {
+              upstreamFactory: (id: string, d: UpstreamDef) => McpUpstream = createUpstream,
+              /** Called when a person has to decide; returns the address of the approval page, if there is one. */
+              private readonly onPending?: () => Promise<string | undefined>) {
+    if (cfg.plainNames && Object.keys(cfg.servers).length !== 1) throw new Error("plainNames needs exactly one server");
     for (const [id, d] of Object.entries(cfg.servers)) this.up.set(id, upstreamFactory(id, d));
   }
   get agent() { return this.cfg.agent; }
@@ -53,7 +65,7 @@ export class HubProxy {
       if (missing.length) this.hub.note("gateway", "drift:missing-tools", { server: id, tools: missing });
       for (const t of srv.tools) {
         const r = real.find(x => x.name === t.name); if (real.length && !r) continue;
-        tools.push({ name: `${id}${SEP}${t.name}`,
+        tools.push({ name: this.cfg.plainNames ? t.name : `${id}${SEP}${t.name}`, ...(r?.annotations ? { annotations: r.annotations } : {}),
           description: `[${srv.name}${t.reversible ? "" : " · irreversible: needs manager approval"}] ${r?.description ?? t.description ?? ""}`.trim(),
           inputSchema: r?.inputSchema ?? { type: "object" } });
       }
@@ -71,13 +83,23 @@ export class HubProxy {
     } catch (e) { this.hub.finishExecution(q.id, false, (e as Error).message); throw e; }
   }
 
-  private pendingText(q: CallRequest) {
+  /** Wait for the person's decision, so the agent can go on without asking again. */
+  private async decided(id: string, signal?: AbortSignal): Promise<CallRequest | undefined> {
+    for (const until = Date.now() + (this.cfg.waitSeconds ?? 0) * 1000; Date.now() < until && !signal?.aborted;) {
+      await new Promise(r => setTimeout(r, 300));
+      const q = this.hub.get(id); if (q && q.status !== "pending-manager") return q;
+    }
+    return undefined;
+  }
+
+  private pendingText(q: CallRequest, page?: string) {
     const who = q.status === "pending-delegate" ? `agent '${q.decider}'` : "an authorized manager";
     return `NOT EXECUTED. ${q.why}. Request ${q.id} waits for ${who}. ` +
+      (page ? `Tell the user to decide at ${page}. ` : "") +
       `Check with governance__request_status; after approval run governance__execute with this id.`;
   }
 
-  async callTool(name: string, args: Json): Promise<Json> {
+  async callTool(name: string, args: Json, signal?: AbortSignal): Promise<Json> {
     const text = (t: string, isError: boolean, data?: unknown) =>
       ({ content: [{ type: "text", text: t }], ...(data ? { structuredContent: data as Json } : {}), isError });
     try {
@@ -102,28 +124,38 @@ export class HubProxy {
         return await this.forward(q);
       }
       const i = name.indexOf(SEP);
-      if (i <= 0) return text(`unknown tool ${name}`, true);
-      const server = name.slice(0, i), tool = name.slice(i + SEP.length);
+      if (i <= 0 && !this.cfg.plainNames) return text(`unknown tool ${name}`, true);
+      const [server, tool] = this.cfg.plainNames ? [Object.keys(this.cfg.servers)[0], name] : [name.slice(0, i), name.slice(i + SEP.length)];
       const { _reason, ...clean } = args;
       const q = this.hub.request(this.agent, server, tool, clean, typeof _reason === "string" ? _reason : "");
       if (q.status === "denied") return text(`DENIED: ${q.why}`, true, { id: q.id, status: q.status });
-      if (q.status !== "allowed") return text(this.pendingText(q), true, { id: q.id, status: q.status });
+      if (q.status === "pending-manager") {
+        const page = await this.onPending?.();
+        const d = await this.decided(q.id, signal);
+        if (d?.status === "rejected") return text(`DENIED: rejected by ${d.decidedBy}. Do not try again without asking the user.`, true, { id: d.id, status: d.status });
+        if (d?.status !== "approved" || signal?.aborted) return text(this.pendingText(q, page), true, { id: q.id, status: d?.status ?? q.status });
+      } else if (q.status !== "allowed") return text(this.pendingText(q), true, { id: q.id, status: q.status });
       return await this.forward(this.hub.startExecution(this.agent, q.id));
     } catch (e) { return text((e as Error).message, true); }
   }
 
   async handle(msg: Rpc): Promise<Json | undefined> {
+    if (msg.method === "notifications/cancelled") this.running.get(msg.params?.requestId as string | number)?.abort();
     if (msg.id === undefined) return undefined; // notifications
     const reply = (result: unknown) => ({ jsonrpc: "2.0", id: msg.id ?? null, result });
     switch (msg.method) {
       case "initialize": return reply({ protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "openstatera-hub-proxy", version: "0.4.1" },
+        serverInfo: { name: "openstatera-hub-proxy", version: "0.5.0" },
         instructions: `You act as agent '${this.agent}'. Every tool call is decided by the OpenStatera governance hub and audited. ` +
           `Calls outside your granted scope or irreversible actions are queued for approval and NOT executed until approved. ` +
           `Add a short "_reason" argument to say why you need a call.` });
       case "ping": return reply({});
       case "tools/list": return reply({ tools: await this.listTools() });
-      case "tools/call": return reply(await this.callTool(String(msg.params?.name ?? ""), (msg.params?.arguments as Json) ?? {}));
+      case "tools/call": {
+        const ac = new AbortController(), id = msg.id ?? ""; this.running.set(id, ac);
+        try { return reply(await this.callTool(String(msg.params?.name ?? ""), (msg.params?.arguments as Json) ?? {}, ac.signal)); }
+        finally { this.running.delete(id); }
+      }
       default: return { jsonrpc: "2.0", id: msg.id, error: { code: -32601, message: `method not found: ${msg.method}` } };
     }
   }

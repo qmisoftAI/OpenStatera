@@ -5,10 +5,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { loadCatalogs, serveStdio } from "@openstatera/mcp-readonly";
 import { runDemo } from "./demo.js";
+import { approvals, protect, unprotect } from "./protect-cli.js";
 import { searchRules } from "./rules.js";
 
 const HELP = `openstatera – control what your AI agents are allowed to do
 
+  openstatera protect [--dry-run]      put your AI app's tools behind approvals
+  openstatera approvals                open the approval page
+  openstatera unprotect                put everything back as it was
   openstatera demo                     see the approval rules at work (simulated agent)
   openstatera rules <word> [EU|CN]     search the EU AI Act and China labelling rules
   openstatera mcp                      serve the rules to an AI agent (MCP over stdio)
@@ -40,6 +44,10 @@ switch (command) {
     console.log(`\n${hits.length} rule(s). Draft packs, legal review pending. Not legal advice.`);
     break;
   }
+  case "protect": case "unprotect": case "approvals":
+    try { await (command === "protect" ? protect(args) : command === "unprotect" ? unprotect() : approvals()); }
+    catch (e) { console.error((e as Error).message); process.exitCode = 1; }
+    break;
   case "mcp": serveStdio(packs()); break;
   case "--version": case "-v":
     console.log(JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).version); break;

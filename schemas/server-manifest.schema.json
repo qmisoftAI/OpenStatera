@@ -19,7 +19,7 @@
         "required": ["name", "reversible", "personalData"],
         "additionalProperties": false,
         "properties": {
-          "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$", "description": "Exactly the tool name the real server offers" },
+          "name": { "type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]{0,127}$", "description": "Exactly the tool name the real server offers" },
           "description": { "type": "string" },
           "reversible": { "type": "boolean", "description": "false if the effect cannot be undone (send, delete, publish, pay, change permissions) – always needs a manager" },
           "personalData": { "type": "boolean", "description": "true if the tool reads or writes personal data" }

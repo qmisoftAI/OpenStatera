@@ -20,6 +20,15 @@ npx openstatera demo                # 查看调用如何被允许、转交人工
 npx openstatera rules labelling     # 搜索规则；加上 EU 或 CN 可缩小范围
 ```
 
+**保护您正在使用的 AI 应用**（Claude Desktop、Claude Code、Cursor、VS Code、Windsurf）：
+
+```bash
+npx openstatera protect             # 请您本人在终端中运行，它会要求设置新的审批口令
+```
+
+只读工具照常运行，其他操作会等待您在本地审批页面上点击批准。
+可用 `npx openstatera unprotect` 撤销。[工作原理及其无法阻止的情况](docs/protect.cn.md)
+
 让您自己的智能体查询规则（适用于任何 MCP 客户端）：
 
 ```json
@@ -28,7 +37,7 @@ npx openstatera rules labelling     # 搜索规则；加上 EU 或 CN 可缩小�
 
 然后可以问它：*“在欧盟和中国，AI 生成的图片分别有哪些标识义务？”*
 
-要让真实的智能体通过网关运行，请参阅[智能体集成标准](docs/agent-integration.cn.md)。
+要手动设置网关或接入您自己的智能体，请参阅[智能体集成标准](docs/agent-integration.cn.md)。
 
 ## 主要内容
 - **智能体网关**：带有效期的权限、对不可撤销操作的人工审批、紧急停止，以及哈希链审计日志。

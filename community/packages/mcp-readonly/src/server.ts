@@ -123,7 +123,7 @@ export class ReadOnlyGovernanceServer {
     switch (msg.method) {
       case "initialize":
         return reply({ protocolVersion: PROTOCOL_VERSION, capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: "openstatera-readonly", version: "0.4.1" },
+          serverInfo: { name: "openstatera-readonly", version: "0.5.0" },
           instructions: "Read-only access to OpenStatera governance catalogs. Results support compliance work; they are not legal advice." });
       case "ping": return reply({});
       case "tools/list": return reply({ tools: TOOLS });
