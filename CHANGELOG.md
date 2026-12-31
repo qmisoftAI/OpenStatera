@@ -12,25 +12,19 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 - Approval page on `127.0.0.1` to approve or reject calls, choose which tools ask and stop an agent. Also with `openstatera approvals`.
 - Example `examples/product-post`: an agent writes a product post for the EU and China, labels it and asks before publishing.
 - A waiting call goes on by itself after approval (`waitSeconds` in the proxy configuration).
+- Ready-made libraries for CISO Assistant in `community/ciso-assistant/`.
 
 ### Security
 - Approval passcode. Before, any program of the same OS user, including an agent with a shell, could approve its own requests. With a passcode, approvals, grants and the inventory are signed. `protect` always sets one; **for an existing hub run `openstatera-govern passcode`**. Limits are listed in `docs/protect.md`.
 
 ### Changed
 - Tool names may contain upper-case letters and `/`, as many MCP servers use them.
+- MCP server: all tools and parameters are described for agents, with the allowed values and a read-only marker.
+- MCP server: unknown arguments and values return an error that lists the valid ones. Before, they were ignored or returned nothing.
 
 ### Fixed
 - Several proxies can share one data folder without losing requests or breaking the audit log.
 - Windows: servers configured as `npx` start, and arguments with spaces or special characters are passed on unchanged.
-
-## [0.4.1] – 2026-12-31
-
-### Added
-- Ready-made libraries for CISO Assistant in `community/ciso-assistant/`.
-
-### Changed
-- MCP server: all tools and parameters are described for agents, with the allowed values and a read-only marker.
-- MCP server: unknown arguments and values return an error that lists the valid ones. Before, they were ignored or returned nothing.
 
 ## [0.4.0] – 2026-12-30
 
@@ -81,7 +75,6 @@ Contact: contact@openstatera.org – security reports: see [SECURITY.md](SECURIT
 
 [Unreleased]: https://github.com/qmisoftAI/OpenStatera/compare/v0.5.0...HEAD
 [0.5.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.5.0
-[0.4.1]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.4.1
 [0.4.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.4.0
 [0.3.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.3.0
 [0.2.0]: https://github.com/qmisoftAI/OpenStatera/releases/tag/v0.2.0
