@@ -29,6 +29,8 @@ npx openstatera protect             # 请您本人在终端中运行，它会要
 只读工具照常运行，其他操作会等待您在本地审批页面上点击批准。
 可用 `npx openstatera unprotect` 撤销。[工作原理及其无法阻止的情况](docs/protect.cn.md)
 
+**在实际任务中查看：** 在[产品文案示例](examples/product-post/README.cn.md)中，智能体为欧盟和中国撰写文案、添加 AI 提示，并且只发布您批准的内容。
+
 让您自己的智能体查询规则（适用于任何 MCP 客户端）：
 
 ```json

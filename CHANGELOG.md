@@ -10,6 +10,7 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 ### Added
 - `openstatera protect` puts the MCP servers of Claude Desktop, Claude Code, Cursor, VS Code and Windsurf behind approvals; `unprotect` restores them. See `docs/protect.md`.
 - Approval page on `127.0.0.1` to approve or reject calls, choose which tools ask and stop an agent. Also with `openstatera approvals`.
+- Example `examples/product-post`: an agent writes a product post for the EU and China, labels it and asks before publishing.
 - A waiting call goes on by itself after approval (`waitSeconds` in the proxy configuration).
 
 ### Security

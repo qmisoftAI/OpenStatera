@@ -30,6 +30,9 @@ npx openstatera protect             # run it yourself in a terminal, it asks for
 Read-only tools keep running. Anything else waits for your click on a local approval page.
 Undo it with `npx openstatera unprotect`. [How it works and what it cannot stop](docs/protect.md)
 
+**See it in a real task:** in the [product post example](examples/product-post/), an agent writes for the EU and China, adds the
+AI notice, and publishes only what you approve.
+
 Let your own agent look up the rules, in any MCP client:
 
 ```json
