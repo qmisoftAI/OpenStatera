@@ -5,7 +5,7 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ## [Unreleased]
 
-## [0.5.0] – unreleased
+## [0.5.0] – 2026-12-31
 
 ### Added
 - `openstatera protect` puts the MCP servers of Claude Desktop, Claude Code, Cursor, VS Code and Windsurf behind approvals; `unprotect` restores them. See `docs/protect.md`.
