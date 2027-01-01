@@ -128,7 +128,9 @@ export async function protectClient(hub: GovernanceHub, manager: string, dataDir
       const before = hub.registry().servers.find(s => s.id === server)?.tools ?? [];
       tools = (await up.tools()).map(t => { const old = before.find(o => o.name === t.name);
         // personalData: assumed until a manager says otherwise
-        return { name: t.name, ...(t.description ? { description: t.description } : {}), reversible: old?.reversible ?? t.annotations?.readOnlyHint === true, personalData: old?.personalData ?? true }; });
+        return { name: t.name, ...(t.description ? { description: t.description } : {}), reversible: old?.reversible ?? t.annotations?.readOnlyHint === true, personalData: old?.personalData ?? true,
+          // declared by a manager only: kept, never guessed from what the server claims
+          ...(old?.untrustedContent === undefined ? {} : { untrustedContent: old.untrustedContent }), ...(old?.sideEffects === undefined ? {} : { sideEffects: old.sideEffects }) }; });
       if (!tools.length) throw new Error("offers no tools");
       hub.registerServer(manager, { id: server, name: key, purpose: `MCP server "${key}" of ${c.label}`, owner, riskClass: "minimal", tools });
     } catch (e) { fail((e as Error).message.replace(`server ${server}: `, "").replace(`server ${server} `, "")); continue; } finally { up.stop(); }

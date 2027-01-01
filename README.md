@@ -46,6 +46,7 @@ To set up the gateway by hand or for agents of your own, follow the [agent integ
 ## What you get
 - **A gateway for agents**: permissions with an expiry date, human approval for anything that
   cannot be undone, an emergency stop and a hash-chained audit log.
+- **[Protection against hidden instructions](docs/untrusted-content.md)**: after an agent reads a web page or a mail from outside, a human decides its actions. You declare which tools this covers.
 - **[EU AI Act rules](docs/pack-eu-ai-act.md)**: 55 requirements with sources and the new dates from the Digital Omnibus on AI.
 - **[China labelling rules](docs/pack-cn-labelling.md)**: 25 requirements (GB 45438-2025), in English and Chinese, linked to the EU rules.
 - **[Test evidence](docs/evidence-import.md)**: import results from testing tools such as AI Verify Moonshot.

@@ -104,6 +104,7 @@ compatible with Apache-2.0, no runtime call to any vendor or foundation service,
 
 - Offers `<server>__<tool>` only for tools registered in the inventory; differences to the real server are logged as drift.
 - Every call goes through the hub's decision rule. Allowed calls are forwarded once; queued or delegated calls are **not executed** until approved, then the agent runs `governance__execute` (one shot, approval valid 24 h).
+- Once an agent has read untrusted content, a manager decides its actions: [untrusted-content.md](untrusted-content.md).
 - Server-initiated requests (sampling, roots) are refused.
 - Examples: `deploy/examples/hub-proxy.example.json`, `deploy/examples/agent-client.example.json`.
 - Transports: stdio and Streamable HTTP (agents with tokens, upstream servers by URL). With stdio the proxy takes the agent identity from its config file, so protect that file with OS permissions.

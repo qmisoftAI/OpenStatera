@@ -43,6 +43,7 @@ npx openstatera protect             # 请您本人在终端中运行，它会要
 
 ## 主要内容
 - **智能体网关**：带有效期的权限、对不可撤销操作的人工审批、紧急停止，以及哈希链审计日志。
+- **[防范隐藏指令](docs/untrusted-content.cn.md)**：智能体读取外部网页或邮件后，其操作由人工决定。适用于哪些工具由您声明。
 - **[欧盟《人工智能法》规则](docs/pack-eu-ai-act.cn.md)**：55 项要求，附来源，并包含数字综合法案修订后的新日期。
 - **[中国标识规则](docs/pack-cn-labelling.cn.md)**：25 项要求（GB 45438-2025），中英双语，并与欧盟规则相互关联。
 - **[测试证据](docs/evidence-import.cn.md)**：导入 AI Verify Moonshot 等测试工具的结果。

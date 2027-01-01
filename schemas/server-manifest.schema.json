@@ -22,7 +22,9 @@
           "name": { "type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]{0,127}$", "description": "Exactly the tool name the real server offers" },
           "description": { "type": "string" },
           "reversible": { "type": "boolean", "description": "false if the effect cannot be undone (send, delete, publish, pay, change permissions) – always needs a manager" },
-          "personalData": { "type": "boolean", "description": "true if the tool reads or writes personal data" }
+          "personalData": { "type": "boolean", "description": "true if the tool reads or writes personal data" },
+          "untrustedContent": { "type": "boolean", "description": "true if the tool can return text written by outsiders (web pages, incoming mail, uploads). After such a call a manager decides every action of the agent. Not declared = treated as trusted, reported by check" },
+          "sideEffects": { "type": "boolean", "description": "false only if the tool changes nothing and sends nothing out, not even in a search term or address. Not declared = true" }
         }
       }
     }

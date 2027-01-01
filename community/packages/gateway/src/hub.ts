@@ -6,6 +6,7 @@
  * - authorized managers (identified by their OS user), the only ones who may change registry or grants,
  * - grants per agent / server / tool with expiry, optional four-eyes confirmation, revocation,
  * - decision rule per call: deny (unknown) | queue (outside scope or irreversible) | delegate | allow,
+ * - untrusted content never triggers an action by itself: once an agent has read some, a manager decides its actions,
  * - every change and decision goes to the hash-chained audit log.
  * Governed agents are never the enforcement point for themselves.
  */
@@ -16,7 +17,15 @@ import { AuditLog } from "./audit.js";
 import { DirLock, readWhole, writeWhole } from "./lock.js";
 import { changePasscode, createApprover, signText, unlockApprover, verifyText, type ApproverFile } from "./passcode.js";
 
-export interface ToolDef { name: string; description?: string; reversible: boolean; personalData: boolean; }
+export interface ToolDef {
+  name: string; description?: string; reversible: boolean; personalData: boolean;
+  /** Can return text written by outsiders (web pages, incoming mail, uploads). Undeclared counts as no; check() reports it. */
+  untrustedContent?: boolean;
+  /** Changes something or sends data out. Undeclared counts as yes. */
+  sideEffects?: boolean;
+}
+/** First untrusted content an agent received since a manager last cleared it. */
+export interface Exposure { agent: string; server: string; tool: string; request: string; since: string; }
 export interface ServerDef { id: string; name: string; purpose: string; owner: string; riskClass: string; tools: ToolDef[]; }
 export interface AgentDef { id: string; name: string; purpose: string; owner: string; kind: "agent" | "workflow" | "assistant"; riskClass: string; }
 export interface ManagerDef { id: string; name: string; osUser: string; }
@@ -54,7 +63,7 @@ const registryText = ({ sig: _, ...r }: Registry) => JSON.stringify(["registry",
 /** Every method that writes: runs under the lock of the data folder. */
 const WRITERS = ["manager", "init", "setPasscode", "addManager", "registerAgent", "registerServer", "setToolAsks", "recordEvidence", "deregisterAgent",
   "deregisterServer", "grant", "confirm", "revoke", "revokeAgent", "request", "decideAsManager", "decideAsAgent", "issueToken",
-  "revokeToken", "agentForToken", "startExecution", "finishExecution", "note"] as const;
+  "revokeToken", "clearUntrusted", "agentForToken", "startExecution", "finishExecution", "note"] as const;
 const checkId = (kind: string, id: string) => {
   if (typeof id !== "string" || !ID_RE.test(id) || id.includes("__")) throw new Error(`invalid ${kind} id '${id}'`); };
 export const RISK_CLASSES = ["minimal", "limited", "high"] as const;
@@ -79,6 +88,8 @@ function validateServer(s: ServerDef) {
     if (seen.has(t.name)) throw new Error(`server: duplicate tool '${t.name}'`); seen.add(t.name);
     if (typeof t.reversible !== "boolean" || typeof t.personalData !== "boolean")
       throw new Error(`tool ${t.name}: 'reversible' and 'personalData' must be true or false`);
+    for (const k of ["untrustedContent", "sideEffects"] as const)
+      if (t[k] !== undefined && typeof t[k] !== "boolean") throw new Error(`tool ${t.name}: '${k}' must be true or false`);
   }
 }
 
@@ -257,6 +268,23 @@ export class GovernanceHub {
       && (g.tool === tool || g.tool === "*") && g.expiresAt > t && this.valid(grantText(g), g.sig));
   }
 
+  // ---------- untrusted content ----------
+  private exposures(): Exposure[] { return this.read<Exposure[]>("untrusted.json", []); }
+  /** Set once the agent has run a tool that returns untrusted content; stays until a manager clears it. */
+  exposure(agent: string): Exposure | undefined { return this.exposures().find(x => x.agent === agent); }
+  /** Manager confirms that the agent starts again without the untrusted content (new session, clean memory). */
+  clearUntrusted(actor: string, agent: string): boolean {
+    const by = this.manager(actor); const all = this.exposures(); const was = all.find(x => x.agent === agent);
+    if (!was) return false;
+    this.write("untrusted.json", all.filter(x => x !== was)); this.audit.append(by.id, "untrusted:clear", was); return true;
+  }
+  /** Why this agent may not run this tool without a person right now, or undefined. */
+  private untrustedHold(agent: string, tool: ToolDef | undefined): string | undefined {
+    const x = tool?.sideEffects === false ? undefined : this.exposure(agent);
+    return x && `${agent} has read untrusted content (${x.server}/${x.tool}) – manager decision`;
+  }
+  private toolDef(server: string, tool: string) { return this.registry().servers.find(s => s.id === server)?.tools.find(t => t.name === tool); }
+
   // ---------- decision rule ----------
   evaluate(agent: string, server: string, tool: string): { decision: Decision; why: string; grant?: Grant } {
     const r = this.registry();
@@ -267,6 +295,8 @@ export class GovernanceHub {
     const g = this.activeGrant(agent, server, tool);
     if (!g) return { decision: "queue", why: "outside granted scope – manager decision" };
     if (!def.reversible) return { decision: "queue", why: "irreversible action – manager decision", grant: g };
+    const hold = this.untrustedHold(agent, def);
+    if (hold) return { decision: "queue", why: hold, grant: g };
     if (g.decider) return { decision: "delegate", why: `within scope – decision delegated to ${g.decider}`, grant: g };
     return { decision: "allow", why: "within granted scope", grant: g };
   }
@@ -303,6 +333,13 @@ export class GovernanceHub {
     if (approve && !this.activeGrant(agent, q.server, q.tool)) {
       this.audit.append(agent, "refused:decider-out-of-scope", { id });
       throw new Error("decider has no active grant for this tool – manager decision required");
+    }
+    const hold = approve && q.status === "pending-delegate" && this.untrustedHold(agent, this.toolDef(q.server, q.tool));
+    if (hold) { // the decider itself may be steered by what it read: hand the decision to a person
+      const all = this.requests(); const r = all.find(x => x.id === id)!;
+      r.status = "pending-manager"; r.decision = "queue"; r.why = `decider ${hold}`; delete r.decider;
+      this.write("requests.json", all); this.audit.append(agent, "refused:decider-untrusted", { id });
+      throw new Error(`decider ${hold}`);
     }
     return this.settle(id, "pending-delegate", agent, approve, "delegate");
   }
@@ -356,6 +393,15 @@ export class GovernanceHub {
       this.audit.append(agent, "refused:not-executable", { id, status: q.status });
       throw new Error(`request is ${q.status} – not executable`);
     }
+    const tool = this.toolDef(q.server, q.tool);
+    // Decided before the agent read untrusted content, and not by a person: decide again. Managers' approvals have no decider.
+    const hold = q.status === "allowed" || q.decider ? this.untrustedHold(agent, tool) : undefined;
+    if (hold) { this.audit.append(agent, "refused:untrusted-content", { id }); throw new Error(`${hold} – ask again`); }
+    // Before the call, not after it: an error or a crash must not let content through unnoticed.
+    if (tool?.untrustedContent && !this.exposure(agent)) {
+      const x: Exposure = { agent, server: q.server, tool: q.tool, request: id, since: this.now().toISOString() };
+      this.write("untrusted.json", [...this.exposures(), x]); this.audit.append(agent, "untrusted:read", x);
+    }
     q.status = "executing"; delete q.sig; this.write("requests.json", all); this.audit.append(agent, "execute:start", { id, server: q.server, tool: q.tool });
     return q;
   }
@@ -399,6 +445,8 @@ export class GovernanceHub {
       if (s.riskClass === "high") add("warning", `server ${s.id}: high risk – needs a documented assessment before use`);
       const pd = s.tools.filter(x => x.personalData).map(x => x.name);
       if (pd.length) add("info", `server ${s.id}: tools with personal data: ${pd.join(", ")}`);
+      const open = s.tools.filter(x => x.untrustedContent === undefined).map(x => x.name);
+      if (open.length) add("warning", `server ${s.id}: 'untrustedContent' not declared, treated as trusted: ${open.join(", ")}`);
     }
     const active = this.grants().filter(g => g.status === "active" && g.expiresAt > t);
     for (const g of active) {
@@ -409,6 +457,7 @@ export class GovernanceHub {
       if (g.tool === "*") add("info", `grant ${g.id}: wildcard on ${g.server} for ${g.agent}`);
     }
     for (const a of r.agents) if (!active.some(g => g.agent === a.id)) add("info", `agent ${a.id}: no active grant (cannot do anything)`);
+    for (const x of this.exposures()) add("info", `agent ${x.agent}: has read untrusted content (${x.server}/${x.tool}) since ${x.since} – its actions need a manager`);
     const pending = this.requests().filter(q => (q.status === "pending-manager" || q.status === "pending-delegate")
       && now.getTime() - new Date(q.createdAt).getTime() > 86400000);
     if (pending.length) add("warning", `${pending.length} request(s) waiting longer than 24 h`);
@@ -439,7 +488,7 @@ export class GovernanceHub {
           properties: [prop("kind", a.kind), prop("risk-class", a.riskClass), prop("owner", a.owner)] })),
         ...inv.servers.map(s => ({ "bom-ref": `mcp:${s.id}`, name: s.name, description: s.purpose,
           properties: [prop("kind", "mcp-server"), prop("risk-class", s.riskClass), prop("owner", s.owner),
-            ...s.tools.map(t => prop(`tool:${t.name}`, `${t.reversible ? "reversible" : "irreversible"}${t.personalData ? ",personal-data" : ""}`))] }))
+            ...s.tools.map(t => prop(`tool:${t.name}`, `${t.reversible ? "reversible" : "irreversible"}${t.personalData ? ",personal-data" : ""}${t.untrustedContent ? ",untrusted-content" : ""}${t.sideEffects === false ? ",no-side-effects" : ""}`))] }))
       ]
     };
   }

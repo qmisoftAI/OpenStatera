@@ -91,6 +91,7 @@ OpenStatera 不绑定任何单一的智能体协议。网关使用一个中立�
 
 - 仅提供清单中已登记的工具（`<server>__<tool>`）；与真实服务器的差异记录为漂移（drift）。
 - 每次调用都经过 Hub 的决策规则。允许的调用只转发一次；排队或委托的调用在批准前**不执行**，批准后由智能体调用 `governance__execute`（一次性，批准有效期 24 小时）。
+- 智能体一旦读取了不可信内容，其操作由管理者决定：[untrusted-content.cn.md](untrusted-content.cn.md)。
 - 拒绝服务器发起的请求（sampling、roots）。
 - 示例：`deploy/examples/hub-proxy.example.json`、`deploy/examples/agent-client.example.json`。
 - 传输方式：stdio 和 Streamable HTTP（智能体使用令牌，上游服务器通过 URL 访问）。使用 stdio 时代理以配置文件确定智能体身份，请用操作系统权限保护该文件。
