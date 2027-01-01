@@ -5,7 +5,7 @@
   "owner": "manager-a",
   "riskClass": "minimal",
   "tools": [
-    { "name": "run_report", "description": "Run an internal report workflow", "reversible": true, "personalData": false },
-    { "name": "send_internal_message", "description": "Send an internal message", "reversible": false, "personalData": true }
+    { "name": "run_report", "description": "Run an internal report workflow", "reversible": true, "personalData": false, "untrustedContent": false, "sideEffects": true },
+    { "name": "send_internal_message", "description": "Send an internal message", "reversible": false, "personalData": true, "untrustedContent": false, "sideEffects": true }
   ]
 }

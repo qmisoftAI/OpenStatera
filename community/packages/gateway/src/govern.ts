@@ -29,6 +29,7 @@ const usage = `usage (acting user: ${me}):
   token <agent> | token-revoke <agent>       access token for an agent using the HTTP proxy (shown once)
   grant <agent> <server> <tool|*> --days N --reason "…" [--decider <agent>]
   confirm <grant-id> | revoke <grant-id> | revoke-agent <agent>
+  clear-untrusted <agent>                    the agent starts again without the untrusted content it read (new session, clean memory)
   grants | requests [status] | approve <request-id> | reject <request-id>
   evidence <system-id> <assessment-results.json>   record imported test evidence (from openstatera-evidence)
   inventory [--cyclonedx] [--out file] | verify-log`;
@@ -54,6 +55,7 @@ try {
     case "confirm": out(hub.confirm(me, a[0])); break;
     case "revoke": out(hub.revoke(me, a[0])); break;
     case "revoke-agent": out(`revoked ${hub.revokeAgent(me, a[0])} grant(s)`); break;
+    case "clear-untrusted": out(hub.clearUntrusted(me, a[0]) ? "cleared – make sure the agent really starts a new session" : "nothing to clear"); break;
     case "grants": out(hub.grants()); break;
     case "requests": out(hub.requests().filter(r => !a[0] || r.status === a[0])); break;
     case "approve": case "reject": out(hub.decideAsManager(me, a[0], cmd === "approve")); break;

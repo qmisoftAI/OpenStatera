@@ -70,7 +70,7 @@ export function startApprovalPage(dir: string, osUser: string, port = APPROVAL_P
           pending: all.filter(q => q.status === "pending-manager").reverse(),
           recent: all.filter(q => q.status !== "pending-manager").slice(-20).reverse()
             .map(q => ({ id: q.id, agent: q.agent, server: q.server, tool: q.tool, status: q.status, at: q.executedAt ?? q.decidedAt ?? q.createdAt })),
-          agents: r.agents.map(a => ({ id: a.id, name: a.name, active: s.hub.grants().some(g => g.agent === a.id && g.status === "active" && g.expiresAt > t) })),
+          agents: r.agents.map(a => ({ id: a.id, name: a.name, untrusted: s.hub.exposure(a.id) !== undefined, active: s.hub.grants().some(g => g.agent === a.id && g.status === "active" && g.expiresAt > t) })),
           servers: r.servers.map(x => ({ id: x.id, name: x.name, tools: x.tools.map(y => ({ name: y.name, ask: !y.reversible })) })),
           log: s.hub.verifyLog()
         });

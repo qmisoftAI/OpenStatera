@@ -36,6 +36,7 @@ function show(s){
   $('pending').replaceChildren(...s.pending.map(q=>{const c=el('div','card');
     c.append(el('div','what',(who[q.agent]||q.agent)+' wants to run '+q.tool+' on '+(names[q.server]||q.server)));
     c.append(el('div','dim',time(q.createdAt)+(q.reason?' · Reason given by the agent: '+q.reason:'')));
+    c.append(el('div','dim','Why you are asked: '+q.why));
     c.append(el('pre','',JSON.stringify(q.args,null,2)));
     const r=el('div','row');r.append(btn('Approve once','go',()=>api('/api/decide',{id:q.id,approve:true})),btn('Reject','stop',()=>api('/api/decide',{id:q.id,approve:false})));
     c.append(r);return c}));
@@ -46,7 +47,7 @@ function show(s){
     for(const t of x.tools){const l=el('label','tool');const i=el('input');i.type='checkbox';i.checked=t.ask;
       i.addEventListener('change',async()=>{try{await api('/api/tool',{server:x.id,tool:t.name,ask:i.checked})}catch(e){$('err').textContent=e.message}await load()});
       l.append(i,el('span','',t.name));d.append(l)}return d}));
-  $('agents').replaceChildren(...s.agents.map(a=>{const r=el('div','card row between');r.append(el('span','',a.name));
+  $('agents').replaceChildren(...s.agents.map(a=>{const r=el('div','card row between');r.append(el('span','',a.name+(a.untrusted?' – has read untrusted content, its actions ask you':'')));
     r.append(a.active?btn('Stop this agent','stop',()=>api('/api/stop',{agent:a.id})):el('span','dim','Stopped: every call now asks you. Run protect again to resume.'));return r}));
   const tb=el('tbody');for(const q of s.recent){const tr=el('tr');tr.append(el('td','',time(q.at)),el('td','',q.tool+' ('+(names[q.server]||q.server)+')'),el('td','',words[q.status]||q.status));tb.append(tr)}
   $('recent').replaceChildren(tb);

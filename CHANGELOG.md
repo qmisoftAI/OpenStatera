@@ -5,6 +5,13 @@ Versions follow [Semantic Versioning](https://semver.org/); `0.x` releases are p
 
 ## [Unreleased]
 
+### Added
+- Untrusted content never triggers an action by itself: after an agent has run a tool declared with `untrustedContent`, a manager decides every call with side effects. New optional tool fields `untrustedContent` and `sideEffects`, and `openstatera-govern clear-untrusted`. Existing hubs behave as before until a manager declares the tools. See `docs/untrusted-content.md`.
+- The approval page shows why a call is waiting.
+
+### Changed
+- `openstatera-govern check` warns about tools without an `untrustedContent` declaration.
+
 ## [0.5.0] – 2026-12-31
 
 ### Added
